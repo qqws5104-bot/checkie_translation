@@ -196,6 +196,7 @@ const Rules = require('./public/rules.js');
 const Reset = require('./public/reset.js');
 const Cards = require('./public/cards.js');
 const Redo = require('./public/redo.js');
+const Style = require('./public/style.js');
 const resetBackups = new Map();   // 관리자·게임·언어별로 리셋 직전 백업을 받은 시각 (백업 없이 리셋 불가)
 const AI_KEY = AI.anyVision();
 const AI_LIMIT = Number(env.AI_HOURLY_LIMIT) || 200;
@@ -766,6 +767,10 @@ http.createServer(async (req, res) => {
       await writeCol('settings', data => {
         let prof = data.langprof || {};
         langs.forEach(lk => { const r = Reset.addLessons(prof, lk, lessons[lk].map(x => Object.assign({}, x, { movedAt: at, movedBy: by }))); prof = r.prof; moved[lk] = r.added; });
+        /* v33: ‘둘 다 가능’ 등 스타일 사례도 언어 프로필로 (같은 키는 한 번, 최대 400) */
+        const sc = b.styleCases && typeof b.styleCases === 'object' ? b.styleCases : {};
+        langs.forEach(lk => { const cur = ((prof[lk] || {}).styleCases) || [], ks = new Set(cur.map(x => x.k)), add = (Array.isArray(sc[lk]) ? sc[lk] : []).map(x => Style.cleanCase(x, true)).filter(x => x && !ks.has(x.k) && ks.add(x.k)).map(x => Object.assign(x, { movedAt: at, movedBy: by }));
+          if (add.length) { prof = Object.assign({}, prof, { [lk]: Object.assign({}, prof[lk], { styleCases: [...cur, ...add].slice(-400) }) }); moved[lk] = (moved[lk] || 0) + add.length; } });
         if (!Object.values(moved).some(n => n)) return false;
         prof.updatedAt = at; data.langprof = prof;
       }, `사람 번역 비교 교훈 → 언어 프로필 · ${game} · ${langs.join(',')} · ${me.name}`);
@@ -911,6 +916,38 @@ http.createServer(async (req, res) => {
       return send(res, 200, { texts: await AI.deepl((b.texts || []).map(String).slice(0, 500), String(b.lang || 'en')) });
     }
 
+    /* ----- 사람 번역 학습 규칙 (v33): 편집 허용 팀원. 작업(가져오기·상태·수정·합치기)으로만 바뀜, 지우기 없음 ----- */
+    if (p === '/api/stylerules' && req.method === 'POST') {
+      if (!me || !me.canEdit) return send(res, 403, { message: me ? '편집 허용을 받은 사람만 할 수 있음.' : '로그인이 필요함.' });
+      let b; try { b = await readBody(req, 3e6); } catch { return send(res, 413, { message: '한 번에 보낼 내용이 너무 큼.' }); }
+      const lk = String(b.lang || ''), op = b.op || {};
+      if (!Style.LANGS.includes(lk)) return send(res, 400, { message: '언어가 올바르지 않음.' });
+      let unverified = 0;
+      if (op.type === 'import') {
+        /* 사례가 실제로 있는지 서버에서 확인: 그 게임·그 언어·그 줄의 차이 판정(같은 번역 짝 지문)이 같은 판정이어야 함 */
+        const themes = (await readCol('themes', true)).data, prof = ((await readCol('settings', true)).data.langprof || {})[lk] || {};
+        const profKeys = new Set([...(prof.lessons || []), ...(prof.styleCases || [])].map(x => x.k));
+        const okCase = c => {
+          const k = String((c && c.k) || ''), i = k.indexOf('|'), j = k.lastIndexOf('|');
+          if (i < 0 || j <= i) return false;
+          if (profKeys.has(k)) return true;
+          const g = themes[k.slice(0, i)], it = g && g.work && g.work[lk] && g.work[lk].items && g.work[lk].items[k.slice(i + 1, j)];
+          return !!(it && it.hdiff && it.hdiff.k === k.slice(j + 1) && it.hdiff.v === c.v);
+        };
+        const keep = L => { const all = Array.isArray(L) ? L : [], ok = all.filter(okCase); unverified += all.length - ok.length; return ok; };
+        op.cands = (Array.isArray(op.cands) ? op.cands : []).map(c => Object.assign({}, c, { cases: keep(c.cases), counters: keep(c.counters) }));
+      }
+      let err = '', out = null; const at = new Date().toISOString();
+      const c = await writeCol('settings', data => {
+        err = '';
+        const all = Object.assign({}, data.stylerules || {}), r = Style.applyOp(all[lk] || [], op, me.name, at, lk, String(b.pv || ''));
+        if (r.err) { err = r.err; return false; }
+        out = r.out; all[lk] = r.list; all.updatedAt = at; data.stylerules = all;
+      }, `학습 규칙 ${op.type || ''} · ${lk} · ${me.name}`);
+      if (err) return send(res, 400, { message: err });
+      return send(res, 200, { ok: true, out, unverified, data: (c.data.stylerules || {})[lk] || [] });
+    }
+
     /* ----- 게임 카드·용어집 ----- */
     const m = p.match(/^\/api\/data\/(\w+)$/);
     if (m && DATA_COLS.includes(m[1])) {
@@ -925,6 +962,7 @@ http.createServer(async (req, res) => {
         let changes; try { changes = await readBody(req, 12e6); } catch { return send(res, 413, { message: '한 번에 저장할 내용이 너무 큼.' }); }
         const set = changes.set || {}, patch = changes.patch || {}, del = changes.del || [];
         const ids = [...Object.keys(set), ...Object.keys(patch), ...del];
+        if (m[1] === 'settings' && ids.includes('stylerules')) return send(res, 403, { message: '학습 규칙은 사람 번역 비교 화면의 규칙 관리에서만 바꿀 수 있음 (지우기 없음).' });
         if (memoOnly && (Object.keys(set).length || del.length)) return send(res, 403, { message: '보기 전용 계정은 수정 요청 메모만 남길 수 있음.' });
         let denied = '', conflicts = {};
         const c = await writeCol(m[1], data => {
