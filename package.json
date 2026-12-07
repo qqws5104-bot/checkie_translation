@@ -5,7 +5,8 @@
   "description": "체키 성수 게임 번역 프롬프트 카드·용어집 사이트",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/e2e/run.js"
   },
   "engines": {
     "node": ">=18"

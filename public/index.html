@@ -2195,7 +2195,7 @@ function hcmpHTML(t, lk, F) {
     </tbody></table></div>
     ${todo.length ? `<ol class="do"><li><i>1</i><div><button type="button" class="btn primary" data-copy="p-hdiff">차이 판정 프롬프트 복사 <small>${todo.length}줄</small></button> <small class="sb">번역·검수와 다른 AI 새 대화에 붙여 넣고 PNG 첨부</small></div></li>
       <li><i>2</i><div>${readOnly ? '' : `<label class="btn upl primary">받은 엑셀 올리기<input type="file" hidden data-one="one:hdiff" accept="${FILE_ACCEPT}"></label>`}${pasteBtn('one:hdiff', '답 붙여 넣기')}</div></li></ol>
-      <details class="more"><summary>프롬프트 보기</summary><pre class="ptext" id="pt-p-hdiff">${esc(hdiffPrompt(t, lk))}</pre></details>` : '<p class="okmsg">다른 줄을 모두 판정함.</p>'}
+      <details class="more"><summary>프롬프트 보기</summary>${lazyPre('hdiff', () => hdiffPrompt(t, lk), 'id="pt-p-hdiff"')}</details>` : '<p class="okmsg">다른 줄을 모두 판정함.</p>'}
     <div class="tprev"><table><thead><tr><th>번호</th><th>한국어 원문</th><th>AI 번역</th><th>사람 번역</th><th>자동 차이</th><th>판정 · 이유</th></tr></thead><tbody>${L.filter(o => !o.same).map(o => `<tr><td><button type="button" class="linkbtn" data-item="${esc(lk)}|${esc(o.r.id)}">${esc(o.r.id)}</button><br><small class="sb">${esc(o.pr.src)}</small></td><td style="white-space:pre-wrap">${esc(o.r.ko)}</td><td style="white-space:pre-wrap">${esc(o.pr.ai)}</td><td style="white-space:pre-wrap">${esc(o.pr.hu)}</td><td><small>${esc(hDiffTxt(o.D))}</small></td><td>${o.hd && o.hd.v === 'AI 오류' && meNow && meNow.isAdmin && !readOnly ? `<details class="more"><summary>금지 짝으로 추가</summary><input data-bpko="${esc(o.r.id)}" placeholder="원문 표현 (예: 올리다)"><input data-bpav="${esc(o.r.id)}" placeholder="쓰지 말 것 (예: return)" value="${esc((o.D && o.D.rm || []).slice(0, 1).join(''))}">${TERM_EV_LANGS.includes(lk) ? `<input data-bpwhy="${esc(o.r.id)}" placeholder="근거 (없으면 ‘미확인’ → 안 씀)">` : ''}<button type="button" class="btn" data-bpadd="${esc(o.r.id)}">추가</button></details>` : ''}${o.hd ? `<span class="vtag ${vtag(o.hd.v)}">${esc(o.hd.v)}</span> <b>${esc(o.hd.why)}</b>${(o.hd.types || []).length ? `<br><small>${esc(o.hd.types.join(', '))}</small>` : ''}${o.hd.note ? `<br><small class="sb">${esc(o.hd.note)}</small>` : ''}${o.hd.gram ? `<br><small class="sb">관사·부사·단복수: ${esc(o.hd.gram)}</small>` : ''}${hdExtraHTML(o.hd)}` : '<span class="sb">판정 전</span>'}</td></tr>`).join('')}</tbody></table></div>`}${styleHTML(t, lk)}`;
 }
 function hpzHTML(t, lk) {
@@ -2391,7 +2391,7 @@ function styleHTML(t, lk) {
   return `<details class="more learn" ${by('검증 필요').length ? 'open' : ''}><summary><b>사람 번역 학습 (${esc(L.label)})</b> <small class="sb">${esc(head)}</small></summary>
   <div class="lrow"><b>① 분석</b>${!S.n ? '<span class="sb">판정된 사례 없음 — 위에서 사람 번역을 올리고 차이 판정 받기</span>' : `<div class="pzchips">${Object.entries(S.cnt).map(([k, v]) => chip(`${k} ${v}`, k === 'AI 오류' ? 'bad' : k === '사람 오류' ? 'rev' : 'ok')).join('')}${better.slice(0, 3).map(([n, h, a]) => chip(`${n}: 사람 ${h}${a ? ` · AI ${a}` : ''}`)).join('')}${Object.entries(S.st).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => chip(`유형 ${k} ${v}`)).join('')}</div><small class="sb">근거: 사람 번역본 ${S.human} · 사람이 고친 줄 ${S.edits} (AI가 쓴 번역 이유는 안 씀)</small>`}</div>
   <div class="lrow"><b>② 규칙</b><span class="sb">사례 ${Style.MIN_CASES}건 이상만 승인 · 승인된 것만 프롬프트에</span>${readOnly || !S.n ? '' : `<span class="pzspacer"></span><button type="button" class="btn sm" data-copy="p-rules">추출 프롬프트 복사</button><label class="btn upl sm">답 엑셀<input type="file" hidden data-one="one:rules" accept="${FILE_ACCEPT}"></label>${pasteBtn('one:rules', '답 붙여 넣기')}`}</div>
-  ${!readOnly && S.n ? `<pre class="ptext" id="pt-p-rules" hidden>${esc(ruleExtractPrompt(lk))}</pre>` : ''}
+  ${!readOnly && S.n ? lazyPre('rules', () => ruleExtractPrompt(lk), 'id="pt-p-rules" hidden') : ''}
   ${order.map(s0 => by(s0).length ? `<details class="more" ${s0 === '검증 필요' ? 'open' : ''}><summary>${esc(s0)} ${by(s0).length}</summary>${by(s0).map(r => ruleCardHTML(r, F, lk)).join('')}</details>` : '').join('')}
   <div class="lrow"><b>③ 프로필</b>${A.length ? Style.CATS.filter(c => A.some(r => r.cat === c)).map(c => chip(`${c} ${A.filter(r => r.cat === c).length}`, 'ok')).join('') : '<span class="sb">승인 규칙 없음</span>'}<small class="sb">용어집·금지 짝(${banUse(lk).length}개)은 기존 기능 그대로${gen.length ? ` · 다른 언어 일반 원칙 후보 ${gen.length}개(검증 전 적용 안 함)` : ''}</small></div>
   ${A.length ? `<details class="more"><summary>프로필 펼치기</summary><div class="tprev"><table><tbody>${Style.CATS.filter(c => A.some(r => r.cat === c)).map(c => `<tr><th>${esc(c)}</th><td>${A.filter(r => r.cat === c).map(r => `<div>${esc(r.id)} ${esc(r.rule)}</div>`).join('')}</td></tr>`).join('')}${A.filter(r => !r.cat).length ? `<tr><th>기타</th><td>${A.filter(r => !r.cat).map(r => `<div>${esc(r.id)} ${esc(r.rule)}</div>`).join('')}</td></tr>` : ''}</tbody></table></div></details>` : ''}
@@ -2400,6 +2400,11 @@ function styleHTML(t, lk) {
   </details>`;
 }
 /* ---- 기존 프롬프트 vs 개선 프롬프트 ---- */
+/* v34: 무거운 프롬프트는 화면 그릴 때 만들지 않고, 복사·펼칠 때 만든다 (<pre data-lazy="키">) */
+const LAZY = {};
+function lazyFill(pre) { if (pre && pre.dataset.lazy && !pre.dataset.done && LAZY[pre.dataset.lazy]) { try { pre.textContent = LAZY[pre.dataset.lazy](); pre.dataset.done = '1'; } catch (e) { pre.textContent = '프롬프트를 만들지 못함: ' + e.message; } } }
+document.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS' && d.open) d.querySelectorAll(':scope > pre[data-lazy], :scope > div > pre[data-lazy]').forEach(lazyFill); }, true);
+const lazyPre = (key, fn, attrs) => { LAZY[key] = fn; return `<pre class="ptext" data-lazy="${esc(key)}" ${attrs || ''}></pre>`; };
 let noLearnRules = false;
 function styleBlock(t, lk, opt) { if (noLearnRules) return ''; const L = LANGS.find(l => l.key === lk); return Style.promptBlock(rulesOf(lk), lk, gidOf(t), L.label, opt); }
 const learnVer = (t, lk) => Style.ver(Style.approved(rulesOf(lk), lk, gidOf(t))) || '없음';
@@ -2407,20 +2412,20 @@ function withoutRules(fn) { noLearnRules = true; try { return fn(); } finally { 
 function promptCmpHTML(t, lk) {
   const A = Style.approved(rulesOf(lk), lk, gidOf(t));
   if (!A.length) return `<details class="more"><summary><b>④ 기존 프롬프트 vs 개선 프롬프트</b> <small>승인 규칙 없음 → 두 프롬프트가 같음</small></summary><p class="sb">규칙을 승인하면 여기서 차이를 볼 수 있음.</p></details>`;
-  const id = cur().id, before = withoutRules(() => makePrompt(id, t, lk)), after = makePrompt(id, t, lk), blk = styleBlock(t, lk);
+  const id = cur().id, blk = styleBlock(t, lk);
   return `<details class="more"><summary><b>④ 기존 프롬프트 vs 개선 프롬프트</b> <small>규칙 묶음 ${esc(learnVer(t, lk))} · ${A.length}개 추가</small></summary>
-    <p>달라진 점: 번역 프롬프트의 언어 규칙 바로 뒤에 ‘사람 번역에서 확인한 ${esc(LANGS.find(l => l.key === lk).label)} 번역 규칙’ 블록 하나가 추가되고, 프롬프트 머리에 규칙 묶음 버전이 기록됨. 그 밖의 문장·순서는 같음 (길이 ${before.length.toLocaleString()} → ${after.length.toLocaleString()}자).</p>
+    <p>달라진 점: 번역 프롬프트의 언어 규칙 바로 뒤에 ‘사람 번역에서 확인한 ${esc(LANGS.find(l => l.key === lk).label)} 번역 규칙’ 블록 하나가 추가되고, 프롬프트 머리에 규칙 묶음 버전이 기록됨. 그 밖의 문장·순서는 같음.</p>
     <ul>${A.map(r => `<li><b>${esc(r.id)}</b> ${esc(r.rule)} <small class="sb">(${esc(r.cat || r.kind)} · 사례 ${r.n} · ${esc(r.conf)}${r.scope && r.scope !== 'lang' ? ' · 이 게임만' : ''})</small></li>`).join('')}</ul>
     <p class="sb">같은 블록이 카드 번역·자동 점검 수정·추가 대안 요청 프롬프트에도 들어감. 교차 검수·독립 역번역·차이 판정에는 넣지 않음 (판정이 규칙 쪽으로 기울지 않게).</p>
     <details class="more"><summary>추가되는 블록</summary><pre class="ptext">${esc(blk)}</pre></details>
-    <details class="more"><summary>기존 프롬프트 전체</summary><pre class="ptext">${esc(before)}</pre></details>
-    <details class="more"><summary>개선 프롬프트 전체</summary><pre class="ptext">${esc(after)}</pre></details></details>`;
+    <details class="more"><summary>기존 프롬프트 전체</summary>${lazyPre('cmpA', () => withoutRules(() => makePrompt(id, t, lk)))}</details>
+    <details class="more"><summary>개선 프롬프트 전체</summary>${lazyPre('cmpB', () => makePrompt(id, t, lk))}</details></details>`;
 }
 /* ---- A/B 개선 효과 검증: 같은 줄·같은 맥락, 학습 규칙 블록만 다름 ---- */
 const AB_ITEMS = [['의미', '의미 정확성'], ['자연', '자연스러움'], ['구조', '문장 구조'], ['어휘', '어휘 선택'], ['게임', '게임 적합성'], ['정답', '정답 구조'], ['말투', '말투'], ['간결', '간결성']];
 const AB_CRIT = ['의미 바뀜', '정답 바뀜', '복수 정답·정답 불명확', '행동 잘못 전달', '숫자·변수·기호 바뀜', '화면 간 용어 충돌'];
-function abIds(t, lk) {
-  const H = hcmpRows(flowState(t, lk).rows, lk).filter(o => !o.same), HU = hUnits(t), set = new Set();
+function abIds(t, lk, HL) {
+  const H = (HL || hcmpRows(flowState(t, lk).rows, lk)).filter(o => !o.same), HU = hUnits(t), set = new Set();
   H.forEach(o => { const u = HU.of.get(o.r.id); (u ? u.ids : [o.r.id]).forEach(i => set.add(i)); });
   const order = sheetRows(t, lk).map(r => r.id); return order.filter(i => set.has(i)).slice(0, 60);
 }
@@ -2506,7 +2511,7 @@ function abSummary(ab, only) {
   return { n: Object.keys(J).length, it, newCrit, fixed, ok: Object.keys(J).length > 0 && !newCrit.length };
 }
 function abHTML(t, lk) {
-  const ab = abOf(t, lk), ids = abIds(t, lk), cv = learnVer(t, lk), S = abSummary(ab), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), HP = new Map(hcmpRows(flowState(t, lk).rows, lk).map(o => [o.r.id, o]));
+  const HL = hcmpRows(flowState(t, lk).rows, lk), ab = abOf(t, lk), ids = abIds(t, lk, HL), cv = learnVer(t, lk), S = abSummary(ab), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), HP = new Map(HL.map(o => [o.r.id, o]));
   const stale = ab && ab.B && ab.B.rv !== cv;
   /* 규칙의 근거 사례로 쓰인 줄은 ‘학습한 문제’라 효과가 부풀려짐 → 안 쓰인 줄만 따로 집계 */
   const used = new Set(Style.approved(rulesOf(lk), lk, gidOf(t)).flatMap(r => (r.cases || []).concat(r.counters || [])).filter(c => String(c.k).startsWith(gidOf(t) + '|')).map(c => c.id)), HUu = hUnits(t);
@@ -2518,7 +2523,7 @@ function abHTML(t, lk) {
       <li><i>1</i><div><button type="button" class="btn" data-copy="p-abA">A 프롬프트 복사</button> ${pasteBtn('one:abA', 'A 답 붙여 넣기')} ${ab && ab.A ? `<small class="okmsg">A ${Object.keys(ab.A.rows).length}줄</small>` : ''}</div></li>
       <li><i>2</i><div><button type="button" class="btn" data-copy="p-abB">B 프롬프트 복사</button> ${pasteBtn('one:abB', 'B 답 붙여 넣기')} ${ab && ab.B ? `<small class="okmsg">B ${Object.keys(ab.B.rows).length}줄 (규칙 ${esc(ab.B.rv)})</small>` : ''}${stale ? '<small class="badtxt"> 그 뒤 승인 규칙이 바뀜 → B 다시 받기</small>' : ''}</div></li>
       ${ab && ab.A && ab.B ? `<li><i>3</i><div><button type="button" class="btn primary" data-copy="p-abJ">평가 프롬프트 복사</button> ${pasteBtn('one:abJ', '평가 답 붙여 넣기')}</div></li>` : ''}</ol>
-      <details class="more"><summary>프롬프트 보기</summary><pre class="ptext" id="pt-p-abA">${esc(abPrompt(t, lk, false))}</pre><pre class="ptext" id="pt-p-abB">${esc(abPrompt(t, lk, true))}</pre>${ab && ab.A && ab.B ? `<pre class="ptext" id="pt-p-abJ">${esc(abJudgePrompt(t, lk))}</pre>` : ''}</details>`}
+      <details class="more"><summary>프롬프트 보기</summary>${lazyPre('abA', () => abPrompt(t, lk, false), 'id="pt-p-abA"')}${lazyPre('abB', () => abPrompt(t, lk, true), 'id="pt-p-abB"')}${ab && ab.A && ab.B ? lazyPre('abJ', () => abJudgePrompt(t, lk), 'id="pt-p-abJ"') : ''}</details>`}
     ${ab && ab.judge ? `${S.newCrit.length ? `<p class="badtxt"><b>B에서 새로 생긴 중요 오류 ${S.newCrit.length}건</b> — 자연스러워져도 개선 성공으로 보지 않음: ${esc(S.newCrit.map(([i, c]) => `${i} ${c}`).join(', '))}</p>` : '<p class="okmsg">B에서 새로 생긴 중요 오류 없음.</p>'}
       ${S.fixed.length ? `<p class="sb">B에서 사라진 중요 오류: ${esc(S.fixed.map(([i, c]) => `${i} ${c}`).join(', '))}</p>` : ''}
       <p class="sb">학습에 쓰인 문제 ${usedU.size}개는 규칙이 그 사례에서 나와 효과가 부풀려질 수 있음 → 오른쪽 ‘학습 안 쓴 줄’이 실제 효과에 가까움 (${SH.n}줄). B 프롬프트에는 규칙의 예문을 넣지 않고, A·B 모두 시험 줄의 지난 사례는 뺌.</p>
@@ -2938,6 +2943,8 @@ ${specialBlock(t, 'en', 'translate').replace(/\n- 영어 처리:[^\n]*/g, '')}
 - 같은 문구가 여러 화면·파일에 나오면 **한 줄만** 쓴다. 파일 칸에 나오는 파일을 모두 ‘, ’로 쓰고, 화면 칸에 ‘파일: 위치’를 ‘ / ’로 이어 쓴다. 예: 파일 ‘XM_02, XM_05’ / 화면 ‘XM_02: 상단 제목 / XM_05: 안내문’
 - 문장 안에 그림·아이콘이 있으면 그 자리에 [ICON:이름]으로 적는다 (예: [ICON:TV] 위에 픽셀을 올려주세요).
 - 흔한 단어나 말장난이 아닌데 낯선 낱말로 읽히면 비고에 ‘판독 불확실: (읽은 글자)’를 쓴다. 화면의 글자를 고쳐 읽거나 추측하지 않는다.
+- 짧은 문구(2~3글자: 선택지·버튼·감탄사)는 이미지와 글자 하나씩 다시 대조한다. 모양이 비슷한 글자(어/아, 이/어, 오/우, 받침 유무)를 특히 본다. 읽은 글자가 문맥에 어색하면(예: 인사말 선택지인데 ‘아이’) 고쳐 읽지 말고 비고에 ‘판독 불확실: (읽은 글자) — (어색한 이유)’.
+- 모든 화면에 반복되는 공통 문구(버튼 옆 글자, 효과음, 진행 표시, 캐릭터 말풍선)도 빠짐없이 한 줄씩 넣는다. 화면 하나만 봐도 보이는 작은 글자를 건너뛰지 않는다. 마지막에 채팅에 ‘공통 문구 목록’(문구 · 위치 · 줄 번호)을 따로 적어 빠진 것이 없는지 확인한다.
 - 틀린 그림 찾기처럼 1P/2P 문구가 일부러 조금 다르면 비고에 ‘분리 사유: 틀린 그림’을 쓴다 (같은 문구로 합치지 않게).
 - 글자가 같아도 화면마다 역할이 달라 번역이 달라야 하면(예: 같은 ‘시작’이 버튼과 제목) 줄을 나누고, 나눈 줄마다 비고에 ‘분리 사유: (이유)’를 쓴다.
 - ${COMMON_WORDS.join(', ')}처럼 여러 게임 공통 기본 조작 단어는 빼도 된다.
@@ -3435,7 +3442,7 @@ function specialTag(t, row) {
 }
 
 /* ================= 번역 프롬프트 = 공통 지시 + AI별 지시 + 게임별 정보 + 언어별 블록 + 이번 작업 ================= */
-const PROMPT_VER = '2026.11-v33';
+const PROMPT_VER = '2026.12-v34';
 const COMMON_TRANSLATE = `[공통 지시] 오프라인 게임 현지화 번역
 
 1. 역할
@@ -4262,7 +4269,14 @@ ${(() => { const sc = srcConfirmed(t), basis = r => [specialTag(t, r), r.x.redo 
     const bx = [...(anyBt0 ? ['독립 역번역 (원문 안 본 AI)'] : []), ...(multi ? ['비고(사용 횟수)'] : [])], bv = r => [...(anyBt0 ? [(b => b ? `${b.t.replace(/\n/g, ' / ')}${b.amb ? ` (애매: ${b.amb})` : ''}` : '(없음)')(bt0Of(r))] : []), ...(multi ? [r.used] : [])];
     return ref ? tsv(['번호', '확인값', '파일', '화면', '요소', '한국어 원문', 'English(확정, 참조)', LHEAD[lk], bh, ...bx], rows.map(r => [r.id, rowCk(r), r.file, r.screen, r.elem, r.ko.replace(/\n/g, ' / '), enCell(enFor(ref, r)), r.tr.replace(/\n/g, ' / '), basis(r), ...bv(r)]))
       : tsv(['번호', '확인값', '파일', '화면', '요소', '한국어 원문', LHEAD[lk], bh, ...bx], rows.map(r => [r.id, rowCk(r), r.file, r.screen, r.elem, r.ko.replace(/\n/g, ' / '), r.tr.replace(/\n/g, ' / '), basis(r), ...bv(r)])); })()}
-${extra ? '\n# 별도 시트\n' + extra : ''}`;
+${qUnitBlock(t, lk, new Set(rows.map(r => r.id)))}${extra ? '\n# 별도 시트\n' + extra : ''}`;
+}
+/* v34: 문제 단위 넣어 읽기 — 빈칸 문제의 선택지를 지금 번역으로 빈칸에 넣은 문장 (관사·단복수·시제·전치사·정답 하나 확인용) */
+function qUnitBlock(t, lk, ids) {
+  const HU = hUnits(t), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), one = v => String(v || '').replace(/\n/g, ' ');
+  const L = HU.U.filter(u => u.ids.some(i => ids.has(i))).map(u => { const q = RM.get(u.q); if (!q || !/\(\s*\)/.test(q.tr || '')) return ''; const ch = u.ids.slice(1).map(i => RM.get(i)).filter(Boolean); if (!ch.length) return '';
+    return `- ${u.id} (${u.ids.join(', ')}): ${ch.map(c => `${c.id} → ${one(fillBlank(q.tr, c.tr))}`).join('  ·  ')}`; }).filter(Boolean);
+  return L.length ? `\n# 문제 단위 넣어 읽기 (프로그램이 선택지를 빈칸에 넣은 문장)\n- 선택지마다 문법(관사·단복수·시제·전치사·품사)이 맞는지, 정답이 하나로 분명한지 본다. 어긋나면 그 문제의 문제 줄이나 선택지 줄 판정·이유에 ‘넣어 읽기: (무엇이 어긋남)’.\n${L.join('\n')}\n` : '';
 }
 
 /* ---------- 엑셀 올리기 ---------- */
@@ -5951,7 +5965,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.lang) { promptLang = b.dataset.lang; render(true); return; }
   if (b.dataset.copy !== undefined) {
     e.preventDefault(); e.stopPropagation();
-    const pre = $('#pt-' + b.dataset.copy); const txt = pre.textContent;
+    const pre = $('#pt-' + b.dataset.copy); lazyFill(pre); const txt = pre.textContent;
     const orig = b.innerHTML;
     const fallback = () => { const d = b.closest('details'); if (d) d.open = true; pre.closest('details').open = true; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('텍스트를 선택함. Ctrl+C로 복사하기.'); };
     try { navigator.clipboard.writeText(txt).then(() => { b.textContent = '복사됨 ✓'; setTimeout(() => { if (b.isConnected) b.innerHTML = orig; }, 1500); }, fallback); } catch { fallback(); }
