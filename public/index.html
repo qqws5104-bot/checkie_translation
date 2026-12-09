@@ -173,11 +173,9 @@ button.dot { width: 22px; height: 22px; vertical-align: -6px; cursor: pointer; b
 .htr { font-size: 16px; margin-top: 4px; }
 .hmeta { font-size: 13px; color: var(--muted); }
 .hacts { display: flex; gap: 6px; }
-.hcmp { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 15px; }
-.hcmp span { display: block; font-size: 12px; color: var(--muted); }
 .hwarn { grid-column: 1 / -1; color: var(--accent); font-size: 14px; font-weight: 700; }
 .hcalm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
-@media (max-width: 640px) { .hrow { grid-template-columns: 1fr; } .hcmp { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .hrow { grid-template-columns: 1fr; } }
 .setup { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
 .setup > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .setup > summary::-webkit-details-marker { display: none; }
@@ -788,7 +786,6 @@ h1 { font-size: 22px; }
 .rcact { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; } .rulecard .rcact input { flex: 1 1 200px; min-width: 0; height: 30px; min-height: 0; padding: 2px 8px; font-size: 14px; }
 .btn.sm { padding: 3px 10px; font-size: 13px; min-height: 0; } .rcmore > summary { font-size: 13px; } .rcedit { display: grid; gap: 4px; margin-top: 6px; }
 .lrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 6px 0; } .lrow > b { min-width: 52px; }
-details.learn > summary { font-size: 16px; }
 .rulecard.pass { border-left: 4px solid var(--ok); } .rulecard.rev { border-left: 4px solid #d9a400; } .rulecard.fail { opacity: .6; }
 .rulecard p { margin: 4px 0; } .rcases { margin: 4px 0 4px 18px; font-size: 14px; }
 .pzlist { display: grid; gap: 8px; }
@@ -1002,8 +999,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
     <h2 id="fr-title">번역 기록 전체 리셋</h2>
     <div class="frlangs" id="fr-langs" role="group" aria-label="리셋할 언어"></div>
     <div class="reset-box">
-      <p><b>지워지는 것</b> · 고른 언어의 번역, 검수, 승인, 수정 이력, 사람 번역 비교, 퍼즐 확인, 진행 단계, 올린 번역 엑셀</p>
-      <p><b>옮기는 것</b> · 사람 번역 비교 교훈(‘AI 오류’ 판정) → 언어 프로필. 다른 게임 번역에도 계속 들어감</p>
+      <p><b>지워지는 것</b> · 고른 언어의 번역, 검수, 승인, 수정 이력, 올린 사람 번역 기록, 퍼즐 확인, 진행 단계, 올린 번역 엑셀</p>
       <p><b>남는 것</b> · 원문 분석, 게임 이해, 게임 정보, 용어집, 금지 짝, 리셋 기록(누가 언제)</p>
       <p><b>순서</b> · ① 백업 파일 다운로드 + 서버 사본(30일) → ② 교훈 옮기기 → ③ 리셋</p>
       <p><b>되돌리기</b> · 대표 관리자가 ‘회원 관리 → 운영 점검 → 백업으로 되돌리기’에 그 백업 파일을 올림 (이 게임의 그 언어만 되돌아감)</p>
@@ -1031,7 +1027,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 <script src="reset.js"></script>
 <script src="cards.js"></script>
 <script src="redo.js"></script>
-<script src="style.js"></script>
 <script src="seed.js"></script>
 <script src="store.js"></script>
 
@@ -1929,8 +1924,8 @@ function issuesOf(r) {
     if (rvBin(rv, '용어') !== 'PASS') add('용어 불일치', `용어 ${rvBin(rv, '용어')}`);
     if (rv.flip) add('판정 번복', `같은 번역인데 이전 검수 ${rv.flip.from} → 이번 ${aiNow(rv)}`);
   }
-  [['hangul', '번역 오류'], ['opVerb', '기능(정답·규칙)'], ['opRead', '기능(정답·규칙)'], ['shareTerm', '기능(정답·규칙)'], ['opForm', '원문 확인(HOLD)'], ['srcNear', '원문 확인(HOLD)'], ['nearIncons', '용어 불일치'], ['banPair', '용어 불일치'], ['methSim', '방식 판정'], ['clsSim', '방식 판정'], ['uScreen', '문맥 오류'], ['uTerm', '용어 불일치'], ...PZ_KEYS.map(k => [k, '기능(정답·규칙)']), ['pzSolve', '기능(정답·규칙)'], ['redoMissing', '기능(정답·규칙)'], ['srcSuffix', '원문 확인(HOLD)'], ['readSus', '원문 확인(HOLD)'], ['script', 'UI·표기'], ['long', 'UI·표기'], ['longF', 'UI·표기'], ['typo', '오탈자'], ['gram', '통사구조(문법)'], ['unfin', '통사구조(문법)'], ['sym', 'UI·표기'], ['enOut', '용어 불일치'], ['enWhy', '용어 불일치'], ['zhMix', '말투'], ['flip', null], ['ctx', null], ['ctxF', null], ['srcChg', '원문 확인(HOLD)'], ['srcDiff', '원문 확인(HOLD)']].forEach(([k, ty]) => ty && op(k).forEach(m => add(ty, m)));
-  const known = new Set(['opVerb', 'opRead', 'opForm', 'shareTerm', 'nearIncons', 'srcNear', 'banPair', 'clsSim', 'methSim', 'uScreen', 'uTerm', ...PZ_KEYS, 'pzSolve', 'redoMissing', 'srcSuffix', 'readSus', 'hangul', 'script', 'long', 'longF', 'typo', 'gram', 'unfin', 'sym', 'enOut', 'enWhy', 'zhMix', 'flip', 'ctx', 'ctxF', 'srcChg', 'srcDiff', 'xcmp', 'btShift', 'btFar', 'term', 'avoid', 'tm', 'honor', 'lines', 'empty', 'negAdd', 'neg', 'num', 'var', 'relSwap', 'enPz', 'methX', 'methChg', 'methInc']);
+  [['hangul', '번역 오류'], ['opVerb', '기능(정답·규칙)'], ['opRead', '기능(정답·규칙)'], ['shareTerm', '기능(정답·규칙)'], ['opForm', '원문 확인(HOLD)'], ['srcNear', '원문 확인(HOLD)'], ['nearIncons', '용어 불일치'], ['용어 불일치'], ['methSim', '방식 판정'], ['clsSim', '방식 판정'], ['uScreen', '문맥 오류'], ['uTerm', '용어 불일치'], ...PZ_KEYS.map(k => [k, '기능(정답·규칙)']), ['pzSolve', '기능(정답·규칙)'], ['redoMissing', '기능(정답·규칙)'], ['srcSuffix', '원문 확인(HOLD)'], ['readSus', '원문 확인(HOLD)'], ['script', 'UI·표기'], ['long', 'UI·표기'], ['longF', 'UI·표기'], ['typo', '오탈자'], ['gram', '통사구조(문법)'], ['unfin', '통사구조(문법)'], ['sym', 'UI·표기'], ['enOut', '용어 불일치'], ['enWhy', '용어 불일치'], ['zhMix', '말투'], ['flip', null], ['ctx', null], ['ctxF', null], ['srcChg', '원문 확인(HOLD)'], ['srcDiff', '원문 확인(HOLD)']].forEach(([k, ty]) => ty && op(k).forEach(m => add(ty, m)));
+  const known = new Set(['opVerb', 'opRead', 'opForm', 'shareTerm', 'nearIncons', 'srcNear', 'clsSim', 'methSim', 'uScreen', 'uTerm', ...PZ_KEYS, 'pzSolve', 'redoMissing', 'srcSuffix', 'readSus', 'hangul', 'script', 'long', 'longF', 'typo', 'gram', 'unfin', 'sym', 'enOut', 'enWhy', 'zhMix', 'flip', 'ctx', 'ctxF', 'srcChg', 'srcDiff', 'xcmp', 'btShift', 'btFar', 'term', 'avoid', 'tm', 'honor', 'lines', 'empty', 'negAdd', 'neg', 'num', 'var', 'relSwap', 'enPz', 'methX', 'methChg', 'methInc']);
   (r.open || []).filter(o => !known.has(o[0])).forEach(o => add('기타 점검', o[1]));
   [['xcmp', '의미 불일치'], ['btShift', '의미 불일치'], ['btFar', '의미 불일치'], ['term', '용어 불일치'], ['avoid', '용어 불일치'], ['tm', '용어 불일치'], ['honor', '말투'], ['lines', '누락·추가'], ['empty', '누락·추가'], ['negAdd', '누락·추가'], ['neg', '기능(정답·규칙)'], ['num', '기능(정답·규칙)'], ['var', '기능(정답·규칙)'], ['relSwap', '기능(정답·규칙)'], ['enPz', '기능(정답·규칙)'], ['methX', '방식 판정'], ['methChg', '방식 판정'], ['methInc', '방식 판정']].forEach(([k, ty]) => op(k).forEach(m => add(ty, m)));
   op('ctx').concat(op('ctxF')).forEach(m => add(/용어/.test(m) ? '용어 불일치' : /말투/.test(m) ? '말투' : '문맥 오류', m));
@@ -1963,9 +1958,18 @@ const err3Txt = r => { const L = err3Of(r); return ERR3.map(([c]) => { const u =
 /* 길이 한도 (우선순위): ① 원문표 줄별 칸 한도(글자 수, FAIL) ② 요소별 칸 폭(게임 설정, FAIL) ③ 언어별 비율(REVIEW)
  * 요소별 칸 폭 (v37): 고정폭 글꼴 기준 — 영문 1, 한글·한자·가나 2. 줄 또는 ‘ · ’ 조각마다 잼 (Rules.cellW) */
 const elemsOf = r => { const b = r.b || {}; return [...new Set([r.elem, b.elem, ...((b.places || []).map(p => p.elem))].filter(Boolean))]; };
+/* v38: 요소마다 기본 한도 = 그 요소에서 가장 긴 한국어 원문의 폭 (한국어 화면에 이미 들어간 크기). 직접 넣은 한도가 있으면 그것 */
+const AUTO_LIM = new WeakMap();
+function elemAutoMap(t) {
+  if (!t || !t.source) return new Map();
+  let m = AUTO_LIM.get(t.source); if (m) return m; m = new Map();
+  baseRows(t).forEach(b => { const w = Rules.cellW(b.ko); elemsOf({ b }).forEach(e => { const k = Rules.elemKey(e); m.set(k, Math.max(m.get(k) || 0, w)); }); });
+  AUTO_LIM.set(t.source, m); return m;
+}
 function elemLimOf(t, r) {
-  const M = (t && t.elemLim) || {}; let best = null;
-  elemsOf(r).forEach(e => { const v = M[Rules.elemKey(e)]; if (v && v.n > 0 && (!best || v.n < best.n)) best = { n: v.n, elem: v.name || e }; });
+  const M = (t && t.elemLim) || {}, A = elemAutoMap(t); let best = null;
+  elemsOf(r).forEach(e => { const k = Rules.elemKey(e), v = M[k], o = v && v.n > 0 ? { n: v.n, elem: v.name || e, auto: false } : A.get(k) > 0 ? { n: A.get(k), elem: e, auto: true } : null;
+    if (o && (!best || o.n < best.n)) best = o; });
   return best;
 }
 const LEN_RATIO = { en: [2.6, 8], ja: [1.6, 4], zh: [1.3, 3] };
@@ -1973,13 +1977,13 @@ const lenCount = v => [...String(v || '').replace(/\s/g, '')].length;
 function limOf(lk, r, t) {
   const m = String((r.b && r.b.lim) || '').match(/\d+/);
   if (m && Number(m[0]) > 0) return { n: Number(m[0]), hard: true, how: `칸 한도 ${m[0]}자` };
-  const E = elemLimOf(t, r); if (E) return { n: E.n, hard: true, w: true, elem: E.elem, how: `‘${E.elem}’ 칸 폭 ${E.n}` };
+  const E = elemLimOf(t, r); if (E) return E.auto ? { n: E.n, hard: false, w: true, auto: true, elem: E.elem, how: `‘${E.elem}’ 가장 긴 원문 폭 ${E.n}` } : { n: E.n, hard: true, w: true, elem: E.elem, how: `‘${E.elem}’ 칸 폭 ${E.n}` };
   const k0 = lenCount(r.ko); if (!k0) return null; const [k, a] = LEN_RATIO[lk] || [1.5, 4];
   return { n: Math.ceil(k0 * k + a), hard: false, how: `원문 ${k0}자 × ${k} + ${a}` };
 }
 function lenOf(lk, r, t) {
   const L = limOf(lk, r, t); if (!L || !r.tr) return null;
-  if (L.w) { const n = Rules.cellW(r.tr); return Object.assign({}, L, { len: n, over: n > L.n, msg: `칸 폭을 넘음 (가장 넓은 칸 ‘${Rules.widestCell(r.tr)}’ = ${n} / ${L.how}) — 영문 1·한글·한자·가나 2로 셈. 줄이거나 예외 사유` }); }
+  if (L.w) { const n = Rules.cellW(r.tr); return Object.assign({}, L, { len: n, over: n > L.n, msg: `칸 폭을 넘음 (가장 넓은 칸 ‘${Rules.widestCell(r.tr)}’ = ${n} / ${L.how}) — 영문 1·한글·한자·가나 2로 셈.${L.auto ? ' 한국어 화면보다 넓음 → 칸에 들어가는지 확인' : ''} 줄이거나 예외 사유` }); }
   const n = L.hard ? [...String(r.tr).replace(/\n/g, '')].length : lenCount(r.tr);
   return Object.assign({}, L, { len: n, over: n > L.n, msg: `길이 한도를 넘음 (${n}자 / ${L.how} = ${L.n}자) — 칸 넘침 확인. 줄이거나 예외 사유` });
 }
@@ -2033,14 +2037,6 @@ function verifySteps(t, lk, r) {
 }
 const stepsTxt = S => S.map(x => `${x.name} ${x.v}`).join(' → ');
 const firstTodo = S => { const x = S.find(y => y.v === 'FAIL') || S.find(y => y.v === 'HOLD') || S.find(y => y.v === 'REVIEW'); return x ? `${x.name} ${x.v}: ${x.msg || '확인'}` : S.some(y => y.v === '미검수') ? '독립 검수 전' : ''; };
-/* ===== 사람 번역 vs AI 번역 비교 =====
-   사람 번역 = 올린 사람 번역본(x.human) 또는 사이트에서 사람·현지인이 고친 번역. AI 번역 = 사람이 처음 고치기 전 번역.
-   판정 AI에게는 어느 쪽이 사람인지 숨김(번역 1·2를 줄마다 섞음) → ‘사람이 맞겠지’ 편향을 막음 */
-const HD_V = ['AI 오류', '사람 오류', '둘 다 가능', '둘 다 오류'];
-const HD_WHY = ['퍼즐 기능 손실', '맥락 정보 부족', '용어·고유명사', '관용 표현', '문법(관사·단복수·시제)', '부사·강조', '길이·UI 제약', '말투·캐릭터', '문화 현지화', '직역·의역 선택', '단순 실수(오탈자·누락)', '원문 판독·누락', '기타'];
-/* v33: 번역 판단 9개 항목 (차이 판정에서 항목별로 어느 쪽이 나은지) */
-const HD_ITEMS = [['의미', '의미 전달'], ['구조', '문장 구조'], ['자연', '자연스러움'], ['어휘', '어휘 선택'], ['간결', '간결성'], ['게임', '게임 적합성'], ['정답', '정답 구조'], ['현지화', '현지화 판단'], ['말투', '캐릭터 표현']];
-const HD_STYLE = ['문장 구조', '어휘 선택', '불필요한 표현 제거', '문체·말투', '의역·현지화 판단', '문맥에 따른 선택', '표기·형식', '없음'];
 /* 문제 단위: 원문 분석의 정답 표(문제 + 선택지 번호). 없으면 null */
 function hUnits(t) {
   const A = (((t || {}).source || {}).answers) || [], seen = new Set(), U = [];
@@ -2048,208 +2044,7 @@ function hUnits(t) {
   const of = new Map(); U.forEach(u => u.ids.forEach(i => { if (!of.has(i)) of.set(i, u); }));
   return { U, of };
 }
-/* 번역 1·2 섞기: 같은 문제의 줄은 같은 쪽으로 (문제와 선택지를 한 덩어리로 보게) */
-const hpFlipT = (t, id) => { const u = hUnits(t).of.get(String(id).toUpperCase()); return hpFlip(u ? u.id : id); };
 const fillBlank = (q, c) => /\(\s*\)/.test(String(q)) ? String(q).replace(/\(\s*\)/, `[${String(c).replace(/\n/g, ' ')}]`) : '';
-const isHumanVer = h => h && (h.kind === 'human' || h.kind === 'native' || /사람|현지인/.test(`${h.stage || ''} ${h.type || ''}`));
-function hpairOf(r) {
-  const hs = r.x.hist || [], i = hs.findIndex(isHumanVer), ai = i >= 0 ? String(hs[i].from || '') : String(r.tr || '');
-  if (r.x.human && r.x.human.tr) return { ai, hu: String(r.x.human.tr), src: '사람 번역본', by: r.x.human.by || '' };
-  if (i >= 0 && normKo(r.tr) !== normKo(ai)) return { ai, hu: String(r.tr || ''), src: hs[i].kind === 'native' ? '현지인 수정' : '사이트 수정', by: hs[i].by || '' };
-  return null;
-}
-const hpKey = pr => trCk(pr.ai + '\u0001' + pr.hu);
-const hpSame = pr => String(pr.ai).replace(/\s+/g, ' ').trim() === String(pr.hu).replace(/\s+/g, ' ').trim();
-const hpFlip = id => [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % 2 === 1;   /* true면 번역 1 = 사람 */
-const ADV_JA = ['もう', 'まだ', 'また', 'すぐ', 'ちょっと', 'とても', '必ず', '全部', '一緒に', 'もっと', '先に', 'ぜひ', 'やっと', 'ずっと', 'きっと', '少し'];
-const ADV_ZH = ['再', '又', '也', '都', '还', '就', '才', '很', '一起', '马上', '已经', '一定', '一点', '更', '只'];
-function hDiff(lk, a, b) {
-  const D = { art: [], adv: [], num: [], rm: [], ad: [], len: 0, sim: 0 }, la = lenCount(a), lb = lenCount(b);
-  D.len = la ? Math.round((lb - la) / la * 100) : 0; D.sim = Math.round((simKo(a, b) || 0) * 100);
-  if (lk === 'en') {
-    const W = v => String(v).toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || [], wa = W(a), wb = W(b), cnt = L => L.reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map()), ca = cnt(wa), cb = cnt(wb);
-    const df = pred => { const o = []; new Set([...ca.keys(), ...cb.keys()]).forEach(w => { if (!pred(w)) return; const x = ca.get(w) || 0, y = cb.get(w) || 0; if (x !== y) o.push(`${w} ${x}→${y}`); }); return o; };
-    const isAdv = w => EN_ADV.has(w) || (/ly$/.test(w) && w.length > 4 && !NOT_LY.has(w));
-    D.art = df(w => ['a', 'an', 'the'].includes(w)); D.adv = df(isAdv);
-    const stem = w => w.replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/s$/, ''), sa = new Map(wa.map(w => [stem(w), w])), sb = new Map(wb.map(w => [stem(w), w]));
-    sa.forEach((w, k) => { const v = sb.get(k); if (v && v !== w && k.length > 2 && !EN_ADV.has(w)) D.num.push(`${w} → ${v}`); });
-    const skip = w => ['a', 'an', 'the'].includes(w) || isAdv(w) || D.num.some(x => x.split(' → ').includes(w));
-    D.rm = [...ca.keys()].filter(w => !cb.has(w) && !skip(w)); D.ad = [...cb.keys()].filter(w => !ca.has(w) && !skip(w));
-  } else {
-    const has = (v, w) => String(v).split(w).length - 1;
-    (lk === 'ja' ? ADV_JA : ADV_ZH).forEach(w => { const x = has(a, w), y = has(b, w); if (x !== y) D.adv.push(`${w} ${x}→${y}`); });
-    (lk === 'ja' ? ['たち', '達'] : ['们']).forEach(w => { const x = has(a, w), y = has(b, w); if (x !== y) D.num.push(`${w} ${x}→${y}`); });
-  }
-  return D;
-}
-const hDiffTxt = D => [D.art.length ? `관사 ${D.art.join(', ')}` : '', D.adv.length ? `부사 ${D.adv.join(', ')}` : '', D.num.length ? `단복수 ${D.num.join(', ')}` : '', D.rm.length ? `AI에만: ${D.rm.slice(0, 6).join(' ')}` : '', D.ad.length ? `사람에만: ${D.ad.slice(0, 6).join(' ')}` : '', D.len ? `길이 ${D.len > 0 ? '+' : ''}${D.len}% (사람 기준)` : ''].filter(Boolean).join(' · ');
-function hcmpRows(rows, lk) { return rows.map(r => { const pr = hpairOf(r); if (!pr || !pr.hu.trim()) return null; const same = hpSame(pr), hd = r.x.hdiff && r.x.hdiff.k === hpKey(pr) ? r.x.hdiff : null; return { r, pr, same, D: same ? null : hDiff(lk, pr.ai, pr.hu), hd }; }).filter(Boolean); }
-function hcmpStats(L) {
-  const cnt = arr => arr.reduce((m, k) => (m[k] = (m[k] || 0) + 1, m), {}), dif = L.filter(o => !o.same), done = dif.filter(o => o.hd);
-  return { n: L.length, dif: dif.length, done: done.length, v: cnt(done.map(o => o.hd.v)), why: cnt(done.map(o => o.hd.why)), err: cnt(done.flatMap(o => o.hd.types || [])),
-    art: dif.filter(o => o.D.art.length).length, adv: dif.filter(o => o.D.adv.length).length, num: dif.filter(o => o.D.num.length).length };
-}
-const cntTxt = m => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · ') || '-';
-function hdiffPrompt(t, lk) {
-  const L = LANGS.find(l => l.key === lk), all = hcmpRows(flowState(t, lk).rows, lk), todo = all.filter(o => !o.same && !o.hd);
-  /* v33: 문제 단위 구조 — 문제 문장 빈칸에 선택지를 넣은 문장 (번역 1·2 각각) */
-  const HU = hUnits(t), PM = new Map(all.map(o => [o.r.id, o])), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), todoIds = new Set(todo.map(o => o.r.id));
-  const units = HU.U.filter(u => u.ids.some(i => todoIds.has(i))).map(u => { const f = hpFlip(u.id), side = (id, k) => { const o = PM.get(id), r = RM.get(id); if (!o) return r ? r.tr : ''; return (k === 1) === f ? o.pr.hu : o.pr.ai; };
-    const one = k => { const q = side(u.q, k); const ch = u.ids.slice(1).map(i => side(i, k)).filter(Boolean); const fl = ch.map(c => fillBlank(q, c)).filter(Boolean); return `번역 ${k}: ${String(q).replace(/\n/g, ' ')} | 선택지 ${ch.join(' / ')}${fl.length ? `\n    넣어 읽기: ${fl.join('  ·  ')}` : ''}`; };
-    return `- ${u.id} (번호 ${u.ids.join(', ')}) — 원문: ${String((RM.get(u.q) || {}).ko || '').replace(/\n/g, ' ')}\n  ${one(1)}\n  ${one(2)}`; });
-  return `규칙 버전 ${PROMPT_VER} · 번역 비교 심사 · ${L.label}
-
-# 역할
-너는 같은 한국어 원문을 옮긴 두 ${L.label} 번역(번역 1, 번역 2)을 비교하는 심사자다. 두 번역이 누가 만든 것인지는 알려 주지 않는다. 원문·화면·게임 기능만 기준으로 판단한다.
-첨부한 PNG가 있으면 화면을 보고 판단한다.
-
-${gameInfoBlock(t, lk)}
-${understandBlock(t)}
-# 판단 기준
-- 판정: ‘1만 맞음’ / ‘2만 맞음’ / ‘둘 다 맞음’(둘 다 원문 뜻과 기능을 지키고 차이는 표현 취향) / ‘둘 다 틀림’ 중 하나.
-- 차이가 곧 오류는 아니다. 더 자연스럽다는 이유만으로 한쪽을 틀렸다고 하지 않는다. 틀렸다고 할 때는 원문의 무엇을 놓쳤는지 쓴다.
-- 틀린 쪽의 오류 유형 (해당하는 것 쉼표, 둘 다 맞으면 ‘없음’):
-${ERR3.map(([c, X]) => `  - ${errCat(c)}: ${X.map(x => `${x}(${ERR3_DESC[x]})`).join(' / ')}`).join('\n')}
-- 차이가 생긴 이유 (하나만): ${HD_WHY.join(' / ')}
-${grammarFocus(lk, 'review')}
-- 관사·부사·단복수: 두 번역의 차이를 ‘번역 1: … / 번역 2: …’로 쓰고 어느 쪽이 원문에 맞는지 쓴다. 차이가 없으면 ‘-’.
-- 원문(한국어) 판독이 틀렸거나 문구가 빠져서 생긴 차이면 이유를 ‘원문 판독·누락’으로 쓴다 (번역 실력 문제가 아님).
-- 문제·선택지는 한 문제씩 함께 본다: 아래 ‘문제 단위 구조’의 넣어 읽기 문장이 선택지마다 문법(관사·단복수·시제·전치사·품사)이 맞는지, 정답이 하나로 분명한지 본다. 선택지 줄만 따로 판정하지 않는다.
-- 항목별 판정 (9개, 각각 1 / 2 / 같음 / - 중 하나): ${HD_ITEMS.map(([k, n]) => `${k}=${n}`).join(', ')}. 형식: ‘의미=같음; 구조=2; 자연=2; 어휘=1; 간결=2; 게임=같음; 정답=같음; 현지화=-; 말투=같음’. 해당 없으면 ‘-’.
-- 판단 근거: 더 나은 쪽이 있으면 왜 나은지 구체적으로 (원문의 어느 부분, 두 표현의 뜻·쓰임 차이, 플레이어가 받아들이는 차이). ‘더 자연스러움’만으로 쓰지 않는다.
-- 번역 방식: ‘1=직역/의역/재설계, 2=…’ (재설계 = 문제를 다른 소재로 바꿈)
-- 스타일 차이 유형 (둘 다 맞을 때, 하나 이상 쉼표): ${HD_STYLE.join(' / ')}
-- 다음 번역 원칙 후보: 이 사례에서 일반화할 수 있는 판단 원칙 한 문장. 이 줄에만 해당하면 ‘-’. 사례 하나로 규칙을 단정하지 않는다.
-- 표의 ‘자동으로 찾은 차이’는 프로그램이 단어를 비교한 후보다. 틀릴 수 있으니 그대로 믿지 않는다.
-
-# 비교할 줄
-${tsv(['번호', '한국어 원문', '번역 1', '번역 2', '자동으로 찾은 차이'], todo.map(o => { const f = hpFlipT(t, o.r.id), a = f ? o.pr.hu : o.pr.ai, b = f ? o.pr.ai : o.pr.hu; return [o.r.id, o.r.ko.replace(/\n/g, ' / '), a.replace(/\n/g, ' / '), b.replace(/\n/g, ' / '), hDiffTxt(f ? hDiff(lk, o.pr.hu, o.pr.ai) : o.D).replace(/AI에만/g, '1에만').replace(/사람에만/g, '2에만').replace(/\(사람 기준\)/, '(2 기준)')]; }))}
-
-${units.length ? `# 문제 단위 구조 (같은 문제의 줄은 같은 쪽이 번역 1·2)\n${units.join('\n')}\n\n` : ''}# 결과물: 시트 \`차이 판정\` — 번호 | 차이 요약 | 판정 | 틀린 쪽의 오류 유형 | 차이가 생긴 이유 | 설명 | 관사·부사·단복수 | 원문 의미·게임 기능 | 항목별 판정 | 판단 근거 | 번역 방식 | 스타일 차이 유형 | 다음 번역 원칙 후보
-- 위 번호 ${todo.length}개를 같은 순서로 모두 쓴다. 설명은 한국어로, 원문의 어느 부분 때문인지 구체적으로.
-- 첫 행은 제목. 엑셀을 만들 수 없으면 같은 표를 채팅에 표로 쓴다.`;
-}
-async function applyHuman(tables) {
-  const t = cur().data, lk = promptLang, rows = sheetRows(t, lk), valid = new Map(rows.map(r => [normId(r.id), r])), byKo = new Map(rows.map(r => [normKo(r.ko), r]));
-  const tb = tables.find(r => (r[0] || []).map(normHead).some(h => h.startsWith('사람번역'))) || tables.find(r => (r[0] || []).some(h => TR_HEAD[lk].test(String(h).trim())));
-  if (!tb || tb.length < 2) { toast('사람 번역 열을 찾지 못함. 열: 번호 | 사람 번역 (또는 한국어 원문 | 사람 번역)', 6000); return; }
-  const h = tb[0].map(normHead), iNo = h.findIndex(x => x === '번호' || x === 'id'), iKo = h.findIndex(x => x.includes('원문')), iH = h.findIndex(x => x.startsWith('사람번역')) >= 0 ? h.findIndex(x => x.startsWith('사람번역')) : tb[0].findIndex(x => TR_HEAD[lk].test(String(x).trim()));
-  const got = []; let miss = 0;
-  tb.slice(1).forEach(r0 => { const tr = String(r0[iH] ?? '').trim(); if (!tr || tr === '-') return; const r = (iNo >= 0 && valid.get(normId(r0[iNo]))) || (iKo >= 0 && byKo.get(normKo(r0[iKo]))); if (!r) { miss++; return; } got.push([r.id, tr]); });
-  if (!got.length) { toast('맞는 줄이 없음. 번호나 한국어 원문이 이 게임과 같아야 함.', 5000); return; }
-  await saveWork(items => { got.forEach(([id, tr]) => { const x = items[id] = items[id] || {}; x.human = { tr, by: meName(), at: nowISO() }; }); return got.length; }, () => '');
-  rvTab = 'hcmp'; render(true);
-  const L = hcmpRows(sheetRows(cur().data, lk), lk);
-  toast(`사람 번역 ${got.length}줄 올림 · AI 번역과 다른 줄 ${L.filter(o => !o.same).length}개${miss ? ` · 맞는 줄이 없어 버린 행 ${miss}` : ''}. 차이 판정 프롬프트로 이유를 받기.`, 6000);
-}
-/* v33: 차이 판정 확장 칸 읽기 (번역 1·2 → AI·사람으로 되돌림). 칸이 없으면 예전 형식 그대로 */
-function hdExtra(r0, ix, f, swap) {
-  const cell = i => i >= 0 ? String(r0[i] ?? '').trim() : '', side = v => { const x = String(v).replace(/\s/g, ''); return x === '1' ? (f ? '사람' : 'AI') : x === '2' ? (f ? 'AI' : '사람') : /같/.test(x) ? '같음' : '-'; };
-  const items = {}; cell(ix.iI).split(/[;；\n]/).forEach(p => { const m = p.match(/([가-힣]+)\s*[=:：]\s*(\S+)/); if (m && HD_ITEMS.some(([k]) => k === m[1])) items[m[1]] = side(m[2]); });
-  const mt = {}; cell(ix.iMt).split(/[,，;/]/).forEach(p => { const m = p.match(/([12])\s*[=:：]\s*(직역|의역|재설계|재구성)/); if (m) mt[(m[1] === '1') === f ? 'hu' : 'ai'] = m[2] === '재구성' ? '재설계' : m[2]; });
-  const st = HD_STYLE.filter(k => cell(ix.iSt).replace(/\s/g, '').includes(k.replace(/\s/g, '')) && k !== '없음');
-  const pr = cell(ix.iP);
-  return { mean: swap(cell(ix.iM)), items, basis: swap(cell(ix.iB)), meth: mt, stype: st, prin: pr && pr !== '-' ? swap(pr) : '' };
-}
-async function applyHdiff(tables) {
-  const tb = tables.find(r => r.sheet === '차이 판정') || tables.find(r => (r[0] || []).map(normHead).some(h => h.startsWith('차이가생긴')));
-  if (!tb || tb.length < 2) { toast('‘차이 판정’ 표를 찾지 못함. AI 답 전체를 붙여 넣기.', 5000); return; }
-  const h = tb[0].map(normHead), ix = f => h.findIndex(f), iNo = Math.max(0, ix(x => x === '번호' || x === 'id')), iV = ix(x => x === '판정'), iS = ix(x => x.startsWith('차이요약')), iE = ix(x => x.includes('오류유형')), iW = ix(x => x.startsWith('차이가생긴')), iN = ix(x => x === '설명'), iG = ix(x => x.startsWith('관사')), iM = ix(x => x.startsWith('원문의미')), iI = ix(x => x.startsWith('항목별')), iB = ix(x => x.startsWith('판단근거')), iMt = ix(x => x.startsWith('번역방식')), iSt = ix(x => x.startsWith('스타일차이')), iP = ix(x => x.startsWith('다음번역'));
-  const t = cur().data, lk = promptLang, L = hcmpRows(sheetRows(t, lk), lk), M = new Map(L.map(o => [normId(o.r.id), o])), out = []; let bad = 0;
-  tb.slice(1).forEach(r0 => { const o = M.get(normId(r0[iNo])); if (!o || o.same) return; const v0 = String(r0[iV] || '').replace(/\s/g, ''), f = hpFlipT(t, o.r.id);
-    const v = /둘다맞|둘다가능/.test(v0) ? '둘 다 가능' : /둘다틀/.test(v0) ? '둘 다 오류' : /^1만/.test(v0) ? (f ? 'AI 오류' : '사람 오류') : /^2만/.test(v0) ? (f ? '사람 오류' : 'AI 오류') : '';
-    if (!v) { bad++; return; }
-    const w0 = String(r0[iW] || '').trim(), why = HD_WHY.find(k => normHead(w0).startsWith(normHead(k).slice(0, 4))) || '기타';
-    const swap = x => String(x || '').replace(/번역\s*1/g, '§A').replace(/번역\s*2/g, '§B').replace(/§A/g, f ? '사람' : 'AI').replace(/§B/g, f ? 'AI' : '사람');
-    out.push([o.r.id, { k: hpKey(o.pr), v, types: v === '둘 다 가능' ? [] : parseErr3(r0[iE]), why, why0: w0, sum: swap(r0[iS]), note: swap(r0[iN]), gram: iG >= 0 && String(r0[iG] || '').trim() !== '-' ? swap(r0[iG]) : '', at: nowISO(), by: revAiOf(t, lk, 'cross'),
-      ...(iI >= 0 ? hdExtra(r0, { iM, iI, iB, iMt, iSt, iP }, f, swap) : {}) }]); });
-  await saveWork(items => { out.forEach(([id, d]) => { const x = items[id] = items[id] || {}; x.hdiff = d; }); return out.length; }, () => '');
-  render(true);
-  toast(`차이 판정 ${out.length}줄 반영${bad ? ` · 판정 값이 이상한 ${bad}줄은 버림` : ''}. AI 오류로 판정된 이유는 다음 번역·검수 프롬프트에 들어감.`, 6000);
-}
-/* 지난 비교에서 AI가 틀린 점 → 번역·검수 프롬프트로 (모든 게임, 같은 언어) */
-/* 사람 번역 비교에서 ‘AI 오류’로 판정된 줄 → 교훈 (게임별). 리셋할 때 언어 프로필로 옮김 */
-function lessonsOfGame(g, lk) {
-  let rs = []; try { rs = sheetOf(g.data, lk) ? sheetRowsRaw(g.data, lk) : []; } catch (e) { rs = []; }
-  const out = [];
-  rs.forEach(r => { const pr = hpairOf(r); if (!pr || !r.x.hdiff || r.x.hdiff.k !== hpKey(pr) || r.x.hdiff.v !== 'AI 오류') return; out.push({ k: `${g.id}|${r.id}|${hpKey(pr)}`, g: g.data.name || g.id, id: r.id, ko: r.ko, ai: pr.ai, hu: pr.hu, why: r.x.hdiff.why || '', note: r.x.hdiff.note || r.x.hdiff.sum || '', err: (r.x.hdiff.types || []).join(', '), at: r.x.hdiff.at || '' }); });
-  return out;
-}
-/* 프롬프트에 넣는 교훈 = 지금 게임들의 교훈 + 언어 프로필에 옮겨 둔 교훈 (같은 키는 한 번) */
-function lessonsAll(lk) {
-  const seen = new Set(), all = [];
-  (themes || []).forEach(g => lessonsOfGame(g, lk).forEach(o => { if (!seen.has(o.k)) { seen.add(o.k); all.push(o); } }));
-  ((((langProf || {})[lk] || {}).lessons) || []).forEach(o => { if (o && o.k && !seen.has(o.k)) { seen.add(o.k); all.push(Object.assign({ prof: true }, o)); } });
-  return all;
-}
-function hcmpLessons(t, lk, skip) {
-  const gid = gidOf(t), all = lessonsAll(lk).filter(o => o.why && !Style.NOT_CASE_WHY.test(o.why) && !(skip && skip.has(o.id) && String(o.k).startsWith(gid + '|')));
-  if (!all.length) return '';
-  const by = {}; all.forEach(o => (by[o.why] = by[o.why] || []).push(o));
-  const top = Object.entries(by).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
-  const one = s => String(s || '').replace(/\n/g, ' ');
-  return `# 사람 번역과 비교했을 때 AI가 틀렸던 개별 사례 (지난 비교 ${all.length}건 · 판정 AI가 고른 사례이고 확정 규칙이 아님 · 같은 실수를 하지 않되, 승인된 학습 규칙과 다르면 승인 규칙을 따른다)
-${top.map(([w, L]) => `- ${w} ${L.length}건. 예: ${L.slice(0, 2).map(o => `‘${one(o.ko).slice(0, 30)}’ AI ‘${one(o.ai).slice(0, 40)}’ → 사람 ‘${one(o.hu).slice(0, 40)}’${o.note ? ` (${one(o.note).slice(0, 60)})` : ''}`).join(' / ')}`).join('\n')}
-`;
-}
-function hcmpHTML(t, lk, F) {
-  const L = hcmpRows(F.rows, lk), S = hcmpStats(L), todo = L.filter(o => !o.same && !o.hd);
-  const vtag = v => v === 'AI 오류' ? 'fail' : v === '사람 오류' ? 'rev' : v === '둘 다 오류' ? 'fail' : 'ok';
-  return `<p class="sb">AI 번역과 사람 번역(올린 사람 번역본, 또는 사이트에서 사람·현지인이 고친 줄)을 줄마다 비교함. 관사·부사·단복수·길이 차이는 사이트가 바로 계산하고, <b>누가 틀렸는지·왜 생겼는지</b>는 판정 AI가 정함. 판정 AI에게는 어느 쪽이 사람인지 알리지 않음(번역 1·2를 줄마다 섞음). ‘AI 오류’의 이유는 다음 번역·검수 프롬프트에 자동으로 들어감.</p>
-    ${hpzHTML(t, lk)}
-    ${readOnly ? '' : `<p><label class="btn upl">사람 번역본 올리기 <small>열: 번호 | 사람 번역</small><input type="file" hidden data-one="one:human" accept="${FILE_ACCEPT}"></label>${pasteBtn('one:human', '붙여 넣기')}</p>`}
-    ${!L.length ? '<p class="sb">비교할 줄이 없음. 사람 번역본을 올리거나 사람 승인 단계에서 번역을 고치면 여기에 모임.</p>' : `
-    <div class="tprev"><table><tbody>
-      <tr><th>비교</th><td>${S.n}줄 · 다른 줄 ${S.dif} · 판정 ${S.done}/${S.dif}</td></tr>
-      <tr><th>판정</th><td>${esc(cntTxt(S.v))}</td></tr>
-      <tr><th>틀린 쪽 오류 유형</th><td>${esc(cntTxt(S.err))}</td></tr>
-      <tr><th>차이가 생긴 이유</th><td>${esc(cntTxt(S.why))}</td></tr>
-      <tr><th>자동 차이</th><td>${lk === 'en' ? `관사 ${S.art}줄 · ` : ''}부사 ${S.adv}줄 · 단복수 ${S.num}줄</td></tr>
-    </tbody></table></div>
-    ${todo.length ? `<ol class="do"><li><i>1</i><div><button type="button" class="btn primary" data-copy="p-hdiff">차이 판정 프롬프트 복사 <small>${todo.length}줄</small></button> <small class="sb">번역·검수와 다른 AI 새 대화에 붙여 넣고 PNG 첨부</small></div></li>
-      <li><i>2</i><div>${readOnly ? '' : `<label class="btn upl primary">받은 엑셀 올리기<input type="file" hidden data-one="one:hdiff" accept="${FILE_ACCEPT}"></label>`}${pasteBtn('one:hdiff', '답 붙여 넣기')}</div></li></ol>
-      <details class="more"><summary>프롬프트 보기</summary>${lazyPre('hdiff', () => hdiffPrompt(t, lk), 'id="pt-p-hdiff"')}</details>` : '<p class="okmsg">다른 줄을 모두 판정함.</p>'}
-    <div class="tprev"><table><thead><tr><th>번호</th><th>한국어 원문</th><th>AI 번역</th><th>사람 번역</th><th>자동 차이</th><th>판정 · 이유</th></tr></thead><tbody>${L.filter(o => !o.same).map(o => `<tr><td><button type="button" class="linkbtn" data-item="${esc(lk)}|${esc(o.r.id)}">${esc(o.r.id)}</button><br><small class="sb">${esc(o.pr.src)}</small></td><td style="white-space:pre-wrap">${esc(o.r.ko)}</td><td style="white-space:pre-wrap">${esc(o.pr.ai)}</td><td style="white-space:pre-wrap">${esc(o.pr.hu)}</td><td><small>${esc(hDiffTxt(o.D))}</small></td><td>${o.hd && o.hd.v === 'AI 오류' && meNow && meNow.isAdmin && !readOnly ? `<details class="more"><summary>금지 짝으로 추가</summary><input data-bpko="${esc(o.r.id)}" placeholder="원문 표현 (예: 올리다)"><input data-bpav="${esc(o.r.id)}" placeholder="쓰지 말 것 (예: return)" value="${esc((o.D && o.D.rm || []).slice(0, 1).join(''))}">${TERM_EV_LANGS.includes(lk) ? `<input data-bpwhy="${esc(o.r.id)}" placeholder="근거 (없으면 ‘미확인’ → 안 씀)">` : ''}<button type="button" class="btn" data-bpadd="${esc(o.r.id)}">추가</button></details>` : ''}${o.hd ? `<span class="vtag ${vtag(o.hd.v)}">${esc(o.hd.v)}</span> <b>${esc(o.hd.why)}</b>${(o.hd.types || []).length ? `<br><small>${esc(o.hd.types.join(', '))}</small>` : ''}${o.hd.note ? `<br><small class="sb">${esc(o.hd.note)}</small>` : ''}${o.hd.gram ? `<br><small class="sb">관사·부사·단복수: ${esc(o.hd.gram)}</small>` : ''}${hdExtraHTML(o.hd)}` : '<span class="sb">판정 전</span>'}</td></tr>`).join('')}</tbody></table></div>`}${styleHTML(t, lk)}`;
-}
-function hpzHTML(t, lk) {
-  const P = pzState(t, lk).list.filter(p => p.spec), w = (t.work || {})[lk] || {}, H = w.hpz || {};
-  if (!P.length) return '<h4 class="mh">퍼즐 단위 비교</h4><p class="sb">퍼즐 구조가 있어야 함 (① 자동 점검의 퍼즐 프로그램 검사에서 추가).</p>';
-  const tr = Object.fromEntries(sheetRows(t, lk).map(r => [r.id, r.tr || '']));
-  const vt = v => v === 'PASS' ? '<span class="vtag pass">통과</span>' : v === 'FAIL' ? '<span class="vtag fail">실패</span>' : '<span class="sb">-</span>';
-  return `<h4 class="mh">퍼즐 단위 비교 <small>줄 번호가 안 맞아도 됨 — 같은 퍼즐 검사기를 사람 번역에도 돌림</small></h4>
-    <div class="tprev"><table><thead><tr><th>퍼즐</th><th>유형</th><th>사람 번역</th><th>AI 번역</th><th>사람 번역 넣기</th></tr></thead><tbody>${P.map(p => { const h = H[p.pid], hr = h ? Puzzle.check(p.type, h.spec || p.spec, Object.assign({}, tr, h.rows || {}), lk) : null;
-      return `<tr><td><b>${esc(p.pid)}</b></td><td>${esc(Puzzle.TYPE_LABEL[p.type])}</td><td>${hr ? `${vt(hr.v)}<br><small>${esc(hr.msgs.join(' / '))}</small>` : '<span class="sb">없음</span>'}</td><td>${vt(p.v)}<br><small>${esc(p.msgs.join(' / '))}</small></td>
-        <td>${readOnly ? '' : `<details class="more"><summary>${h ? '고치기' : '넣기'}</summary><small class="sb">한 줄에 ‘번호 | 사람 번역 문구’ (PNG에서 옮겨 적기). 줄: ${esc(p.rows.join(', '))}</small><textarea rows="3" data-hpzrows="${esc(p.pid)}">${esc(h ? Object.entries(h.rows || {}).map(([k, v]) => `${k} | ${String(v).replace(/\n/g, ' / ')}`).join('\n') : '')}</textarea><small class="sb">사람 번역의 퍼즐 구조 (답이 다르면. 비우면 위 구조)</small><textarea rows="2" data-hpzspec="${esc(p.pid)}">${esc(h ? h.spec || '' : '')}</textarea><button type="button" class="btn" data-hpzsave="${esc(p.pid)}">저장</button></details>`}</td></tr>`; }).join('')}</tbody></table></div>
-    <p class="sb">사람 번역은 통과하고 AI 번역은 실패한 퍼즐은 차이 판정에서 이유 ‘퍼즐 기능 손실’로 고르면, 다음 번역 프롬프트에 들어감.</p>`;
-}
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-hpzsave]'); if (!b || readOnly) return;
-  const lk = promptLang, pid = b.dataset.hpzsave, q = s => document.querySelector(`[${s}="${CSS.escape(pid)}"]`);
-  const rows = {}; (q('data-hpzrows').value || '').split('\n').forEach(l => { const i = l.indexOf('|'); if (i < 0) return; const id = l.slice(0, i).trim().toUpperCase(), v = l.slice(i + 1).trim().replace(/\s\/\s/g, '\n'); if (id) rows[id] = v; });
-  if (!Object.keys(rows).length) { toast('‘번호 | 문구’ 줄이 없음.'); return; }
-  await saveGameField(`work.${lk}.hpz`, { [pid]: { rows, spec: q('data-hpzspec').value.trim(), by: meName(), at: nowISO() } }); render(true); toast(`${pid} 사람 번역 저장.`);
-});
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-bpadd]'); if (!b || readOnly) return;
-  const id = b.dataset.bpadd, ko = (document.querySelector(`[data-bpko="${CSS.escape(id)}"]`) || {}).value || '', av = (document.querySelector(`[data-bpav="${CSS.escape(id)}"]`) || {}).value || '', lk = promptLang;
-  if (!ko.trim() || !av.trim()) { toast('원문 표현과 쓰지 말 것을 모두 쓰기.'); return; }
-  const L = [...(banCfg[lk] || []).filter(p => !(p.ko === ko.trim() && p.avoid === av.trim())), { ko: ko.trim(), avoid: av.trim(), from: `${cur().data.name || ''} ${id}`, why: ((document.querySelector(`[data-bpwhy="${CSS.escape(id)}"]`) || {}).value || '').trim(), by: meName(), at: nowISO() }];
-  try { await db.doc('settings/banpairs').set(Object.assign({}, banCfg, { [lk]: L })); toast(`금지 짝 추가: ${ko} → ${av}. 다음 번역 프롬프트와 자동 점검에 들어감.`); } catch (err) { writeErr(err); }
-});
-/* v33: 확장 판정 보기 (항목별·근거·스타일·원칙) */
-function hdExtraHTML(hd) {
-  if (!hd || !(hd.basis || hd.items || hd.prin)) return '';
-  const it = Object.entries(hd.items || {}).filter(([, v]) => v === 'AI' || v === '사람').map(([k, v]) => `${k} ${v}`).join(' · ');
-  return `${it ? `<br><small>더 나은 쪽: ${esc(it)}</small>` : ''}${hd.basis ? `<br><small class="sb">근거: ${esc(hd.basis)}</small>` : ''}${(hd.stype || []).length ? `<br><small class="sb">스타일 차이: ${esc(hd.stype.join(', '))}</small>` : ''}${hd.prin ? `<br><small class="sb">원칙 후보: ${esc(hd.prin)}</small>` : ''}`;
-}
-function hcmpSheet(t, lk) {
-  const L = hcmpRows(flowState(t, lk).rows, lk); if (!L.length) return null;
-  const S = hcmpStats(L), head = ['번호', '한국어 원문', 'AI 번역', '사람 번역', '출처', '같음', '관사 차이', '부사 차이', '단복수 차이', '길이 차이(%)', '판정', '틀린 쪽 오류 유형', '차이가 생긴 이유', '설명', '관사·부사·단복수 (판정 AI)', '원문 의미·게임 기능', '항목별 (더 나은 쪽)', '판단 근거', '번역 방식 (AI/사람)', '스타일 차이 유형', '다음 번역 원칙 후보'];
-  const sum = [['요약', `비교 ${S.n}줄 · 다른 줄 ${S.dif} · 판정 ${S.done}`, `판정: ${cntTxt(S.v)}`, `오류 유형: ${cntTxt(S.err)}`, `이유: ${cntTxt(S.why)}`, '', `${S.art}줄`, `${S.adv}줄`, `${S.num}줄`, '', '', '', '', '', '', '', '', '', '', '', '']];
-  const body = L.map(o => [o.r.id, o.r.ko, o.pr.ai, o.pr.hu, o.pr.src, o.same ? '같음' : '', o.D ? o.D.art.join(', ') : '', o.D ? o.D.adv.join(', ') : '', o.D ? o.D.num.join(', ') : '', o.D ? o.D.len : 0, o.hd ? o.hd.v : o.same ? '' : '판정 전', o.hd ? (o.hd.types || []).join(', ') : '', o.hd ? o.hd.why : '', o.hd ? [o.hd.sum, o.hd.note].filter(v => v && v !== '-').join(' — ') : '', o.hd ? o.hd.gram : '', o.hd ? o.hd.mean || '' : '', o.hd && o.hd.items ? Object.entries(o.hd.items).map(([k, v]) => `${k}=${v}`).join('; ') : '', o.hd ? o.hd.basis || '' : '', o.hd && o.hd.meth ? `${o.hd.meth.ai || '-'} / ${o.hd.meth.hu || '-'}` : '', o.hd ? (o.hd.stype || []).join(', ') : '', o.hd ? o.hd.prin || '' : '']);
-  return { name: '04 사람 번역 비교', rows: [head, ...sum, ...body], widths: [8, 30, 30, 30, 10, 6, 16, 16, 16, 8, 10, 18, 16, 40, 30, 30, 30, 40, 14, 18, 36], filter: true, freezeCols: 2,
-    style: (ri, ci, r) => r[0] === '요약' ? 5 : ci === 10 ? (r[10] === 'AI 오류' || r[10] === '둘 다 오류' ? 2 : r[10] === '사람 오류' ? 3 : r[10] === '둘 다 가능' ? 4 : 0) : 0 };
-}
 /* ===== v36 오류 심어 보기: 검수 장치가 실제로 오류를 잡는지 재기 =====
    번역 복사본(실제 데이터 아님)의 일부 줄에 유형별 오류를 넣고, 실제 교차 검수와 같은 프롬프트로 검수를 받아 몇 개를 잡는지 센다.
    저장: work[언어].seed (지금 시험) · seedRuns (지난 결과 요약 최대 10개). 번역·검수·승인 기록은 바뀌지 않음. */
@@ -2315,327 +2110,12 @@ function seedHTML(t, lk) {
     ${runs.length ? `<details class="more"><summary>지난 시험 ${runs.length}회</summary><ul class="sb">${runs.slice().reverse().map(x => `<li>${esc(fmtDT(x.at))} · ${esc(x.ai)} · ${Seed.CATS.filter(c => x.by[c] && x.by[c].n).map(c => `${c} ${x.by[c].any}/${x.by[c].n}`).join(' · ')}</li>`).join('')}</ul></details>` : ''}
   </details>`;
 }
-/* ===== v33 사람 번역 학습: 사례 → 규칙 후보 → 사람 승인 → 언어 프로필 → 번역 프롬프트 → A/B 검증 =====
-   데이터: 사례 = 사람 번역 비교의 차이 판정(x.hdiff). 규칙 = settings.stylerules[언어] (서버 /api/stylerules로만 바뀜).
-   AI가 쓴 번역 이유(rat)·검수 의견은 사람 번역 특성의 근거로 쓰지 않는다. */
-let styleRules = {};
-const rulesOf = lk => (((styleRules || {})[lk]) || []).filter(r => r && r.id);
-/* 학습 사례: 모든 게임의 판정된 줄 + 리셋 때 언어 프로필로 옮긴 사례 (같은 키는 한 번) */
-function learnCases(lk) {
-  const seen = new Set(), out = []; let skipped = 0;
-  const push = c => { if (!c || seen.has(c.k)) return; seen.add(c.k); if (Style.NOT_CASE_WHY.test(c.why || '')) { skipped++; return; } out.push(c); };
-  (themes || []).forEach(g => { let rs = []; try { rs = sheetOf(g.data, lk) ? sheetRowsRaw(g.data, lk) : []; } catch (e) { rs = []; }
-    const HU = hUnits(g.data);
-    rs.forEach(r => { const pr = hpairOf(r), hd = r.x.hdiff; if (!pr || !hd || hd.k !== hpKey(pr)) return; const u = HU.of.get(r.id);
-      push({ k: `${g.id}|${r.id}|${hd.k}`, gid: g.id, g: g.data.name || g.id, id: r.id, unit: u ? u.id : (r.file || '').split(',')[0], ko: r.ko, ai: pr.ai, hu: pr.hu, src: pr.src, v: hd.v, why: hd.why || '', note: hd.basis || hd.note || hd.sum || '', stype: (hd.stype || []).join(', '), prin: hd.prin || '', items: hd.items || null }); }); });
-  const P = (langProf || {})[lk] || {};
-  [...(P.lessons || []).map(o => Object.assign({ v: 'AI 오류' }, o)), ...(P.styleCases || [])].forEach(o => push(Object.assign({ gid: '', unit: '', src: '보존된 사례' }, o)));
-  return { cases: out, skipped };
-}
-/* 리셋 때 보존할 ‘둘 다 가능’ 사례 (오류 사례는 기존 lessonsOfGame) */
-function styleCasesOfGame(g, lk) {
-  let rs = []; try { rs = sheetOf(g.data, lk) ? sheetRowsRaw(g.data, lk) : []; } catch (e) { rs = []; }
-  return rs.map(r => { const pr = hpairOf(r), hd = r.x.hdiff; if (!pr || !hd || hd.k !== hpKey(pr) || hd.v === 'AI 오류') return null; return { k: `${g.id}|${r.id}|${hpKey(pr)}`, g: g.data.name || g.id, id: r.id, ko: r.ko, ai: pr.ai, hu: pr.hu, v: hd.v, why: hd.why || '', note: hd.basis || hd.note || '', at: hd.at || '' }; }).filter(Boolean);
-}
-/* 사용자가 먼저 검증하자고 한 판단 가설 (규칙이 아님. 이 언어 사례로 지지되는지 AI가 확인) */
-const LEARN_HYP = [
-  ['A', '원문 문장 구조보다 목표 언어의 자연스러운 문장 구조를 우선한다 (원문에 없는 의미 추가·행동 변경 없이)'],
-  ['B', '문장 하나가 아니라 문제 전체(질문·빈칸·선택지·정답)를 번역한다 — 관사·단복수·시제·전치사·품사·빈칸 연결·정답 하나'],
-  ['C', '의미 전달에 필요 없는 표현·중복·한국어 구조를 따라 생긴 수식어를 넣지 않는다 (필요한 의미는 지움 없이)'],
-  ['D', '사전적 의미보다 게임 맥락에 맞는 단어를 고른다. 의미·쓰임이 같을 때만 통일한다'],
-  ['E', '현지화·재설계는 원래 요구 지식·행동, 난이도, 정답 명확성, 오답 적절성, 재미를 유지해야 한다'],
-  ['F', '제한 시간 안에 읽고 행동할 수 있게 명확하고 간결하게 (플레이에 필요한 정보는 유지)'],
-  ['G', '자연스러워도 의미가 바뀌면 좋은 번역이 아니다. 직역이 아니어도 기능과 의미를 정확히 전하면 적절하다'],
-];
-function ruleExtractPrompt(lk) {
-  const L = LANGS.find(l => l.key === lk), { cases, skipped } = learnCases(lk), R = rulesOf(lk).filter(r => r.state !== '거절');
-  const num = cases.map((c, i) => Object.assign({ no: 'C' + String(i + 1).padStart(2, '0') }, c));
-  const other = LANGS.filter(l => l.key !== lk).flatMap(l => rulesOf(l.key).filter(r => r.gen && r.state === '승인').map(r => `- ${r.id} (${l.label}): ${r.rule}`));
-  const one = s => String(s || '').replace(/\n/g, ' / ');
-  return `규칙 버전 ${PROMPT_VER} · 사람 번역 판단 규칙 추출 · ${L.label}
-
-# 역할
-너는 게임 현지화 번역 품질 분석가다. 아래는 같은 한국어 원문을 AI와 사람이 각각 ${L.label}로 옮긴 사례와, 블라인드 판정 결과다.
-사람 번역을 정답으로 보지 않는다. 사람이 어떤 상황에서 직역·의역·재설계를 골랐는지, 왜 그 표현이 더 나았는지 ‘판단 기준’을 찾는다.
-
-# 원칙
-- 반복되는 특징만 규칙으로 만든다. 근거 사례는 서로 다른 원문 기준으로 센다 (같은 문구가 여러 화면에 나온 것은 1건). 사례가 1~2건이면 써도 되지만 사이트가 ‘분석 중’으로 둔다.
-- 반례(사람이 오히려 반대로 한 사례)도 찾아 쓴다. 반례가 있으면 적용 상황·예외를 좁힌다.
-- ‘사람 오류’ 사례는 규칙의 근거로 쓰지 않는다 (반례로만). ‘둘 다 가능’은 스타일 근거로만 쓴다.
-- 언어 일반 문법(누구나 아는 관사·시제 규칙 자체)은 규칙으로 만들지 않는다. 이 게임·이 형식에서 실제로 틀리거나 갈린 판단만 쓴다.
-- ${L.label} 사례로만 판단한다. 다른 언어에도 통할 것 같으면 ‘다른 언어 일반 원칙’에 ‘예’로만 표시한다 (자동 적용 안 됨).
-- 영향: 의미·기능(틀리면 뜻·정답·행동이 바뀜) / 자연스러움 / 취향(둘 다 맞고 선호만 다름). 취향은 사이트가 보류로 둔다.
-- 아래 ‘고정 규칙’(사람이 이미 정한 것)과 부딪히는 후보는 만들 수는 있지만 ‘기존 규칙·고정 규칙과 관계’에 무엇과 어떻게 부딪히는지 쓴다. 고정 규칙을 바꾸자는 결론을 내리지 않는다.
-- 이미 있는 규칙과 같은 내용이면 새로 만들지 말고 관계에 ‘같음: ${LSHORT[lk]}-R001’처럼 쓴다 (사이트가 사례만 더함). 보완이면 ‘보완: ${LSHORT[lk]}-R001 — 무엇을’.
-
-# 고정 규칙 (사람이 이미 정함 · 바꾸지 않음)
-- 퀴즈 카드 재설계: 상식 문제 우선. 원문이 이미 노래 문제이고 그 언어에 널리 알려진 원곡이 있으면 원곡 가사, 아니면 상식 문제로 재설계. 새 노래 문제는 만들지 않음 (2026-11 결정)
-- 용어집 확정 번역은 반드시 지킴 (예: 효과음 표기). 사람 번역이 용어집과 다르면 규칙 후보가 아니라 ‘용어집 확인 필요’로 관계 칸에 씀
-${banUse(lk).map(p => `- 금지 짝: ${p.ko} → ‘${p.avoid}’ 쓰지 않음`).join('\n')}
-
-# 먼저 검증할 가설 (사용자 제시 · ${L.label} 사례로 지지되는지 확인)
-${LEARN_HYP.map(([k, v]) => `- ${k}. ${v}`).join('\n')}
-- 사례가 지지하는 가설은 그 가설을 ${L.label}에 맞게 구체화한 규칙 후보로 쓰고 ‘가설’ 칸에 기호를 쓴다. 지지 사례가 없으면 시트 \`가설 검증\`에 ‘근거 없음’으로만 쓴다.
-
-# 지금 있는 규칙 (${R.length}개)
-${R.length ? tsv(['규칙', '종류', '상태', '사례', '반례', '설명'], R.map(r => [r.id, r.kind, r.state, r.n || 0, r.nc || 0, r.rule])) : '(없음)'}
-${other.length ? `\n# 다른 언어에서 승인된 일반 원칙 후보 (참고만 · ${L.label} 사례로 지지될 때만 후보로)\n${other.join('\n')}\n` : ''}
-# 사례 (${num.length}건${skipped ? ` · 원문 판독·누락 ${skipped}건은 번역 규칙의 근거가 아니라서 뺌` : ''})
-${num.length ? tsv(['사례', '판정', '게임', '문제·화면', '한국어 원문', 'AI 번역', '사람 번역', '판정 이유', '판정 근거', '스타일 차이', '원칙 후보(판정 AI)'], num.map(c => [c.no, c.v, c.g, c.unit || '', one(c.ko), one(c.ai), one(c.hu), c.why || '', one(c.note), c.stype || '', one(c.prin)])) : '(판정된 사례 없음 — 먼저 사람 번역 비교의 차이 판정을 받기)'}
-
-# 결과물 1: 시트 \`규칙 후보\` — 규칙명 | 종류 | 프로필 항목 | 규칙 설명 | 적용 상황 | 예외 | 범위 | 근거 사례 | 반례 | 영향 | 대표 예 | 사람이 고른 이유 | 기존 규칙·고정 규칙과 관계 | 다른 언어 일반 원칙 | 가설
-- 종류: ${Style.KINDS.join(' / ')} (오류 방지 = AI가 반복해서 틀린 것, 스타일 = 둘 다 맞지만 사람 쪽이 더 나은 표현 방식, 번역 판단 = 직역·의역·재설계 선택 기준)
-- 프로필 항목: ${Style.CATS.join(' / ')}
-- 규칙 설명: 다음 번역에서 그대로 따를 수 있는 한 문장. ‘자연스럽게’처럼 막연하게 쓰지 않는다.
-- 범위: ‘언어 공통’ 또는 ‘이 게임만: (게임 이름)’
-- 근거 사례·반례: 사례 번호를 쉼표로 (예: C03, C07). 반례 없으면 ‘-’.
-- 대표 예: ‘AI 표현 → 사람 표현’ 한 쌍
-- 사람이 고른 이유: 두 표현의 뜻·쓰임 차이와 플레이어에게 주는 차이로 구체적으로.
-- 다른 언어 일반 원칙: 예 / 아니오
-
-# 결과물 2: 시트 \`가설 검증\` — 가설 | 지지 사례 | 반례 | 판단(지지 / 부분 지지 / 근거 없음) | 설명
-
-- 첫 행은 제목. 엑셀을 만들 수 없으면 같은 표를 채팅에 표로 쓰고 표 위에 시트 이름을 쓴다. 설명은 모두 한국어로.`;
-}
-async function ruleOp(lk, op) {
-  try {
-    const r = await fetch('/api/stylerules', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lk, op, pv: PROMPT_VER }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { toast(j.message || '저장하지 못함.', 5000); return null; }
-    styleRules = Object.assign({}, styleRules, { [lk]: j.data || [] });
-    if (window.Store && Store.reload) Store.reload('settings').catch(() => {});
-    render(true); return j;
-  } catch (e) { toast('서버에 연결하지 못함.', 4000); return null; }
-}
-async function applyRuleCands(tables) {
-  const lk = promptLang, tb = tables.find(r => r.sheet && /규칙\s*후보/.test(r.sheet)) || tables.find(r => (r[0] || []).map(normHead).some(h => h.startsWith('근거사례')));
-  if (!tb || tb.length < 2) { toast('‘규칙 후보’ 표를 찾지 못함. AI 답 전체를 붙여 넣기.', 5000); return; }
-  const { cases } = learnCases(lk), CN = new Map(cases.map((c, i) => ['C' + String(i + 1).padStart(2, '0'), c]));
-  const h = tb[0].map(normHead), ix = f => h.findIndex(f), cell = (r, i) => i >= 0 ? String(r[i] ?? '').trim() : '';
-  const I = { name: ix(x => x.startsWith('규칙명')), kind: ix(x => x === '종류'), cat: ix(x => x.startsWith('프로필')), rule: ix(x => x.startsWith('규칙설명')), when: ix(x => x.startsWith('적용상황')), exc: ix(x => x === '예외'), scope: ix(x => x === '범위'), cs: ix(x => x.startsWith('근거사례')), ct: ix(x => x === '반례'), imp: ix(x => x === '영향'), ex: ix(x => x.startsWith('대표예')), why: ix(x => x.startsWith('사람이고른')), rel: ix(x => x.startsWith('기존규칙')), gen: ix(x => x.startsWith('다른언어')), hyp: ix(x => x === '가설') };
-  if (I.rule < 0 || I.cs < 0) { toast('‘규칙 설명’·‘근거 사례’ 열이 없음.', 5000); return; }
-  const pick = (r, i) => (cell(r, i).toUpperCase().match(/C\d{1,3}/g) || []).map(k => CN.get('C' + k.slice(1).padStart(2, '0'))).filter(Boolean);
-  const games = themes || [], gidByName = n => { const x = games.find(g => n && (g.data.name || '').replace(/\s/g, '') && n.replace(/\s/g, '').includes((g.data.name || '').replace(/\s/g, ''))); return x ? x.id : ''; };
-  const cands = tb.slice(1).filter(r => cell(r, I.rule)).map(r => { const ex = cell(r, I.ex).split(/→|->/), sc = cell(r, I.scope), gid = /게임/.test(sc) ? gidByName(sc) : '', rel = cell(r, I.rel), kind = Style.KINDS.find(k => cell(r, I.kind).replace(/\s/g, '').includes(k.replace(/\s/g, ''))) || '';
-    return { name: cell(r, I.name), kind, cat: Style.CATS.find(c => cell(r, I.cat).replace(/\s/g, '') === c.replace(/\s/g, '')) || '', rule: cell(r, I.rule), when: cell(r, I.when), except: cell(r, I.exc) === '-' ? '' : cell(r, I.exc),
-      scope: gid || 'lang', scopeName: gid ? (games.find(g => g.id === gid).data.name || '') : '', impact: Style.IMPACTS.find(k => cell(r, I.imp).includes(k.slice(0, 2))) || '', ai: (ex[0] || '').replace(/^['‘"]|['’"]$/g, '').trim(), hu: (ex[1] || '').replace(/^['‘"]|['’"]$/g, '').trim(), why: cell(r, I.why),
-      same: /같음|보완/.test(rel) ? rel : '', conflict: /충돌|부딪/.test(rel) ? rel : '', policy: /고정|용어집|금지|카드/.test(rel) ? rel : '', gen: /^예/.test(cell(r, I.gen)), hyp: cell(r, I.hyp),
-      cases: pick(r, I.cs).map(c => ({ k: c.k, g: c.g, id: c.id, ko: c.ko, ai: c.ai, hu: c.hu, v: c.v, why: c.why, note: c.note })),
-      counters: pick(r, I.ct).map(c => ({ k: c.k, g: c.g, id: c.id, ko: c.ko, ai: c.ai, hu: c.hu, v: c.v, why: c.why, note: c.note })) }; });
-  const bad = cands.filter(c => !c.kind || !c.cases.length).length;
-  const j = await ruleOp(lk, { type: 'import', cands: cands.filter(c => c.kind && c.cases.length) });
-  if (!j) return;
-  rvTab = 'hcmp'; render(true);
-  toast(`규칙 후보 ${j.out.added.length}개 추가${j.out.same.length ? ` · 같은 규칙 ${j.out.same.length}개는 사례만 더함` : ''}${bad || j.out.dropped ? ` · 종류·사례가 없어 버린 행 ${bad + j.out.dropped}` : ''}${j.unverified ? ` · 서버에서 확인 안 된 사례 ${j.unverified}건 뺌` : ''}. 승인 전에는 번역에 쓰이지 않음.`, 7000);
-}
-const RULE_TAG = { '분석 중': 'na', '검증 필요': 'rev', '승인': 'pass', '보류': 'na', '거절': 'fail' };
-function ruleCardHTML(r, F, lk) {
-  /* 한 장 = 머리 한 줄 + 규칙 문장 + 작은 정보 한 줄. 근거·이력·수정은 펼쳐서 */
-  const f = F[r.id] || { dup: [], conflict: [], share: [] }, can = !readOnly && r.state !== '거절', moves = Style.MOVES[r.state] || [], n = r.n || 0, ok = n >= Style.MIN_CASES;
-  const cs = L => (L || []).map(c => `<li><b>${esc(c.g || '')} ${esc(c.id)}</b> <span class="vtag ${c.v === 'AI 오류' ? 'fail' : c.v === '사람 오류' ? 'rev' : 'ok'}">${esc(c.v)}</span> ${esc(String(c.ko).replace(/\n/g, ' / '))}<br><small>AI ${esc(String(c.ai).replace(/\n/g, ' / '))} → 사람 ${esc(String(c.hu).replace(/\n/g, ' / '))}${c.note ? ` · ${esc(c.note)}` : ''}</small></li>`).join('');
-  const meta = [r.when && `상황: ${r.when}`, r.except && `예외: ${r.except}`, r.ai && r.hu && `예: ‘${r.ai}’ → ‘${r.hu}’`].filter(Boolean);
-  const warn = [f.conflict.length && `충돌 ${f.conflict.join(', ')}`, (r.rel || {}).policy && /충돌|부딪|어긋|반대/.test(r.rel.policy) && `고정 규칙: ${r.rel.policy}`].filter(Boolean);
-  const ACT = can ? `<div class="rcact"><input data-rwhy="${esc(r.id)}" placeholder="이유 (승인·수정·거절은 필수)">${moves.includes('승인') && ok ? `<button type="button" class="btn primary sm" data-rstate="${esc(r.id)}|승인">승인</button>` : ''}${moves.filter(m => m !== '승인').map(m => `<button type="button" class="btn sm" data-rstate="${esc(r.id)}|${esc(m)}">${esc(m)}</button>`).join('')}</div>` : '';
-  return `<div class="rulecard ${RULE_TAG[r.state] || ''}">
-    <div class="rchead"><b>${esc(r.id)}</b> <span class="vtag ${RULE_TAG[r.state] || 'na'}">${esc(r.state)}</span> <span class="rcmeta">${esc(r.cat || r.kind)} · 사례 ${n}${ok ? '' : `/${Style.MIN_CASES}`}${r.nc ? ` · 반례 ${r.nc}` : ''} · ${esc((r.conf || '').replace(/되는 번역 판단 규칙|된 사람 번역 특성| 필요/g, ''))}${r.impact === '취향' ? ' · 취향' : ''}${r.scope && r.scope !== 'lang' ? ' · 이 게임만' : ''}</span></div>
-    <div class="rctext">${esc(r.rule)}</div>
-    ${meta.length ? `<div class="rcsub">${esc(meta.join(' · '))}</div>` : ''}
-    ${warn.length ? `<div class="rcsub badtxt">${esc(warn.join(' · '))} — 자동으로 합치지 않음</div>` : ''}
-    ${f.dup.length ? `<div class="rcsub">통합 후보 ${f.dup.map(d => can ? `<button type="button" class="linkbtn" data-rmerge="${esc(r.id)}|${esc(d)}">${esc(d)} 합치기</button>` : esc(d)).join(' · ')}</div>` : ''}
-    ${r.state === '검증 필요' ? ACT : ''}
-    <details class="more rcmore"><summary>근거 ${(r.cases || []).length}${(r.counters || []).length ? ` · 반례 ${r.counters.length}` : ''} · 이력 ${(r.hist || []).length}${can ? ' · 수정' : ''}</summary>
-      ${r.why ? `<p class="sb">사람이 고른 이유: ${esc(r.why)}</p>` : ''}${(r.rel || {}).policy && !warn.length ? `<p class="sb">고정 규칙과의 관계: ${esc(r.rel.policy)}</p>` : ''}${f.share.length ? `<p class="sb">같은 사례에서 나온 다른 종류 규칙: ${esc(f.share.join(', '))}</p>` : ''}
-      ${r.appr && r.state === '승인' ? `<p class="sb">승인: ${esc(r.appr.by)} ${esc(fmtDT(r.appr.at))} · ${esc(r.appr.why)}${r.appr.pv ? ` · ${esc(r.appr.pv)}` : ''}</p>` : ''}
-      <ol class="rcases">${cs(r.cases)}</ol>${(r.counters || []).length ? `<b class="sb">반례</b><ol class="rcases">${cs(r.counters)}</ol>` : ''}
-      <ul class="sb">${(r.hist || []).map(x => `<li>${esc(fmtDT(x.at))} ${esc(x.by)}: ${esc(x.from || '새로')} → ${esc(x.to)} ${esc(x.why || '')}</li>`).join('')}${(r.prev || []).map(p => `<li>${esc(fmtDT(p.at))} 수정 전: ${esc(p.rule)}</li>`).join('')}</ul>
-      ${r.state !== '검증 필요' ? ACT : ''}
-      ${can ? `<div class="rcedit"><textarea rows="2" data-redit-rule="${esc(r.id)}">${esc(r.rule)}</textarea><input data-redit-when="${esc(r.id)}" value="${esc(r.when || '')}" placeholder="쓰는 상황"><input data-redit-except="${esc(r.id)}" value="${esc(r.except || '')}" placeholder="쓰지 않는 경우">
-        <div><button type="button" class="btn sm" data-redit="${esc(r.id)}">수정</button>${ok ? `<button type="button" class="btn sm" data-redit="${esc(r.id)}|승인">수정하고 승인</button>` : ''} <small class="sb">위 이유 칸에 수정 이유</small></div></div>` : ''}
-    </details>
-  </div>`;
-}
-function learnStats(lk) {
-  const { cases } = learnCases(lk), cnt = {}, items = {}, st = {};
-  cases.forEach(c => { cnt[c.v] = (cnt[c.v] || 0) + 1; (c.stype || '').split(', ').filter(Boolean).forEach(s => { st[s] = (st[s] || 0) + 1; }); Object.entries(c.items || {}).forEach(([k, v]) => { items[k] = items[k] || { AI: 0, 사람: 0, 같음: 0 }; if (items[k][v] != null) items[k][v]++; }); });
-  return { n: cases.length, games: new Set(cases.map(c => c.g)).size, human: cases.filter(c => c.src === '사람 번역본').length, edits: cases.filter(c => c.src !== '사람 번역본').length, cnt, items, st };
-}
-function styleHTML(t, lk) {
-  const L = LANGS.find(l => l.key === lk), R = rulesOf(lk), F = Style.flagsOf(R), S = learnStats(lk);
-  const order = ['검증 필요', '승인', '분석 중', '보류', '거절'], by = s0 => R.filter(r => r.state === s0);
-  const A = Style.approved(R, lk, gidOf(t)), gen = LANGS.filter(l => l.key !== lk).flatMap(l => rulesOf(l.key).filter(r => r.gen && r.state === '승인'));
-  const better = Object.keys(S.items).length ? HD_ITEMS.filter(([k]) => S.items[k]).map(([k, n]) => [n, S.items[k]['사람'], S.items[k].AI]).filter(([, h, a]) => h || a).sort((x, y) => (y[1] + y[2]) - (x[1] + x[2])) : [];
-  const chip = (txt, cls) => `<span class="pzchip ${cls || 'na'}">${esc(txt)}</span>`;
-  const head = `사례 ${S.n} · 승인 ${by('승인').length} · 검증 필요 ${by('검증 필요').length}${by('분석 중').length ? ` · 분석 중 ${by('분석 중').length}` : ''} · 프롬프트 규칙 ${learnVer(t, lk)}`;
-  return `<details class="more learn" ${by('검증 필요').length ? 'open' : ''}><summary><b>사람 번역 학습 (${esc(L.label)})</b> <small class="sb">${esc(head)}</small></summary>
-  <div class="lrow"><b>① 분석</b>${!S.n ? '<span class="sb">판정된 사례 없음 — 위에서 사람 번역을 올리고 차이 판정 받기</span>' : `<div class="pzchips">${Object.entries(S.cnt).map(([k, v]) => chip(`${k} ${v}`, k === 'AI 오류' ? 'bad' : k === '사람 오류' ? 'rev' : 'ok')).join('')}${better.slice(0, 3).map(([n, h, a]) => chip(`${n}: 사람 ${h}${a ? ` · AI ${a}` : ''}`)).join('')}${Object.entries(S.st).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => chip(`유형 ${k} ${v}`)).join('')}</div><small class="sb">근거: 사람 번역본 ${S.human} · 사람이 고친 줄 ${S.edits} (AI가 쓴 번역 이유는 안 씀)</small>`}</div>
-  <div class="lrow"><b>② 규칙</b><span class="sb">사례 ${Style.MIN_CASES}건 이상만 승인 · 승인된 것만 프롬프트에</span>${readOnly || !S.n ? '' : `<span class="pzspacer"></span><button type="button" class="btn sm" data-copy="p-rules">추출 프롬프트 복사</button><label class="btn upl sm">답 엑셀<input type="file" hidden data-one="one:rules" accept="${FILE_ACCEPT}"></label>${pasteBtn('one:rules', '답 붙여 넣기')}`}</div>
-  ${!readOnly && S.n ? lazyPre('rules', () => ruleExtractPrompt(lk), 'id="pt-p-rules" hidden') : ''}
-  ${order.map(s0 => by(s0).length ? `<details class="more" ${s0 === '검증 필요' ? 'open' : ''}><summary>${esc(s0)} ${by(s0).length}</summary>${by(s0).map(r => ruleCardHTML(r, F, lk)).join('')}</details>` : '').join('')}
-  <div class="lrow"><b>③ 프로필</b>${A.length ? Style.CATS.filter(c => A.some(r => r.cat === c)).map(c => chip(`${c} ${A.filter(r => r.cat === c).length}`, 'ok')).join('') : '<span class="sb">승인 규칙 없음</span>'}<small class="sb">용어집·금지 짝(${banUse(lk).length}개)은 기존 기능 그대로${gen.length ? ` · 다른 언어 일반 원칙 후보 ${gen.length}개(검증 전 적용 안 함)` : ''}</small></div>
-  ${A.length ? `<details class="more"><summary>프로필 펼치기</summary><div class="tprev"><table><tbody>${Style.CATS.filter(c => A.some(r => r.cat === c)).map(c => `<tr><th>${esc(c)}</th><td>${A.filter(r => r.cat === c).map(r => `<div>${esc(r.id)} ${esc(r.rule)}</div>`).join('')}</td></tr>`).join('')}${A.filter(r => !r.cat).length ? `<tr><th>기타</th><td>${A.filter(r => !r.cat).map(r => `<div>${esc(r.id)} ${esc(r.rule)}</div>`).join('')}</td></tr>` : ''}</tbody></table></div></details>` : ''}
-  ${promptCmpHTML(t, lk)}
-  ${abHTML(t, lk)}
-  </details>`;
-}
-/* ---- 기존 프롬프트 vs 개선 프롬프트 ---- */
 /* v34: 무거운 프롬프트는 화면 그릴 때 만들지 않고, 복사·펼칠 때 만든다 (<pre data-lazy="키">) */
 const LAZY = {};
 function lazyFill(pre) { if (pre && pre.dataset.lazy && !pre.dataset.done && LAZY[pre.dataset.lazy]) { try { pre.textContent = LAZY[pre.dataset.lazy](); pre.dataset.done = '1'; } catch (e) { pre.textContent = '프롬프트를 만들지 못함: ' + e.message; } } }
 document.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS' && d.open) d.querySelectorAll(':scope > pre[data-lazy], :scope > div > pre[data-lazy]').forEach(lazyFill); }, true);
 const lazyPre = (key, fn, attrs) => { LAZY[key] = fn; return `<pre class="ptext" data-lazy="${esc(key)}" ${attrs || ''}></pre>`; };
-let noLearnRules = false;
-function styleBlock(t, lk, opt) { if (noLearnRules) return ''; const L = LANGS.find(l => l.key === lk); return Style.promptBlock(rulesOf(lk), lk, gidOf(t), L.label, opt); }
-const learnVer = (t, lk) => Style.ver(Style.approved(rulesOf(lk), lk, gidOf(t))) || '없음';
-function withoutRules(fn) { noLearnRules = true; try { return fn(); } finally { noLearnRules = false; } }
-function promptCmpHTML(t, lk) {
-  const A = Style.approved(rulesOf(lk), lk, gidOf(t));
-  if (!A.length) return `<details class="more"><summary><b>④ 기존 프롬프트 vs 개선 프롬프트</b> <small>승인 규칙 없음 → 두 프롬프트가 같음</small></summary><p class="sb">규칙을 승인하면 여기서 차이를 볼 수 있음.</p></details>`;
-  const id = cur().id, blk = styleBlock(t, lk);
-  return `<details class="more"><summary><b>④ 기존 프롬프트 vs 개선 프롬프트</b> <small>규칙 묶음 ${esc(learnVer(t, lk))} · ${A.length}개 추가</small></summary>
-    <p>달라진 점: 번역 프롬프트의 언어 규칙 바로 뒤에 ‘사람 번역에서 확인한 ${esc(LANGS.find(l => l.key === lk).label)} 번역 규칙’ 블록 하나가 추가되고, 프롬프트 머리에 규칙 묶음 버전이 기록됨. 그 밖의 문장·순서는 같음.</p>
-    <ul>${A.map(r => `<li><b>${esc(r.id)}</b> ${esc(r.rule)} <small class="sb">(${esc(r.cat || r.kind)} · 사례 ${r.n} · ${esc(r.conf)}${r.scope && r.scope !== 'lang' ? ' · 이 게임만' : ''})</small></li>`).join('')}</ul>
-    <p class="sb">같은 블록이 카드 번역·자동 점검 수정·추가 대안 요청 프롬프트에도 들어감. 교차 검수·독립 역번역·차이 판정에는 넣지 않음 (판정이 규칙 쪽으로 기울지 않게).</p>
-    <details class="more"><summary>추가되는 블록</summary><pre class="ptext">${esc(blk)}</pre></details>
-    <details class="more"><summary>기존 프롬프트 전체</summary>${lazyPre('cmpA', () => withoutRules(() => makePrompt(id, t, lk)))}</details>
-    <details class="more"><summary>개선 프롬프트 전체</summary>${lazyPre('cmpB', () => makePrompt(id, t, lk))}</details></details>`;
-}
-/* ---- A/B 개선 효과 검증: 같은 줄·같은 맥락, 학습 규칙 블록만 다름 ---- */
-const AB_ITEMS = [['의미', '의미 정확성'], ['자연', '자연스러움'], ['구조', '문장 구조'], ['어휘', '어휘 선택'], ['게임', '게임 적합성'], ['정답', '정답 구조'], ['말투', '말투'], ['간결', '간결성']];
-const AB_CRIT = ['의미 바뀜', '정답 바뀜', '복수 정답·정답 불명확', '행동 잘못 전달', '숫자·변수·기호 바뀜', '화면 간 용어 충돌'];
-function abIds(t, lk, HL) {
-  const H = (HL || hcmpRows(flowState(t, lk).rows, lk)).filter(o => !o.same), HU = hUnits(t), set = new Set();
-  H.forEach(o => { const u = HU.of.get(o.r.id); (u ? u.ids : [o.r.id]).forEach(i => set.add(i)); });
-  const order = sheetRows(t, lk).map(r => r.id); return order.filter(i => set.has(i)).slice(0, 60);
-}
-function abPrompt(t, lk, withRules) {
-  const L = LANGS.find(l => l.key === lk), id = gidOf(t), ai = aiOf(t, lk), ids = new Set(abIds(t, lk)), rows = sheetRows(t, lk).filter(r => ids.has(r.id)), HU = hUnits(t);
-  const body = () => `규칙 버전 ${PROMPT_VER} · 번역 AI ${ai} · ${L.label} · 비교 시험 번역 (학습 규칙 ${withRules ? learnVer(t, lk) : '없음'})
-
-${COMMON_TRANSLATE}
-
-# ${ai} 추가 지시
-${(TRANSLATE_TIPS[ai] || TRANSLATE_TIPS.ChatGPT).map((x, i) => `${i + 1}. ${x}`).join('\n')}
-
-${gameInfoBlock(t, lk)}
-${understandBlock(t)}${hcmpLessons(t, lk, ids)}${banBlock(lk)}
-# 용어집 (확정은 반드시 지킴)
-${termLines(id, lk)}
-
-# ${L.label} 언어 규칙
-${[...CULTURE[lk], ...CULTURE.common.slice(0, 2)].map(x => '- ' + x).join('\n')}${lk === 'zh' ? '\n- 중국 본토 간체만 쓴다. 번체와 대만·홍콩 지역 표현을 쓰지 않는다.' : ''}
-${styleBlock(t, lk, { noEx: true })}${honorBlock(lk, 'translate')}${situBlock('translate', true)}
-# 이번 작업: 아래 줄만 ${L.target}로 번역 (같은 문제의 줄은 함께 보고 번역)
-${tsv(['번호', '문제', '화면', '요소', '한국어 원문'], rows.map(r => { const u = HU.of.get(r.id); return [r.id, u ? u.id : '', r.screen || '', r.elem || '', r.ko.replace(/\n/g, ' / ')]; }))}
-
-# 결과물: 시트 \`비교 번역\` — 번호 | 번역 | 번역 이유
-- 위 번호 ${rows.length}개를 모두 같은 순서로. 줄바꿈은 ‘ / ’. 번역 이유는 한국어 한 줄 (직역이면 ‘-’).
-- 엑셀을 만들 수 없으면 같은 표를 채팅에 표로 쓰고 표 위에 시트 이름을 쓴다.`;
-  return withRules ? body() : withoutRules(body);
-}
-const abOf = (t, lk) => ((t.work || {})[lk] || {}).ab || null;
-async function applyAbTr(tables, side) {
-  const t = cur().data, lk = promptLang, ids = new Set(abIds(t, lk)), tb = tables.find(r => r.sheet && /비교\s*번역/.test(r.sheet)) || tables[0];
-  if (!tb || tb.length < 2) { toast('‘비교 번역’ 표를 찾지 못함.', 4000); return; }
-  const h = tb[0].map(normHead), iNo = Math.max(0, h.findIndex(x => x === '번호' || x === 'id')), iT = h.findIndex(x => x === '번역'), iW = h.findIndex(x => x.startsWith('번역이유'));
-  if (iT < 0) { toast('‘번역’ 열이 없음.', 4000); return; }
-  const NM = new Map([...ids].map(i => [normId(i), i])), rows = {}; tb.slice(1).forEach(r => { const id = NM.get(normId(r[iNo])); if (id && String(r[iT] || '').trim()) rows[id] = { tr: String(r[iT]).trim().replace(/\s\/\s/g, '\n'), why: iW >= 0 ? String(r[iW] || '').trim() : '' }; });
-  const n = Object.keys(rows).length; if (!n) { toast('번호가 맞는 줄이 없음.', 4000); return; }
-  const cur0 = abOf(t, lk) || {}, keep = cur0.ids && cur0.ids.join(',') === [...ids].join(',') ? cur0 : { ids: [...ids] };
-  const next = Object.assign({}, keep, { [side]: { rows, at: nowISO(), by: meName(), rv: side === 'B' ? learnVer(t, lk) : '없음', pv: PROMPT_VER }, judge: null });
-  await saveGameField(`work.${lk}.ab`, next); render(true);
-  toast(`${side === 'A' ? 'A(기존)' : 'B(개선)'} 번역 ${n}/${ids.size}줄 저장. ${next.A && next.B ? '이제 평가 프롬프트 복사.' : ''}`, 5000);
-}
-const abFlip = id => hpFlip('ab' + id);   /* true면 X = B */
-function abJudgePrompt(t, lk) {
-  const L = LANGS.find(l => l.key === lk), ab = abOf(t, lk), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), HP = new Map(hcmpRows(flowState(t, lk).rows, lk).map(o => [o.r.id, o]));
-  const ids = ab.ids.filter(i => ab.A.rows[i] && ab.B.rows[i]);
-  const one = s => String(s || '').replace(/\n/g, ' / ');
-  return `규칙 버전 ${PROMPT_VER} · 번역 비교 평가 (블라인드) · ${L.label}
-
-# 역할
-같은 원문·같은 게임 맥락에서 만든 두 ${L.label} 번역(X, Y)을 비교한다. 어느 쪽이 어떤 조건으로 만들어졌는지 알려 주지 않는다. 원문 의미·게임 기능·${L.label} 사용자 기준으로만 판단한다. 첨부 PNG가 있으면 화면을 본다.
-‘참고 번역’은 사람이 한 번역이지만 정답이 아니다 (사람도 틀릴 수 있음). 참고 번역과 같은지는 평가 기준이 아니다.
-
-${gameInfoBlock(t, lk)}
-# 평가
-- 항목별 (각각 X / Y / 같음): ${AB_ITEMS.map(([k, n]) => `${k}=${n}`).join(', ')}. 형식 ‘의미=같음; 자연=Y; …’
-- 중요 오류 (X, Y 각각. 해당하는 것 쉼표, 없으면 ‘없음’): ${AB_CRIT.join(' / ')}
-- 문제·선택지는 같은 문제끼리 함께 본다 (선택지를 빈칸에 넣어 읽기).
-- 자연스러워도 중요 오류가 있으면 그 쪽이 낫다고 하지 않는다.
-
-# 비교할 줄
-${tsv(['번호', '한국어 원문', '번역 X', '번역 Y', '참고 번역 (사람·정답 아님)'], ids.map(i => { const f = abFlip(i), a = ab.A.rows[i].tr, b = ab.B.rows[i].tr, o = HP.get(i); return [i, one((RM.get(i) || {}).ko), one(f ? b : a), one(f ? a : b), o ? one(o.pr.hu) : '-']; }))}
-
-# 결과물: 시트 \`비교 평가\` — 번호 | 항목별 | X 중요 오류 | Y 중요 오류 | 설명
-- 위 번호 ${ids.length}개를 모두. 설명은 한국어로 구체적으로.`;
-}
-async function applyAbJudge(tables) {
-  const t = cur().data, lk = promptLang, ab = abOf(t, lk); if (!ab || !ab.A || !ab.B) { toast('A·B 번역을 먼저 넣기.', 4000); return; }
-  const tb = tables.find(r => r.sheet && /비교\s*평가/.test(r.sheet)) || tables[0]; if (!tb || tb.length < 2) { toast('‘비교 평가’ 표를 찾지 못함.', 4000); return; }
-  const h = tb[0].map(normHead), iNo = Math.max(0, h.findIndex(x => x === '번호')), iI = h.findIndex(x => x.startsWith('항목별')), iX = h.findIndex(x => x.startsWith('x중요')), iY = h.findIndex(x => x.startsWith('y중요')), iN = h.findIndex(x => x === '설명');
-  const crit = v => AB_CRIT.filter(k => String(v || '').replace(/\s/g, '').includes(k.replace(/\s/g, '').slice(0, 4)));
-  const NM = new Map(ab.ids.map(i => [normId(i), i])), J = {}; tb.slice(1).forEach(r => { const id = NM.get(normId(r[iNo])); if (!id) return; const f = abFlip(id), side = v => { const x = String(v).trim().toUpperCase(); return x === 'X' ? (f ? 'B' : 'A') : x === 'Y' ? (f ? 'A' : 'B') : /같/.test(x) ? '같음' : '-'; };
-    const items = {}; String(r[iI] || '').split(/[;；\n]/).forEach(p => { const m = p.match(/([가-힣]+)\s*[=:：]\s*(\S+)/); if (m && AB_ITEMS.some(([k]) => k === m[1])) items[m[1]] = side(m[2]); });
-    const cx = crit(r[iX]), cy = crit(r[iY]); J[id] = { items, critA: f ? cy : cx, critB: f ? cx : cy, note: String(r[iN] || '').replace(/[XY]/g, m => (m === 'X') === f ? 'B' : 'A') }; });
-  const n = Object.keys(J).length; if (!n) { toast('번호가 맞는 줄이 없음.', 4000); return; }
-  await saveGameField(`work.${lk}.ab.judge`, { rows: J, at: nowISO(), by: meName() }); render(true);
-  toast(`평가 ${n}줄 반영.`, 4000);
-}
-function abSummary(ab, only) {
-  const J0 = (ab && ab.judge && ab.judge.rows) || {}, J = only ? Object.fromEntries(Object.entries(J0).filter(([i]) => only.has(i))) : J0, it = {}; AB_ITEMS.forEach(([k]) => { it[k] = { 개선: 0, 동일: 0, 악화: 0 }; });
-  const newCrit = [], fixed = [];
-  Object.entries(J).forEach(([id, j]) => { AB_ITEMS.forEach(([k]) => { const v = (j.items || {})[k]; if (v === 'B') it[k]['개선']++; else if (v === 'A') it[k]['악화']++; else if (v === '같음') it[k]['동일']++; });
-    (j.critB || []).filter(c => !(j.critA || []).includes(c)).forEach(c => newCrit.push([id, c])); (j.critA || []).filter(c => !(j.critB || []).includes(c)).forEach(c => fixed.push([id, c])); });
-  return { n: Object.keys(J).length, it, newCrit, fixed, ok: Object.keys(J).length > 0 && !newCrit.length };
-}
-function abHTML(t, lk) {
-  const HL = hcmpRows(flowState(t, lk).rows, lk), ab = abOf(t, lk), ids = abIds(t, lk, HL), cv = learnVer(t, lk), S = abSummary(ab), RM = new Map(sheetRows(t, lk).map(r => [r.id, r])), HP = new Map(HL.map(o => [o.r.id, o]));
-  const stale = ab && ab.B && ab.B.rv !== cv;
-  /* 규칙의 근거 사례로 쓰인 줄은 ‘학습한 문제’라 효과가 부풀려짐 → 안 쓰인 줄만 따로 집계 */
-  const used = new Set(Style.approved(rulesOf(lk), lk, gidOf(t)).flatMap(r => (r.cases || []).concat(r.counters || [])).filter(c => String(c.k).startsWith(gidOf(t) + '|')).map(c => c.id)), HUu = hUnits(t);
-  const usedU = new Set([...used].map(i => (HUu.of.get(i) || {}).id || i)), held = new Set((ab && ab.ids || []).filter(i => !usedU.has((HUu.of.get(i) || {}).id || i))), SH = abSummary(ab, held);
-  return `<details class="more"><summary><b>⑤ 개선 효과 검증 (A/B)</b> <small>${ab && ab.judge ? (S.ok ? '개선 판정 가능' : `새 중요 오류 ${S.newCrit.length}건 → 개선 실패`) : `시험 줄 ${ids.length}개`}</small></summary>
-    <p class="sb">사람 번역과 다른 줄이 있는 문제 전체(최대 60줄)를 같은 맥락으로 두 번 번역함: A = 학습 규칙 없음, B = 승인된 학습 규칙(${esc(cv)}). 나머지 조건은 같음. 같은 AI·같은 설정으로 각각 새 대화에서 돌리기. 평가는 다른 AI가 X·Y로 섞인 상태로 함.</p>
-    ${cv === '없음' ? '<p class="sb">승인된 규칙이 없어 A와 B가 같음. 규칙을 승인한 뒤 하기.</p>' : ''}
-    ${!ids.length ? '<p class="sb">사람 번역과 다른 줄이 없음.</p>' : readOnly ? '' : `<ol class="do">
-      <li><i>1</i><div><button type="button" class="btn" data-copy="p-abA">A 프롬프트 복사</button> ${pasteBtn('one:abA', 'A 답 붙여 넣기')} ${ab && ab.A ? `<small class="okmsg">A ${Object.keys(ab.A.rows).length}줄</small>` : ''}</div></li>
-      <li><i>2</i><div><button type="button" class="btn" data-copy="p-abB">B 프롬프트 복사</button> ${pasteBtn('one:abB', 'B 답 붙여 넣기')} ${ab && ab.B ? `<small class="okmsg">B ${Object.keys(ab.B.rows).length}줄 (규칙 ${esc(ab.B.rv)})</small>` : ''}${stale ? '<small class="badtxt"> 그 뒤 승인 규칙이 바뀜 → B 다시 받기</small>' : ''}</div></li>
-      ${ab && ab.A && ab.B ? `<li><i>3</i><div><button type="button" class="btn primary" data-copy="p-abJ">평가 프롬프트 복사</button> ${pasteBtn('one:abJ', '평가 답 붙여 넣기')}</div></li>` : ''}</ol>
-      <details class="more"><summary>프롬프트 보기</summary>${lazyPre('abA', () => abPrompt(t, lk, false), 'id="pt-p-abA"')}${lazyPre('abB', () => abPrompt(t, lk, true), 'id="pt-p-abB"')}${ab && ab.A && ab.B ? lazyPre('abJ', () => abJudgePrompt(t, lk), 'id="pt-p-abJ"') : ''}</details>`}
-    ${ab && ab.judge ? `${S.newCrit.length ? `<p class="badtxt"><b>B에서 새로 생긴 중요 오류 ${S.newCrit.length}건</b> — 자연스러워져도 개선 성공으로 보지 않음: ${esc(S.newCrit.map(([i, c]) => `${i} ${c}`).join(', '))}</p>` : '<p class="okmsg">B에서 새로 생긴 중요 오류 없음.</p>'}
-      ${S.fixed.length ? `<p class="sb">B에서 사라진 중요 오류: ${esc(S.fixed.map(([i, c]) => `${i} ${c}`).join(', '))}</p>` : ''}
-      <p class="sb">학습에 쓰인 문제 ${usedU.size}개는 규칙이 그 사례에서 나와 효과가 부풀려질 수 있음 → 오른쪽 ‘학습 안 쓴 줄’이 실제 효과에 가까움 (${SH.n}줄). B 프롬프트에는 규칙의 예문을 넣지 않고, A·B 모두 시험 줄의 지난 사례는 뺌.</p>
-      <div class="tprev"><table><thead><tr><th>항목</th><th>개선</th><th>동일</th><th>악화</th><th>학습 안 쓴 줄: 개선 / 동일 / 악화</th></tr></thead><tbody>${AB_ITEMS.map(([k, n]) => `<tr><td>${esc(n)}</td><td>${S.it[k]['개선']}</td><td>${S.it[k]['동일']}</td><td>${S.it[k]['악화'] ? `<b class="badtxt">${S.it[k]['악화']}</b>` : 0}</td><td>${SH.n ? `${SH.it[k]['개선']} / ${SH.it[k]['동일']} / ${SH.it[k]['악화']}` : '-'}</td></tr>`).join('')}</tbody></table></div>
-      <details class="more"><summary>줄별 비교 ${S.n}줄</summary><div class="tprev"><table><thead><tr><th>번호</th><th>원문</th><th>A 기존</th><th>B 개선</th><th>사람 (참고)</th><th>결과</th></tr></thead><tbody>${ab.ids.filter(i => ab.judge.rows[i]).map(i => { const j = ab.judge.rows[i], up = Object.entries(j.items || {}).filter(([, v]) => v === 'B').map(([k]) => k), dn = Object.entries(j.items || {}).filter(([, v]) => v === 'A').map(([k]) => k);
-        return `<tr><td>${esc(i)}</td><td style="white-space:pre-wrap">${esc((RM.get(i) || {}).ko || '')}</td><td style="white-space:pre-wrap">${esc(ab.A.rows[i].tr)}</td><td style="white-space:pre-wrap">${esc(ab.B.rows[i].tr)}</td><td style="white-space:pre-wrap">${esc(HP.get(i) ? HP.get(i).pr.hu : '-')}</td><td><small>${up.length ? `개선: ${esc(up.join(', '))}` : ''}${dn.length ? `<br><b class="badtxt">악화: ${esc(dn.join(', '))}</b>` : ''}${(j.critB || []).length ? `<br><b class="badtxt">B 중요 오류: ${esc(j.critB.join(', '))}</b>` : ''}${j.note ? `<br><span class="sb">${esc(j.note)}</span>` : ''}</small></td></tr>`; }).join('')}</tbody></table></div></details>` : ''}
-  </details>`;
-}
-/* 엑셀: 학습 규칙 · A/B */
 document.addEventListener('click', e => { const b = e.target.closest('[data-seedmake]'); if (!b || readOnly) return; seedMake(Number(b.dataset.seedmake) || 4); });
-/* 규칙 승인·수정·보류·거절·합치기 버튼 */
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-rstate],[data-redit],[data-rmerge]'); if (!b || readOnly) return;
-  const lk = promptLang, q = (k, id) => (document.querySelector(`[${k}="${CSS.escape(id)}"]`) || {}).value || '';
-  if (b.dataset.rmerge) { const [keep, id] = b.dataset.rmerge.split('|'); const j = await ruleOp(lk, { type: 'merge', keep, id, why: '통합 후보 합치기' }); if (j) toast(`${id}를 ${keep}에 합침 (사례 합산, ${id}는 거절로 남음).`); return; }
-  if (b.dataset.rstate) { const [id, to] = b.dataset.rstate.split('|'); const j = await ruleOp(lk, { type: 'state', id, to, why: q('data-rwhy', id) }); if (j) toast(`${id} → ${to}${to === '승인' ? ' · 이후 이 언어 번역 프롬프트에 들어감' : ''}.`); return; }
-  const [id, ap] = b.dataset.redit.split('|');
-  const j = await ruleOp(lk, { type: 'edit', id, why: q('data-rwhy', id), approve: ap === '승인', fields: { rule: q('data-redit-rule', id), when: q('data-redit-when', id), except: q('data-redit-except', id) } });
-  if (j) toast(`${id} 수정${ap === '승인' ? '하고 승인' : ' (승인된 규칙이었다면 다시 승인 필요)'}.`);
-});
-function learnSheets(t, lk) {
-  const R = rulesOf(lk), out = [];
-  if (R.length) out.push({ name: `04b 학습 규칙 ${LSHORT[lk]}`, rows: [['규칙', '규칙명', '종류', '프로필 항목', '상태', '신뢰도', '사례 수', '반례 수', '영향', '범위', '규칙 설명', '쓰는 상황', '쓰지 않는 경우', '대표 예', '사람이 고른 이유', '근거 사례', '반례', '승인', '승인 때 규칙 버전', '마지막 수정'],
-    ...R.map(r => [r.id, r.name || '', r.kind, r.cat || '', r.state, r.conf || '', r.n || 0, r.nc || 0, r.impact || '', r.scope && r.scope !== 'lang' ? `이 게임만: ${r.scopeName || r.scope}` : '언어 공통', r.rule, r.when || '', r.except || '', r.ai && r.hu ? `${r.ai} → ${r.hu}` : '', r.why || '',
-      (r.cases || []).map(c => `${c.g} ${c.id}: ${c.ko} | AI ${c.ai} → 사람 ${c.hu} (${c.v})`).join('\n'), (r.counters || []).map(c => `${c.g} ${c.id}: ${c.ko} | AI ${c.ai} → 사람 ${c.hu} (${c.v})`).join('\n'), r.appr && r.state === '승인' ? `${r.appr.by} ${r.appr.at} ${r.appr.why}` : '', r.appr ? r.appr.pv || '' : '', r.upd || r.at || ''])],
-    widths: [10, 18, 10, 14, 9, 18, 7, 7, 10, 14, 44, 30, 30, 36, 36, 60, 40, 30, 14, 20], filter: true, freezeCols: 1 });
-  const ab = abOf(t, lk);
-  if (ab && ab.judge) { const S = abSummary(ab), HP = new Map(hcmpRows(flowState(t, lk).rows, lk).map(o => [o.r.id, o])), RM = new Map(sheetRows(t, lk).map(r => [r.id, r]));
-    out.push({ name: `04c AB 비교 ${LSHORT[lk]}`, rows: [['번호', '원문', 'A 기존 (규칙 없음)', `B 개선 (${ab.B.rv})`, '사람 (참고)', ...AB_ITEMS.map(([, n]) => n), 'A 중요 오류', 'B 중요 오류', '설명'],
-      ['요약', `${S.n}줄`, '', '', '', ...AB_ITEMS.map(([k]) => `개선 ${S.it[k]['개선']} · 동일 ${S.it[k]['동일']} · 악화 ${S.it[k]['악화']}`), '', `새 중요 오류 ${S.newCrit.length}`, S.ok ? '개선 판정 가능' : '개선 실패 (새 중요 오류)'],
-      ...ab.ids.filter(i => ab.judge.rows[i]).map(i => { const j = ab.judge.rows[i]; return [i, (RM.get(i) || {}).ko || '', ab.A.rows[i].tr, ab.B.rows[i].tr, HP.get(i) ? HP.get(i).pr.hu : '', ...AB_ITEMS.map(([k]) => ({ B: '개선', A: '악화', 같음: '동일' })[(j.items || {})[k]] || '-'), (j.critA || []).join(', '), (j.critB || []).join(', '), j.note || '']; })],
-      widths: [8, 30, 30, 30, 30, ...AB_ITEMS.map(() => 9), 18, 18, 40], filter: true, freezeCols: 2 }); }
-  return out;
-}
 
 /* 신뢰도: AI가 스스로 매긴 값이 아니라, 서로 독립된 근거가 몇 개나 맞아떨어지는지로 계산 */
 function confOf(t, lk, r) {
@@ -2722,10 +2202,6 @@ function opOf(t, r, ops) {
   if (r.b && r.b.role && r.b.role !== '조작 지시') return null;
   const hit = ops.filter(o => Rules.opInKo(o, r.ko)); return hit.length === 1 && Rules.IMPER.test(r.ko) ? { op: hit[0], how: '활용형으로 자동 연결' } : null;
 }
-let banCfg = {}, langProf = {};   // langProf: 언어 프로필 (게임과 상관없는 교훈·스타일)
-/* 금지 짝: 일본어·중국어는 근거(why)가 있는 것만 씀. 없으면 ‘미확인’ */
-function banUse(lk) { return (banCfg[lk] || []).filter(p => !TERM_EV_LANGS.includes(lk) || String(p.why || '').trim()); }
-function banBlock(lk) { const L = banUse(lk); return L.length ? `# 쓰지 말 것 (사람 번역 비교에서 확인된 금지 짝)\n${L.map(p => `- ${p.ko} → ‘${p.avoid}’ 쓰지 않음${p.note ? ` (${p.note})` : ''}`).join('\n')}\n` : ''; }
 /* 원문 판독 의심 쌍: 같은 게임에서 원문이 한두 음절만 다름. 사람이 정할 때까지 원문 확정 막음 */
 function nearState(t, rows) {
   const ok = (t.source && t.source.nearOk) || {}, P = Rules.nearPairs(rows), open = P.filter(p => !ok[p.key]);
@@ -2757,7 +2233,6 @@ function autoChecks(t, lk, r, byKo) {
   ((byKo && byKo.SH ? byKo.SH.get(r.id) : null) || []).forEach(m => out.push(['shareTerm', m]));
   if (byKo && byKo.NI && byKo.NI.get(r.id)) out.push(['nearIncons', byKo.NI.get(r.id)]);
   if (byKo && byKo.NEAR && byKo.NEAR.get(r.id)) out.push(['srcNear', byKo.NEAR.get(r.id)]);
-  { const bp = Rules.banHit(lk, banUse(lk), ko, tr, OPS); if (bp.length) out.push(['banPair', `금지 짝: ${bp.map(p => `${p.ko} → ${p.avoid}`).join(', ')} — 사람 번역 비교에서 확인된 잘못된 단어 선택`]); }
   if (byKo && byKo.CS && byKo.CS.get(r.id)) out.push(['clsSim', `비슷한 문구인데 현지화 분류가 다름 (이 줄 ${r.cls} / ${byKo.CS.get(r.id).slice(0, 3).join(', ')}) — 같은 기능이면 분류를 맞추기`]);
   if (byKo && byKo.MS && byKo.MS.get(r.id)) out.push(['methSim', `비슷한 문구인데 번역 방식이 다름 (이 줄 ${methFinal(r).m} / ${byKo.MS.get(r.id).slice(0, 3).join(', ')}) — 판단 순서(재구성 → 직역 조건 → 의역)로 다시 확인`]);
   if (byKo && byKo.SU && splitFiles(r.file).filter(isFileName).length && !splitFiles(r.file).filter(isFileName).some(f => byKo.SU.has(normId(fileIdOf(f))))) out.push(['uScreen', `번역 AI의 ‘화면 이해’에 이 화면(${splitFiles(r.file)[0]})이 없음 — 게임 이해를 보고 번역했는지 확인`]);
@@ -3406,19 +2881,19 @@ function srcPanelHTML(id, t) {
     ${!has && !readOnly && !anySheet(t) ? '<p class="sb"><button type="button" class="linkbtn" data-srcskip>원문 준비 없이 예전 방식(언어별로 원문을 뽑음)으로 진행</button></p>' : ''}`;
 }
 function elemLimHTML(t) {
-  /* 요소별 칸 폭 (v37): 요소마다 한도를 한 번 정하면 그 요소의 모든 줄·모든 언어에 적용 (넘으면 FAIL) */
+  /* 요소별 칸 폭: 기본 = 그 요소에서 가장 긴 한국어 원문의 폭 (넘으면 REVIEW). 직접 넣으면 그 값 (넘으면 FAIL) */
   const brows = baseRows(t), M = t.elemLim || {}, E = new Map();
-  brows.forEach(b => elemsOf({ b }).forEach(e => { const k = Rules.elemKey(e); if (!E.has(k)) E.set(k, { name: e, ids: new Set(), ko: 0 }); const o = E.get(k); o.ids.add(b.id); o.ko = Math.max(o.ko, Rules.cellW(b.ko)); }));
+  brows.forEach(b => elemsOf({ b }).forEach(e => { const k = Rules.elemKey(e); if (!E.has(k)) E.set(k, { name: e, ids: new Set(), ko: 0, top: '' }); const o = E.get(k); o.ids.add(b.id); const w = Rules.cellW(b.ko); if (w > o.ko) { o.ko = w; o.top = Rules.widestCell(b.ko); } }));
   if (!E.size) return '';
   const L = [...E.entries()].map(([k, o]) => {
-    const lim = M[k] && M[k].n > 0 ? M[k].n : 0;
-    const per = LANGS.map(l => { const R = sheetRows(t, l.key).filter(r => r.tr && o.ids.has(r.id)); if (!R.length) return null; const top = R.reduce((a, r) => Rules.cellW(r.tr) > Rules.cellW(a.tr) ? r : a, R[0]); return { l, n: Rules.cellW(top.tr), ex: Rules.widestCell(top.tr), over: lim ? R.filter(r => Rules.cellW(r.tr) > lim).length : 0 }; }).filter(Boolean);
-    return { k, o, lim, per, by: M[k] };
+    const man = M[k] && M[k].n > 0 ? M[k].n : 0, lim = man || o.ko;
+    const per = LANGS.map(l => { const R = sheetRows(t, l.key).filter(r => r.tr && o.ids.has(r.id)); if (!R.length) return null; const top = R.reduce((a, r) => Rules.cellW(r.tr) > Rules.cellW(a.tr) ? r : a, R[0]); return { l, n: Rules.cellW(top.tr), ex: Rules.widestCell(top.tr), over: R.filter(r => Rules.cellW(r.tr) > lim).length }; }).filter(Boolean);
+    return { k, o, man, lim, per, by: M[k] };
   }).sort((a, b) => b.o.ids.size - a.o.ids.size);
-  const set = L.filter(x => x.lim).length, over = L.reduce((n, x) => n + x.per.reduce((m, p) => m + p.over, 0), 0);
-  return `<details class="more"${set ? '' : ''}><summary>요소별 칸 폭 · ${L.length}개 요소 중 ${set}개 설정${over ? ` · <b class="badtxt">넘는 줄 ${over}</b>` : ''}</summary>
-    <p class="sb">요소마다 칸에 들어가는 최대 폭을 한 번 정하면 그 요소의 모든 줄·모든 언어에 적용됨. 넘으면 프로그램 FAIL, 번역 프롬프트에도 들어감. 폭은 고정폭 글꼴 기준으로 <b>영문·숫자·기호·공백 1, 한글·한자·가나 2</b>. 줄마다, ‘ · ’로 나뉜 칸(3×3 버튼 등)이면 칸마다 잼. 정하는 법: 게임 스크린샷에서 그 칸에 영문이 몇 글자까지 들어가는지 셈. 비워 두면 예전처럼 언어별 비율로 REVIEW만 함. 원문표에 줄별 칸 한도가 있으면 그게 먼저.</p>
-    <div class="tprev"><table><thead><tr><th>요소</th><th>줄</th><th>한국어 최대 폭</th><th>번역 최대 폭 (가장 넓은 칸)</th><th>한도 (폭)</th></tr></thead><tbody>${L.map(x => `<tr class="${x.per.some(p => p.over) ? 'hi' : ''}"><td>${esc(x.o.name)}</td><td>${x.o.ids.size}</td><td>${x.o.ko}</td><td>${x.per.length ? x.per.map(p => `${esc(p.l.label)} ${p.n}${p.over ? ` <b class="badtxt">넘음 ${p.over}줄</b>` : ''} <small class="sb">‘${esc(p.ex.slice(0, 40))}’</small>`).join('<br>') : '<small class="sb">번역 없음</small>'}</td><td>${readOnly ? (x.lim || '-') : `<input type="number" min="1" step="1" inputmode="numeric" style="width:6em" data-elemlim="${x.k}" data-elemname="${esc(x.o.name)}" value="${x.lim || ''}" placeholder="-">`}${x.by && x.by.by ? `<br><small class="sb">${esc(x.by.by)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const set = L.filter(x => x.man).length, over = L.reduce((n, x) => n + x.per.reduce((m, p) => m + p.over, 0), 0);
+  return `<details class="more"><summary>요소별 칸 폭 · ${L.length}개 요소 (직접 정함 ${set})${over ? ` · <b class="badtxt">넘는 줄 ${over}</b>` : ''}</summary>
+    <p class="sb"><b>기본 한도 = 그 요소에서 가장 긴 한국어 원문의 폭</b> (한국어 화면에 이미 들어간 크기). 그 요소의 모든 줄·모든 언어에 적용되고, 넘으면 REVIEW(칸에 들어가는지 사람이 확인). 칸이 더 넓거나 좁다는 걸 스크린샷으로 확인했으면 숫자를 직접 넣음 → 그 값으로, 넘으면 FAIL. 폭은 고정폭 글꼴 기준 <b>영문·숫자·기호·공백 1, 한글·한자·가나 2</b>. 줄마다, ‘ · ’로 나뉜 칸(3×3 버튼 등)이면 칸마다 잼. 원문표에 줄별 칸 한도가 있으면 그게 먼저. 번역 프롬프트에도 들어감.</p>
+    <div class="tprev"><table><thead><tr><th>요소</th><th>줄</th><th>기본 한도 = 가장 긴 원문</th><th>번역 최대 폭 (가장 넓은 칸)</th><th>직접 정한 한도</th></tr></thead><tbody>${L.map(x => `<tr class="${x.per.some(p => p.over) ? 'hi' : ''}"><td>${esc(x.o.name)}</td><td>${x.o.ids.size}</td><td>${x.o.ko} <small class="sb">‘${esc(x.o.top.slice(0, 30))}’</small>${x.man ? ' <small class="sb">(안 씀)</small>' : ''}</td><td>${x.per.length ? x.per.map(p => `${esc(p.l.label)} ${p.n}${p.over ? ` <b class="badtxt">넘음 ${p.over}줄${x.man ? '' : ' (REVIEW)'}</b>` : ''} <small class="sb">‘${esc(p.ex.slice(0, 40))}’</small>`).join('<br>') : '<small class="sb">번역 없음</small>'}</td><td>${readOnly ? (x.man || '-') : `<input type="number" min="1" step="1" inputmode="numeric" style="width:6em" data-elemlim="${x.k}" data-elemname="${esc(x.o.name)}" value="${x.man || ''}" placeholder="${x.o.ko}">`}${x.by && x.by.by ? `<br><small class="sb">${esc(x.by.by)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 function srcUploadHTML(t) {
   return `<ol class="do">
@@ -3439,7 +2914,7 @@ document.addEventListener('change', async e => {
   if (el.matches && el.matches('[data-sgroups]') && !readOnly) { const u = JSON.parse(JSON.stringify(uOf(cur().data) || {})); u.groups = el.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[1]).map(([name, ids, why]) => ({ name: name || ids, ids: ids.split(/[,，、\s/]+/).filter(Boolean), why: why || '' })); u.confirmed = null; await saveGameField('understand', u); render(true); toast(`화면 묶음 ${u.groups.length}개 저장. 이해를 다시 확정해야 번역 프롬프트에 들어감.`, 4000); return; }
   if (el.matches && el.matches('[data-umemo]') && !readOnly) { const u = JSON.parse(JSON.stringify(uOf(cur().data) || {})); u.memo = el.value.trim(); await saveGameField('understand', u); return; }
   if (el.matches && el.matches('[data-altreq]')) { if (el.checked) altReq.add(el.dataset.altreq); else altReq.delete(el.dataset.altreq); render(true); return; }
-  if (el.matches && el.matches('[data-elemlim]') && !readOnly) { const n = Math.floor(Number(el.value)); await saveGameField(`elemLim.${el.dataset.elemlim}`, n > 0 ? { name: el.dataset.elemname, n, by: meName(), at: nowISO() } : null); render(true); toast(n > 0 ? `‘${el.dataset.elemname}’ 칸 폭 한도 ${n}로 정함.` : `‘${el.dataset.elemname}’ 한도를 지움 (언어별 비율로 확인).`); return; }
+  if (el.matches && el.matches('[data-elemlim]') && !readOnly) { const n = Math.floor(Number(el.value)); await saveGameField(`elemLim.${el.dataset.elemlim}`, n > 0 ? { name: el.dataset.elemname, n, by: meName(), at: nowISO() } : null); render(true); toast(n > 0 ? `‘${el.dataset.elemname}’ 칸 폭 한도 ${n}로 정함 (넘으면 FAIL).` : `‘${el.dataset.elemname}’ 직접 정한 한도를 지움 → 가장 긴 원문 폭으로 확인 (REVIEW).`); return; }
   if (el.matches && el.matches('[data-srcup]') && el.files && el.files[0]) { const f = el.files[0]; el.value = ''; await uploadSource(f); return; }
   if (el.matches && el.matches('[data-srccls]') && !readOnly) { const id = el.dataset.srccls, v = el.value; if (srcConfirmed(cur().data)) { toast('원문 확정 상태임. 바꾸려면 먼저 ‘확정 취소’.'); render(true); return; } await saveGameField(`source.items.${id}`, { cls: v, clsBy: meName(), ok: null }); render(true); toast(`${id}: ${CLS[v]}(으)로 바꿈. ${v === 'R' ? 'A·B·C 중 하나로 정해야 승인 가능.' : '다시 승인 필요.'}`); }
 });
@@ -3480,7 +2955,7 @@ function srcTableBlock(t, lk) {
 - 분류가 틀렸다고 보면 고치지 말고 비고에 ‘분류 이견: (이유)’를 쓴다.
 - 판단할 수 없는 줄은 추측하지 말고 비고를 ‘REVIEW: (판단이 필요한 부분)’으로 시작한다.
 - ‘핵심 의미·단어 해석’은 사람이 승인한 원문 해석이다. ‘관계’(주체 → 대상 : 행동)의 주체와 대상을 바꾸지 않는다. 다의어는 이 해석대로 번역하고, 이견이 있으면 검수 주의사항에 ‘해석 이견: (이유)’를 쓴다.
-${tsv(['ID', '파일', '화면', '요소', '원문', '유형', '핵심 의미·단어 해석', '분류', '번역 시 주의점', '분석 제안', '길이 한도', '게임 역할', '조작', '공유 대상'], rows.map(b => { const c = langCls(b, lk), lm = limOf(lk, { ko: b.ko, b }, t), oo = opOf(t, { ko: b.ko, b }); return [b.id, b.file, b.screen, b.elem, b.ko.replace(/\n/g, ' / '), b.type, [b.core, b.rel ? `관계: ${b.rel}` : '', b.sense ? `단어: ${b.sense}` : ''].filter(Boolean).join(' / '), c.cls ? CLS[c.cls] : '', [b.rep ? `${b.rep}번 반복되는 문구 (파일: ${b.file}) · 모든 화면 같은 번역` : '', b.care, langSegs(c.why, lk).length ? `근거: ${langSegs(c.why, lk).join(' / ')}` : '', b.cult ? `문화적 배경: ${b.cult}` : ''].filter(x => x && x !== '-').join(' / '), srcAdvice(b, lk) || '-', lm ? (lm.w ? `${lm.n}폭 (칸)` : `${lm.n}자${lm.hard ? ' (칸)' : ''}`) : '', b.role || '-', oo && oo.op ? `${oo.op.id} → ${((oo.op.fix || {})[lk] || []).join('/') || '-'}` : '-', b.share || '-']; }))}
+${tsv(['ID', '파일', '화면', '요소', '원문', '유형', '핵심 의미·단어 해석', '분류', '번역 시 주의점', '분석 제안', '길이 한도', '게임 역할', '조작', '공유 대상'], rows.map(b => { const c = langCls(b, lk), lm = limOf(lk, { ko: b.ko, b }, t), oo = opOf(t, { ko: b.ko, b }); return [b.id, b.file, b.screen, b.elem, b.ko.replace(/\n/g, ' / '), b.type, [b.core, b.rel ? `관계: ${b.rel}` : '', b.sense ? `단어: ${b.sense}` : ''].filter(Boolean).join(' / '), c.cls ? CLS[c.cls] : '', [b.rep ? `${b.rep}번 반복되는 문구 (파일: ${b.file}) · 모든 화면 같은 번역` : '', b.care, langSegs(c.why, lk).length ? `근거: ${langSegs(c.why, lk).join(' / ')}` : '', b.cult ? `문화적 배경: ${b.cult}` : ''].filter(x => x && x !== '-').join(' / '), srcAdvice(b, lk) || '-', lm ? (lm.w ? `${lm.n}폭 (${lm.auto ? '원문 최장' : '칸'})` : `${lm.n}자${lm.hard ? ' (칸)' : ''}`) : '', b.role || '-', oo && oo.op ? `${oo.op.id} → ${((oo.op.fix || {})[lk] || []).join('/') || '-'}` : '-', b.share || '-']; }))}
 ${answersBlock(t, 'translate')}`;
 }
 function answersBlock(t, mode) {
@@ -3538,7 +3013,7 @@ function specialTag(t, row) {
 }
 
 /* ================= 번역 프롬프트 = 공통 지시 + AI별 지시 + 게임별 정보 + 언어별 블록 + 이번 작업 ================= */
-const PROMPT_VER = '2026.12-v37';
+const PROMPT_VER = '2026.12-v39';
 const COMMON_TRANSLATE = `[공통 지시] 오프라인 게임 현지화 번역
 
 1. 역할
@@ -3836,7 +3311,7 @@ function planBlock(mode) {
 }
 function makePrompt(id, t, lk) {
   const L = LANGS.find(l => l.key === lk), ab = abbrOf(t), ai = aiOf(t, lk);
-  return `규칙 버전 ${PROMPT_VER} · 번역 AI ${ai} · ${L.label} · 학습 규칙 ${learnVer(t, lk)}
+  return `규칙 버전 ${PROMPT_VER} · 번역 AI ${ai} · ${L.label}
 
 ${COMMON_TRANSLATE}
 
@@ -3844,14 +3319,14 @@ ${COMMON_TRANSLATE}
 ${(TRANSLATE_TIPS[ai] || TRANSLATE_TIPS.ChatGPT).map((x, i) => `${i + 1}. ${x}`).join('\n')}
 
 ${gameInfoBlock(t, lk)}
-${understandBlock(t)}${sgBlock(t, 'translate')}${hcmpLessons(t, lk)}${banBlock(lk)}${specialBlock(t, lk, 'translate')}
+${understandBlock(t)}${sgBlock(t, 'translate')}${specialBlock(t, lk, 'translate')}
 # 용어집 (확정은 반드시 지킴)
 ${termLines(id, lk)}
 
 # ${L.label} 언어 규칙
 ${[...CULTURE[lk], ...CULTURE.common.slice(0, 2)].map(x => '- ' + x).join('\n')}${lk === 'zh' ? '\n- 중국 본토 간체만 쓴다. 번체와 대만·홍콩 지역 표현을 쓰지 않는다.' : ''}
 
-${styleBlock(t, lk)}${honorBlock(lk, 'translate')}${situBlock('translate')}${planBlock('translate')}${enKeepBlock(lk, srcConfirmed(t))}${lk === 'zh' ? enRefBlock(t, 'translate') : ''}${srcConfirmed(t) ? srcTranslateTail(t, lk, ab) : `
+${honorBlock(lk, 'translate')}${situBlock('translate')}${planBlock('translate')}${enKeepBlock(lk, srcConfirmed(t))}${lk === 'zh' ? enRefBlock(t, 'translate') : ''}${srcConfirmed(t) ? srcTranslateTail(t, lk, ab) : `
 # 현지화 분류 (모든 줄, ${L.region} 방문객 기준으로 판단)
 - A. 직접 번역 가능 (낮은 위험): 뜻과 표현을 크게 바꾸지 않고 옮겨도 외국인이 똑같이 이해함. 예: 문을 열어 주세요 / 카드를 선택하세요 / 제한 시간은 60초입니다
 - B. 의미 현지화 필요 (중간 위험): 그대로 옮기면 뜻이 전달되지 않거나 다르게 받아들여짐. 원문 규칙은 유지한 채 뜻만 현지 표현으로 바꿈. 예: 청개구리처럼 행동하세요 / 눈치껏 행동하세요 / 손이 크다
@@ -3925,7 +3400,7 @@ ${METH_TREE.split('\n').map(x => '  ' + x).join('\n')}
 - 대체 표현: 핵심어 중 다른 말로도 옮길 수 있는 것만, 단어마다 최대 3개를 ‘원문 단어: 대체어1(한국어 뜻) / 대체어2(뜻) / 대체어3(뜻)’으로. 여러 단어는 ‘ ; ’로 구분. 지금 고른 번역어는 넣지 않는다. 바꿀 말이 없으면(숫자·고유명사·뜻이 하나뿐) ‘-’. 예: ${lk === 'ja' ? '찾다: 探す(찾아다니다) / 見つけ出す(찾아내다) / 捜す(행방을 찾다)' : lk === 'zh' ? '찾다: 寻找(찾아다니다) / 找到(찾아내다) / 发现(발견하다)' : '찾다: look for(찾아다니다) / spot(발견하다) / locate(위치를 알아내다)'}
 - 공유 대상 번역: 원문표의 ‘공유 대상’이 있는 줄만 ‘사과나무=apple tree, 버섯=mushroom’처럼. 같은 퍼즐 안에서는 1P·2P 모든 줄에서 같은 대상을 같은 단어로 옮기고 번역문에도 그 단어를 쓴다 (사이트가 검사함). 없으면 ‘-’.
 - 조작: 원문표의 ‘조작’에 적힌 고정 동사를 쓴다. 다른 동사로 바꾸지 않는다 (사이트가 검사함).
-- 길이: 원문표의 ‘길이 한도’를 넘지 않는다. ‘N자’는 글자 수(공백 제외, ‘(칸)’이면 공백 포함). ‘N폭 (칸)’은 고정폭 글꼴 기준 폭으로, 영문·숫자·기호·공백 1, 한글·한자·가나 2로 세며 줄마다(‘ · ’로 나뉜 칸이면 칸마다) 따로 잰다. 한도를 지키려고 의미·행동·조건을 빼지 않는다. 줄일 수 없으면 검수 주의사항에 ‘길이: (이유)’를 쓴다. 같은 뜻이면 짧은 표현을 고른다.
+- 길이: 원문표의 ‘길이 한도’를 넘지 않는다. ‘N자’는 글자 수(공백 제외, ‘(칸)’이면 공백 포함). ‘N폭 (칸)’·‘N폭 (원문 최장)’은 고정폭 글꼴 기준 폭으로, 영문·숫자·기호·공백 1, 한글·한자·가나 2로 세며 줄마다(‘ · ’로 나뉜 칸이면 칸마다) 따로 잰다. 한도를 지키려고 의미·행동·조건을 빼지 않는다. 줄일 수 없으면 검수 주의사항에 ‘길이: (이유)’를 쓴다. 같은 뜻이면 짧은 표현을 고른다.
 ${grammarFocus(lk, 'translate')}
 - 의미를 바꾸거나 뺀 것이 있으면 번역 이유에 반드시 그 이유를 쓴다. 원문에 없는 의미를 더하지 않는다.
 - 마지막으로 줄마다 원문의 의미와 ‘번역 결과의 한국어 의미’가 일치하는지 대조한다.
@@ -4135,7 +3610,7 @@ function altReqPrompt(t, lk, ids) {
 
 ${gameInfoBlock(t, lk)}
 ${honorBlock(lk, 'translate')}
-${situBlock('translate', true)}${styleBlock(t, lk)}${planBlock('translate')}# 용어집 (확정은 반드시 지킴)
+${situBlock('translate', true)}${planBlock('translate')}# 용어집 (확정은 반드시 지킴)
 ${termLines(gidOf(t), lk)}
 
 # 결과물: 시트 \`번역 대안\` (엑셀을 못 만들면 같은 표를 채팅에 표로, 표 위에 시트 이름)
@@ -4234,7 +3709,7 @@ function crossPrompt(id, t, lk) {
 첨부한 PNG는 오프라인 게임 「${t.name || ''}」의 화면이다. 아래 표의 ${L.label} 번역을 한 줄씩 검수한다. 번역을 개선하는 것이 아니라 오류를 찾는 것이 목적이다.
 
 ${gameInfoBlock(t, lk)}
-${understandBlock(t)}${sgBlock(t, 'review')}${hcmpLessons(t, lk)}${specialBlock(t, lk, 'review')}
+${understandBlock(t)}${sgBlock(t, 'review')}${specialBlock(t, lk, 'review')}
 # 확정 용어집 (용어 칸 판정 기준)
 ${termLines(id, lk)}
 ${srcHas(t) ? answersBlock(t).replace('# 정답 기준 (게임상 정답과 판정 방식을 바꾸지 않음)', '# 정답 기준 (정답 칸은 이 표와 비교해서 판정 · 게임상 정답이 바뀌었으면 FAIL)') : ''}
@@ -4811,8 +4286,7 @@ function resultXlsx(t, lk) {
   const trCol = sh.cols.tr;
   const body = rows.map((r, i) => { const src = sh.rows[i].slice(0, sh.head.length); while (src.length < sh.head.length) src.push(''); src[trCol] = r.tr; const v = r.x.rv; return [...src, openMemosOf(r.x).map(m => `${m.text} (${m.by})`).join(' / '), v ? (v.kind === '사람 판단' ? 'PASS(사람)' : VLABEL[v.v] || v.v) : '검수 전', (r.x.bt || [])[0] || '', v ? [v.why, v.fix && v.v !== '통과' ? '수정안: ' + v.fix : ''].filter(Boolean).join(' / ') : '', r.tr !== r.tr0 ? r.tr0 : '']; });
   const vi = sh.head.length + 1;
-  const hcs = hcmpSheet(t, lk);
-  const sheets = [understandSheet(t), termSheet(t, lk), workSheet(t, lk), ...(hcs ? [hcs] : []), ...learnSheets(t, lk), { name: '부록 A 번역 원본', rows: [head, ...body], widths: [...sh.head.map((_, i) => i === sh.cols.ko || i === trCol ? 36 : i === sh.cols.note ? 30 : 12), 36, 12, 30, 30, 30], filter: true, style: (ri, ci, r) => r[vi - 1] ? 2 : /FAIL|REVIEW/.test(r[vi]) ? 2 : r[vi + 3] ? 3 : 0 }];
+  const sheets = [understandSheet(t), termSheet(t, lk), workSheet(t, lk), { name: '부록 A 번역 원본', rows: [head, ...body], widths: [...sh.head.map((_, i) => i === sh.cols.ko || i === trCol ? 36 : i === sh.cols.note ? 30 : 12), 36, 12, 30, 30, 30], filter: true, style: (ri, ci, r) => r[vi - 1] ? 2 : /FAIL|REVIEW/.test(r[vi]) ? 2 : r[vi + 3] ? 3 : 0 }];
   /* 원문 · 번역문 · 역번역을 한눈에 (번역 시트 바로 뒤) */
   sheets.push(Object.assign(lookSheet([L], flowState(t, lk).rows.map(r => ({ id: r.id, file: r.file, ko: r.ko, per: { [lk]: r } }))), { name: '부록 B 원문·번역·역번역' }));
   /* 직역·의역·재창조 비율 (위 시트의 3분류 열을 COUNTIF) */
@@ -5414,9 +4888,8 @@ function autoFixPrompt(t, lk, F) {
 
 ${gameInfoBlock(t, lk)}
 ${honorBlock(lk, 'translate')}
-${situBlock('translate', true)}${styleBlock(t, lk)}${planBlock('translate')}# 용어집 (확정은 반드시 지킴)
+${situBlock('translate', true)}${planBlock('translate')}# 용어집 (확정은 반드시 지킴)
 ${termLines(gidOf(t), lk)}
-${banBlock(lk)}
 # 결과물: 시트 \`자동 점검 수정\` (엑셀을 못 만들면 같은 표를 채팅에 표로, 표 위에 시트 이름)
 번호 | 확인값 | 고친 번역 | 고친 이유 | 못 고친 이유
 - 번호·확인값은 아래 표 그대로 복사. 줄바꿈은 ‘ / ’로.
@@ -5495,7 +4968,6 @@ ${gameInfoBlock(t, lk)}
 ${honorBlock(lk, 'translate')}
 ${situBlock('card', true)}${planBlock('card')}# 용어집 (확정은 반드시 지킴)
 ${termLines(gidOf(t), lk)}
-${banBlock(lk)}${styleBlock(t, lk)}${hcmpLessons(t, lk)}
 # 결과물: 시트 \`카드 번역\` (엑셀을 못 만들면 같은 표를 채팅에 표로, 표 위에 시트 이름)
 카드 | 후보 | 문제 | 선택지1 | 선택지2 | 정답 | 태그 | 출처·근거 | 이유
 - 카드 번호는 아래 표 그대로. 줄바꿈은 ‘ / ’로. 이유는 한국어로 한 줄.
@@ -5780,7 +5252,7 @@ function sheetViewHTML(t, lk) {
 }
 function reviewHTML(id, t, lk, F, reviewer) {
   const cardN = Cards.listOf(t).length, cardOk = cardN ? Cards.listOf(t).filter(c => Cards.cardState(t, lk, c, cardTrOf(t, lk)).ok).length : 0;
-  const tabs = [...(cardN ? [['cards', '⓪ 퀴즈 카드', cardOk < cardN ? `${cardN - cardOk}장 남음` : '완료']] : []), ['auto', '① 자동 점검', F.openAuto ? `AI 수정 ${F.openAuto}줄` : '할 일 없음'], ['cross', '② 독립 검수', `${F.pass}/${F.N}`], ...(F.ctxG.length ? [['ctx', '③ 맥락 검수', F.ctxTodo ? `${F.ctxTodo}묶음 남음` : '완료']] : []), ...(F.humanReq ? [['human', F.ctxG.length ? '④ 사람 승인' : '③ 사람 승인', `${F.hvOk}/${F.N}`]] : []), ['hcmp', '+ 사람 번역 비교', (() => { const n = hcmpRows(F.rows, lk).filter(o => !o.same).length; return n ? `다른 줄 ${n}` : '선택'; })()]];
+  const tabs = [...(cardN ? [['cards', '⓪ 퀴즈 카드', cardOk < cardN ? `${cardN - cardOk}장 남음` : '완료']] : []), ['auto', '① 자동 점검', F.openAuto ? `AI 수정 ${F.openAuto}줄` : '할 일 없음'], ['cross', '② 독립 검수', `${F.pass}/${F.N}`], ...(F.ctxG.length ? [['ctx', '③ 맥락 검수', F.ctxTodo ? `${F.ctxTodo}묶음 남음` : '완료']] : []), ...(F.humanReq ? [['human', F.ctxG.length ? '④ 사람 승인' : '③ 사람 승인', `${F.hvOk}/${F.N}`]] : [])];
   if (rvTab === 'human' && !F.humanReq) rvTab = 'auto';
   if (rvTab === 'files') rvTab = 'auto';   /* 이미지 대조 단계는 없앰 */
   const cond = stepConds(t, lk, F);
@@ -5807,7 +5279,6 @@ function reviewHTML(id, t, lk, F, reviewer) {
   }
   if (rvTab === 'human') inner = humanHTML(id, t, lk, F);
   if (rvTab === 'ctx') inner = ctxHTML(t, lk, F);
-  if (rvTab === 'hcmp') inner = hcmpHTML(t, lk, F);
   if (rvTab === 'cross') {
     const need0 = F.rows.filter(r => r.x.rv && (r.x.rv.v !== '통과' || (r.xc && r.xc.st === '모순' && !(r.x.ok || []).includes('xcmp')))), sibOf = rvSibs(F.rows);
     const nX = F.rows.filter(r => r.xc && r.xc.st === '모순').length, nNo = F.rows.filter(r => r.xc && r.xc.st === '비교 불가').length;
@@ -6676,7 +6147,7 @@ document.addEventListener('change', e => {
 
 /* 붙여 넣기 */
 let pasteTarget = null;
-const PASTE_TITLES = { 'one:seed': '검수 성능 시험 답 붙여 넣기', 'one:rules': '규칙 후보 답 붙여 넣기', 'one:abA': 'A(기존) 번역 답 붙여 넣기', 'one:abB': 'B(개선) 번역 답 붙여 넣기', 'one:abJ': '비교 평가 답 붙여 넣기', 'one:cardtr': '카드 번역 답 붙여 넣기', 'one:cardsolve': '풀어 보기 답 붙여 넣기', 'one:autofix': '자동 점검 수정 답 붙여 넣기', 'one:solve': '풀어 보기 답 붙여 넣기', 'one:human': '사람 번역본 붙여 넣기 (번호 | 사람 번역)', 'one:hdiff': '차이 판정 답 붙여 넣기', 'one:natq': '현지인 질문 답 붙여 넣기', 'one:und': '게임 이해 답 붙여 넣기', 'one:nat': '현지인 검수 결과 붙여 넣기', 'one:ctx': '맥락 검수 답 붙여 넣기', 'one:work': '검수 작업표 붙여 넣기', 'one:blind': '독립 역번역 답 붙여 넣기', 'one:alt': '추가 대안 답 붙여 넣기', 'one:rat': '바뀐 번역의 근거 답 붙여 넣기', 'ap:ocr': '이미지 글자 판독 답 붙여 넣기', 'ap:test': '처음 보는 사람 테스트 답 붙여 넣기', 'one:res': '번역 결과 표 붙여 넣기 (표 3개 모두 붙여 넣어도 됨)', 'one:cross': '교차 검수 답 붙여 넣기', 'one:x': 'AI 원문 추출 답 붙여 넣기', 'one:tr': 'AI 번역 답 붙여 넣기', 'one:rv': 'AI 검수 답 붙여 넣기', tr: '번역 결과', b: 'DeepL 결과', bt: '역번역 결과', rv: '검수 결과', ts: '테스트 결과', fx: '수정 결과', inputTable: '번역 입력표', enFinal: '영어 확정본' };
+const PASTE_TITLES = { 'one:seed': '검수 성능 시험 답 붙여 넣기', 'one:cardtr': '카드 번역 답 붙여 넣기', 'one:cardsolve': '풀어 보기 답 붙여 넣기', 'one:autofix': '자동 점검 수정 답 붙여 넣기', 'one:solve': '풀어 보기 답 붙여 넣기', 'one:natq': '현지인 질문 답 붙여 넣기', 'one:und': '게임 이해 답 붙여 넣기', 'one:nat': '현지인 검수 결과 붙여 넣기', 'one:ctx': '맥락 검수 답 붙여 넣기', 'one:work': '검수 작업표 붙여 넣기', 'one:blind': '독립 역번역 답 붙여 넣기', 'one:alt': '추가 대안 답 붙여 넣기', 'one:rat': '바뀐 번역의 근거 답 붙여 넣기', 'ap:ocr': '이미지 글자 판독 답 붙여 넣기', 'ap:test': '처음 보는 사람 테스트 답 붙여 넣기', 'one:res': '번역 결과 표 붙여 넣기 (표 3개 모두 붙여 넣어도 됨)', 'one:cross': '교차 검수 답 붙여 넣기', 'one:x': 'AI 원문 추출 답 붙여 넣기', 'one:tr': 'AI 번역 답 붙여 넣기', 'one:rv': 'AI 검수 답 붙여 넣기', tr: '번역 결과', b: 'DeepL 결과', bt: '역번역 결과', rv: '검수 결과', ts: '테스트 결과', fx: '수정 결과', inputTable: '번역 입력표', enFinal: '영어 확정본' };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-paste]'); if (!b) return;
   pasteTarget = b.dataset.paste;
@@ -6691,7 +6162,7 @@ $('#paste-form').addEventListener('submit', async e => {
     if (!tables.length) { $('#paste-err').textContent = '표를 찾지 못함. AI 답 전체를 복사해서 붙여 넣기.'; return; }
     $('#pastedlg').close();
     if (pasteTarget.startsWith('ap:')) return applyUpload(pasteTarget.slice(3), tables);
-    return pasteTarget === 'one:seed' ? applySeedAns(tables) : pasteTarget === 'one:rules' ? applyRuleCands(tables) : pasteTarget === 'one:abA' ? applyAbTr(tables, 'A') : pasteTarget === 'one:abB' ? applyAbTr(tables, 'B') : pasteTarget === 'one:abJ' ? applyAbJudge(tables) : pasteTarget === 'one:solve' ? applySolve(tables) : pasteTarget === 'one:human' ? applyHuman(tables) : pasteTarget === 'one:hdiff' ? applyHdiff(tables) : pasteTarget === 'one:natq' ? applyNatQ(tables) : pasteTarget === 'one:und' ? applyUnderstand(tables) : pasteTarget === 'one:nat' ? applyNative(tables) : pasteTarget === 'one:ctx' ? applyCtx(tables) : pasteTarget === 'one:work' ? applyWork(tables) : pasteTarget === 'one:blind' ? applyBlind(tables) : pasteTarget === 'one:alt' ? applyAltReq(tables) : pasteTarget === 'one:autofix' ? applyAutoFix(tables) : pasteTarget === 'one:cardtr' ? applyCardTr(tables) : pasteTarget === 'one:uqs' ? applyUqs(tables) : pasteTarget === 'one:cardsolve' ? applyCardSolve(tables) : pasteTarget === 'one:rat' ? applyRat(tables) : pasteTarget === 'one:cross' ? applyCross(tables) : pasteTarget === 'one:tr' ? applyTranslation(tables) : pasteTarget === 'one:x' ? applyExtraction(tables) : applyReview(tables);
+    return pasteTarget === 'one:seed' ? applySeedAns(tables) : pasteTarget === 'one:solve' ? applySolve(tables) : pasteTarget === 'one:natq' ? applyNatQ(tables) : pasteTarget === 'one:und' ? applyUnderstand(tables) : pasteTarget === 'one:nat' ? applyNative(tables) : pasteTarget === 'one:ctx' ? applyCtx(tables) : pasteTarget === 'one:work' ? applyWork(tables) : pasteTarget === 'one:blind' ? applyBlind(tables) : pasteTarget === 'one:alt' ? applyAltReq(tables) : pasteTarget === 'one:autofix' ? applyAutoFix(tables) : pasteTarget === 'one:cardtr' ? applyCardTr(tables) : pasteTarget === 'one:uqs' ? applyUqs(tables) : pasteTarget === 'one:cardsolve' ? applyCardSolve(tables) : pasteTarget === 'one:rat' ? applyRat(tables) : pasteTarget === 'one:cross' ? applyCross(tables) : pasteTarget === 'one:tr' ? applyTranslation(tables) : pasteTarget === 'one:x' ? applyExtraction(tables) : applyReview(tables);
   }
   const rows = parseTable($('#paste-text').value);
   if (rows.length < 2) { $('#paste-err').textContent = '표를 찾지 못함. 첫 행에 열 이름(ID 등)이 있어야 함.'; return; }
@@ -6826,7 +6297,7 @@ document.addEventListener('change', async e => {
     try {
       const tables = await readWorkbook(f);
       if (!tables.length || tables[0].length < 2) { toast('표를 찾지 못함.'); return; }
-      await (target === 'one:seed' ? applySeedAns(tables) : target === 'one:rules' ? applyRuleCands(tables) : target === 'one:abA' ? applyAbTr(tables, 'A') : target === 'one:abB' ? applyAbTr(tables, 'B') : target === 'one:abJ' ? applyAbJudge(tables) : target === 'one:solve' ? applySolve(tables) : target === 'one:human' ? applyHuman(tables) : target === 'one:hdiff' ? applyHdiff(tables) : target === 'one:natq' ? applyNatQ(tables) : target === 'one:und' ? applyUnderstand(tables) : target === 'one:nat' ? applyNative(tables) : target === 'one:ctx' ? applyCtx(tables) : target === 'one:work' ? applyWork(tables) : target === 'one:blind' ? applyBlind(tables) : target === 'one:alt' ? applyAltReq(tables) : target === 'one:autofix' ? applyAutoFix(tables) : target === 'one:cardtr' ? applyCardTr(tables) : target === 'one:uqs' ? applyUqs(tables) : target === 'one:cardsolve' ? applyCardSolve(tables) : target === 'one:cross' ? applyCross(tables) : target === 'one:rat' ? applyRat(tables) : target === 'one:tr' ? applyTranslation(tables) : applyReview(tables));
+      await (target === 'one:seed' ? applySeedAns(tables) : target === 'one:solve' ? applySolve(tables) : target === 'one:natq' ? applyNatQ(tables) : target === 'one:und' ? applyUnderstand(tables) : target === 'one:nat' ? applyNative(tables) : target === 'one:ctx' ? applyCtx(tables) : target === 'one:work' ? applyWork(tables) : target === 'one:blind' ? applyBlind(tables) : target === 'one:alt' ? applyAltReq(tables) : target === 'one:autofix' ? applyAutoFix(tables) : target === 'one:cardtr' ? applyCardTr(tables) : target === 'one:uqs' ? applyUqs(tables) : target === 'one:cardsolve' ? applyCardSolve(tables) : target === 'one:cross' ? applyCross(tables) : target === 'one:rat' ? applyRat(tables) : target === 'one:tr' ? applyTranslation(tables) : applyReview(tables));
     } catch (err) { done(); toast(err.message || '파일을 읽지 못함.', 5000); }
     return;
   }
@@ -7513,7 +6984,7 @@ document.addEventListener('change', async e => {
     render(); retentionAlert();
   }, () => toast('게임 목록을 불러오지 못함. 새로고침 필요.'));
   db.collection('fonts').onSnapshot(snap => { fonts = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, data: d.data() })); if (view === 'fonts') render(); }, () => {});
-  db.collection('settings').onSnapshot(snap => { const d = snap.docs.find(x => x.id === 'judge' && x.exists), ek = snap.docs.find(x => x.id === 'enkeep' && x.exists), bpd = snap.docs.find(x => x.id === 'banpairs' && x.exists); banCfg = bpd ? bpd.data() : {}; const lpd = snap.docs.find(x => x.id === 'langprof' && x.exists); langProf = lpd ? lpd.data() : {}; const srd = snap.docs.find(x => x.id === 'stylerules' && x.exists); styleRules = srd ? srd.data() : {}; const ipd = snap.docs.find(x => x.id === 'ipwords' && x.exists); ipCfg = Object.assign({ words: ['Jack Sparrow', 'Pingu', 'National Geographic'] }, ipd ? ipd.data() : {}); judgeCfg = Object.assign({}, JUDGE0, d ? d.data() : {}); enKeepCfg = Object.assign({ words: ENKEEP0.slice() }, ek ? ek.data() : {}); render(); });
+  db.collection('settings').onSnapshot(snap => { const d = snap.docs.find(x => x.id === 'judge' && x.exists), ek = snap.docs.find(x => x.id === 'enkeep' && x.exists), ipd = snap.docs.find(x => x.id === 'ipwords' && x.exists); ipCfg = Object.assign({ words: ['Jack Sparrow', 'Pingu', 'National Geographic'] }, ipd ? ipd.data() : {}); judgeCfg = Object.assign({}, JUDGE0, d ? d.data() : {}); enKeepCfg = Object.assign({ words: ENKEEP0.slice() }, ek ? ek.data() : {}); render(); });
   db.collection('terms').onSnapshot(snap => {
     terms = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, data: d.data() }));
     render();
@@ -7660,7 +7131,7 @@ function frRender(pre) {
   const t = (themes.find(x => x.id === gameId) || {}).data || {};
   $('#fr-title').textContent = `${t.name || '(이름 없음)'} · 번역 기록 전체 리셋`;
   $('#fr-name').textContent = `‘${t.name || ''}’`;
-  $('#fr-langs').innerHTML = LANGS.map(l => { const m = Reset.summary(t, l.key); const les = lessonsOfGame({ id: gameId, data: t }, l.key).length; return `<label><input type="checkbox" value="${l.key}"${m.empty ? ' disabled' : pre === l.key ? ' checked' : ''}><span><b>${l.label}</b> <small>${m.empty ? '기록 없음' : `번역 ${m.rows}줄 · 검수 ${m.reviewed} · 승인 ${m.approved} · 수정 이력 ${m.edited} · 사람 번역 ${m.human}${les ? ` · 교훈 ${les}건은 언어 프로필로 옮김` : ''}`}</small></span></label>`; }).join('');
+  $('#fr-langs').innerHTML = LANGS.map(l => { const m = Reset.summary(t, l.key); return `<label><input type="checkbox" value="${l.key}"${m.empty ? ' disabled' : pre === l.key ? ' checked' : ''}><span><b>${l.label}</b> <small>${m.empty ? '기록 없음' : `번역 ${m.rows}줄 · 검수 ${m.reviewed} · 승인 ${m.approved} · 수정 이력 ${m.edited} · 사람 번역 ${m.human}`}</small></span></label>`; }).join('');
   $('#fr-confirm').value = ''; frCheck();
 }
 function frPicked() { return [...document.querySelectorAll('#fr-langs input:checked')].map(x => x.value); }
@@ -7681,14 +7152,13 @@ document.addEventListener('click', async e => {
     const blob = await br.blob(), fn = ((br.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/) || [, `checkie_reset_backup_${id}.json`])[1];
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = decodeURIComponent(fn); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     busy('② 리셋 중…');
-    const r = await fetch('/api/admin/reset', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: id, langs, confirm: typed, lessons: Object.fromEntries(langs.map(lk => [lk, lessonsOfGame({ id, data: t }, lk)])), styleCases: Object.fromEntries(langs.map(lk => [lk, styleCasesOfGame({ id, data: t }, lk)])) }) });
+    const r = await fetch('/api/admin/reset', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: id, langs, confirm: typed }) });
     const j = await r.json().catch(() => ({})); done();
     if (!r.ok) { toast(j.message || '리셋하지 못함.', 6000); return; }
     if (window.Store && Store.reload) await Store.reload('themes');
     langs.forEach(lk => { delete viewStep[id + ':' + lk]; });
     delete gameFiles[id]; rvTab = 'auto'; render(true);
-    const mv = Object.values(j.moved || {}).reduce((a, n) => a + n, 0);
-    toast(`${langs.map(lk => LANGS.find(l => l.key === lk).label).join('·')} 번역 기록을 지움. 백업 파일 받음(서버 사본 30일 보관).${mv ? ` 교훈 ${mv}건 언어 프로필로 옮김.` : ''} 번역 엑셀 ${j.removed.length}개 삭제${j.failed.length ? ` · 삭제 실패 ${j.failed.length}개(${j.failed.join(', ')}) — 자료 탭에서 직접 지우기` : ''}.`, 8000);
+    toast(`${langs.map(lk => LANGS.find(l => l.key === lk).label).join('·')} 번역 기록을 지움. 백업 파일 받음(서버 사본 30일 보관). 번역 엑셀 ${j.removed.length}개 삭제${j.failed.length ? ` · 삭제 실패 ${j.failed.length}개(${j.failed.join(', ')}) — 자료 탭에서 직접 지우기` : ''}.`, 8000);
   } catch (err) { done(); toast(err.message || '리셋하지 못함.', 6000); }
 });
 

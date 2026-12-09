@@ -69,24 +69,8 @@
     return out;
   }
 
-  /* ---- 언어 프로필: 사람 번역 비교 교훈 (게임과 상관없이 그 언어 프롬프트에 들어감) ---- */
-  const LESSON_MAX = 400;
-  const cut = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
-  function cleanLesson(o) {
-    if (!o || typeof o !== 'object') return null;
-    const L = { k: cut(o.k, 200), g: cut(o.g, 80), id: cut(o.id, 20), ko: cut(o.ko, 200), ai: cut(o.ai, 300), hu: cut(o.hu, 300), why: cut(o.why, 80), note: cut(o.note, 300), err: cut(o.err, 80), at: cut(o.at, 30), movedAt: cut(o.movedAt, 30), movedBy: cut(o.movedBy, 40) };
-    return L.k && L.why && L.hu ? L : null;
-  }
-  /* 교훈 합치기: 같은 키는 한 번만, 최근 것부터 최대 LESSON_MAX개 */
-  function addLessons(prof, lk, list) {
-    const P = JSON.parse(JSON.stringify(prof || {})), cur = (P[lk] && Array.isArray(P[lk].lessons)) ? P[lk].lessons : [];
-    const keys = new Set(cur.map(x => x.k)), add = (list || []).map(cleanLesson).filter(x => x && !keys.has(x.k) && keys.add(x.k));
-    P[lk] = Object.assign({}, P[lk], { lessons: [...cur, ...add].slice(-LESSON_MAX) });
-    return { prof: P, added: add.length };
-  }
-
   /* 게임 이름 확인: 앞뒤 공백·연속 공백만 무시하고 정확히 같아야 함 */
   const nameOk = (t, typed) => { const n = s => String(s || '').replace(/\s+/g, ' ').trim(); return !!n(t && t.name) && n(t && t.name) === n(typed); };
 
-  return { LANGS, SHORT, cleanLangs, filesFor, summary, apply, nameOk, restoreLangs, lossOf, cleanLesson, addLessons, LESSON_MAX };
+  return { LANGS, SHORT, cleanLangs, filesFor, summary, apply, nameOk, restoreLangs, lossOf };
 });

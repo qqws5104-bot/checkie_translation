@@ -62,11 +62,3 @@ test('되돌리기: 백업의 그 언어만, 다른 언어·원문은 지금 그
   assert.equal(loss.ja.n, 1);
 });
 
-test('교훈 옮기기: 같은 키는 한 번만, 빈 이유·사람 번역 없는 것은 버림', () => {
-  const a = { k: 'chris-mas|S001|h1', g: 'Chris×Mas', id: 'S001', ko: '가', ai: 'A', hu: 'B', why: '관사' };
-  let r = Reset.addLessons({}, 'en', [a, a, { k: 'x', why: '', hu: 'B' }, { k: 'y', why: '관사' }]);
-  assert.equal(r.added, 1); assert.equal(r.prof.en.lessons.length, 1);
-  r = Reset.addLessons(r.prof, 'en', [a, Object.assign({}, a, { k: 'chris-mas|S002|h2' })]);
-  assert.equal(r.added, 1); assert.equal(r.prof.en.lessons.length, 2);
-  assert.equal(r.prof.ja, undefined);
-});

@@ -34,10 +34,7 @@ test('비슷한 원문: 셋 중 하나만 put → 그 줄만 nearIncons', () => 
   const m = R.nearInconsGroup('en', C.nearIncons, sim, 0.75);
   assert.deepStrictEqual([...m.keys()], ['R035']); assert.match(m.get('R035'), /place/);
 });
-test('역할 이름 읽기·순서, 금지 짝', () => {
+test('역할 이름 읽기·순서', () => {
   assert.strictEqual(R.roleOf('정답단서'), '정답 단서'); assert.strictEqual(R.roleOf('조작'), '조작 지시');
   assert.ok(R.roleRank('정답 단서') < R.roleRank('분위기'));
-  assert.strictEqual(R.banHit('en', [{ ko: '올리다', avoid: 'return' }], '픽셀을 올려주세요', 'Return pixels', [op]).length, 1);
-  assert.strictEqual(R.banHit('en', [{ ko: '찾다', avoid: 'search' }], '새를 찾아주세요', 'Search the bird').length, 1);
-  assert.strictEqual(R.banHit('en', [{ ko: '올리다', avoid: 'return' }], '픽셀을 올려주세요', 'Place pixels', [op]).length, 0);
 });

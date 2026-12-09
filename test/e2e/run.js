@@ -1,6 +1,6 @@
 /* 화면 회귀 시험 (Playwright). 실행: npm run e2e  [시험 이름 일부]
    시험마다: 시험 데이터(test/fixtures/e2e)를 새 폴더에 복사 → GitHub 흉내 서버 + 사이트 서버를 새로 띄움 → 브라우저로 로그인 → 시험 → 끔.
-   실데이터 Chris×Mas EN(2026-11-30 사이트에서 읽기만 해서 복사) + 예은 사람 번역 90줄. */
+   실데이터 Chris×Mas EN(2026-11-30 사이트에서 읽기만 해서 복사). */
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..'), FX = path.join(__dirname, '..', 'fixtures', 'e2e');
 const PORT = 3999, GH = 4010, PW = 'e2e-test-pw';
@@ -28,7 +28,7 @@ async function up(dir) {
     try {
       await A.goto(`http://localhost:${PORT}/`); await A.fill('#li-id', 'yeun'); await A.fill('#li-pw', PW); await A.click('#login-form button[type=submit]'); await A.waitForSelector('.dash', { timeout: 15000 });
       await A.click('[data-goto="chris-mas|en"]'); await W(1500);
-      await require(path.join(__dirname, f))(A, W, { human: JSON.parse(fs.readFileSync(path.join(FX, 'human-en.json'), 'utf8')) });
+      await require(path.join(__dirname, f))(A, W);
       if (errs.length) throw new Error('화면 오류: ' + errs.join(' / '));
       console.log(`ok   ${f} (${((Date.now() - t0) / 1000).toFixed(0)}초)`);
     } catch (e) { fail++; console.log(`FAIL ${f}: ${e.message}`); }

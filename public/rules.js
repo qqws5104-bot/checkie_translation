@@ -1,6 +1,6 @@
 /*
  * rules.js — 줄 단위 게임 규칙 검사 (브라우저와 서버가 같이 씀, 순수 함수만)
- *   조작 동사 고정 · 원문 판독 의심 쌍(음절·자모) · 퍼즐 안 공유 대상 일치 · 비슷한 원문끼리 번역 비교 · 금지 짝
+ *   조작 동사 고정 · 원문 판독 의심 쌍(음절·자모) · 퍼즐 안 공유 대상 일치 · 비슷한 원문끼리 번역 비교 · 칸 폭
  */
 (function (root) {
   'use strict';
@@ -117,12 +117,6 @@
     return out;
   }
 
-  /* ---------- 금지 짝 ---------- */
-  /* 원문 표현의 활용형: 같은 동사의 조작 목록이 있으면 그 활용형, 아니면 ‘다’를 뗀 어간 */
-  function banHit(lk, pairs, ko, tr, ops) {
-    return (pairs || []).filter(p => { if (!p || !p.ko || !p.avoid) return false; const op = (ops || []).find(o => nk(o.ko) === nk(p.ko)), forms = op ? op.forms : [nk(p.ko).replace(/다$/, '')];
-      return forms.some(f => f && nk(ko).includes(nk(f))) && verbHit(lk, p.avoid, tr); });
-  }
 
   /* ---------- 칸 폭 (요소별 칸 한도) ----------
    * 고정폭 글꼴 기준 폭: 영문·숫자·기호 1, 한글·한자·가나·전각 2.
@@ -134,6 +128,6 @@
   const widestCell = s => cellsOf(s).reduce((a, c) => dispW(c) > dispW(a) ? c : a, '');
   const elemKey = e => hash(String(e || '').replace(/\s/g, ''));
 
-  const api = { ROLES, roleOf, roleRank, jamo, lev, nearPairs, parseLangList, parseOp, enForms, verbHit, opInKo, opVerbCheck, parseShare, shareCheck, hasWord, leadVerb, IMPER, nearIncons, nearInconsGroup, banHit, hash, dispW, cellsOf, cellW, widestCell, elemKey };
+  const api = { ROLES, roleOf, roleRank, jamo, lev, nearPairs, parseLangList, parseOp, enForms, verbHit, opInKo, opVerbCheck, parseShare, shareCheck, hasWord, leadVerb, IMPER, nearIncons, nearInconsGroup, hash, dispW, cellsOf, cellW, widestCell, elemKey };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Rules = api;
 })(typeof self !== 'undefined' ? self : this);
