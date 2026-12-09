@@ -8,7 +8,11 @@ module.exports = async (A, W) => {
     run('final', () => finalSheet(t, 'en').rows.length > 1); run('reason', () => !!reasonSheet(t, 'en'));
     let saved = null; const sb = window.saveBlob; window.saveBlob = (b, n) => { saved = n; }; run('result', () => { resultXlsx(t, 'en'); return saved; }); window.saveBlob = sb; return R; });
   Object.entries(R).forEach(([k, v]) => assert.ok(v && !String(v).startsWith('ERR'), `${k}: ${v}`));
-  assert.match(R.make, /규칙 버전 2026\.12-v34/);
+  assert.match(R.make, /규칙 버전 2026\.12-v37/);
+  /* v35: 오류 유형 4가지 */
+  assert.match(R.cross, /정확성\(Accuracy\)/); assert.match(R.cross, /가독성\(Fluency\)/); assert.match(R.cross, /통사구조\(Syntax\): 미완성 문장\([^)]*\) \/ 문법 오류/); assert.match(R.cross, /오탈자\(Typo\): 오탈자/);
+  const e = await A.evaluate(() => ({ p: parseErr3('문법 오류, 오탈자').map(x => ERR3_SUB[x]), v: VSTEPS[1], txt: (() => { const r = { x: { rv: { err3: ['오탈자', '문법 오류'] } }, open: [] }; return err3Txt(r); })() }));
+  assert.deepStrictEqual(e.p, ['통사구조', '오탈자']); assert.strictEqual(e.v, '② 통사구조·오탈자'); assert.strictEqual(e.txt, '통사구조: 문법 오류 / 오탈자');
   /* v34: 교차 검수에 문제 단위 넣어 읽기 — 12번 in the (Night) */
   assert.match(R.cross, /# 문제 단위 넣어 읽기/);
   assert.match(R.cross, /round3_12[^\n]*\[Night\]/);

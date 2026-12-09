@@ -124,6 +124,16 @@
       return forms.some(f => f && nk(ko).includes(nk(f))) && verbHit(lk, p.avoid, tr); });
   }
 
-  const api = { ROLES, roleOf, roleRank, jamo, lev, nearPairs, parseLangList, parseOp, enForms, verbHit, opInKo, opVerbCheck, parseShare, shareCheck, hasWord, leadVerb, IMPER, nearIncons, nearInconsGroup, banHit, hash };
+  /* ---------- 칸 폭 (요소별 칸 한도) ----------
+   * 고정폭 글꼴 기준 폭: 영문·숫자·기호 1, 한글·한자·가나·전각 2.
+   * 한 칸 = 한 줄 또는 ‘ · ’로 나뉜 조각(3×3 버튼처럼 여러 칸을 한 줄에 적은 문구). 가장 넓은 칸을 잼. */
+  const WIDE = /[\u1100-\u115F\u2E80-\u303E\u3041-\u33FF\u3400-\u4DBF\u4E00-\u9FFF\uA000-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/;
+  const dispW = s => [...String(s || '')].reduce((n, c) => n + (WIDE.test(c) ? 2 : 1), 0);
+  const cellsOf = s => String(s || '').split(/\n| · /).map(x => x.trim()).filter(Boolean);
+  const cellW = s => cellsOf(s).reduce((m, c) => Math.max(m, dispW(c)), 0);
+  const widestCell = s => cellsOf(s).reduce((a, c) => dispW(c) > dispW(a) ? c : a, '');
+  const elemKey = e => hash(String(e || '').replace(/\s/g, ''));
+
+  const api = { ROLES, roleOf, roleRank, jamo, lev, nearPairs, parseLangList, parseOp, enForms, verbHit, opInKo, opVerbCheck, parseShare, shareCheck, hasWord, leadVerb, IMPER, nearIncons, nearInconsGroup, banHit, hash, dispW, cellsOf, cellW, widestCell, elemKey };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Rules = api;
 })(typeof self !== 'undefined' ? self : this);

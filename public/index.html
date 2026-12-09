@@ -1032,6 +1032,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 <script src="cards.js"></script>
 <script src="redo.js"></script>
 <script src="style.js"></script>
+<script src="seed.js"></script>
 <script src="store.js"></script>
 
 <script>
@@ -1912,7 +1913,7 @@ function langFunc(r) {
   return { lang, func };
 }
 /* 문제 유형: 담당자가 필터로 나눠 볼 수 있게 */
-const ISSUE_TYPES = ['번역 오류', '통사구조(문법·오탈자)', '의미 불일치', '문맥 오류', '용어 불일치', '말투', '누락·추가', '기능(정답·규칙)', 'UI·표기', '방식 판정', '판정 번복', '원문 확인(HOLD)', '기타 점검'];
+const ISSUE_TYPES = ['번역 오류', '통사구조(문법)', '오탈자', '의미 불일치', '문맥 오류', '용어 불일치', '말투', '누락·추가', '기능(정답·규칙)', 'UI·표기', '방식 판정', '판정 번복', '원문 확인(HOLD)', '기타 점검'];
 function issuesOf(r) {
   const rv = r.x.rv, out = [], add = (type, msg) => { if (msg) out.push({ type, msg }); }, op = k => (r.open || []).filter(o => o[0] === k).map(o => o[1]);
   if (rv) {
@@ -1928,17 +1929,20 @@ function issuesOf(r) {
     if (rvBin(rv, '용어') !== 'PASS') add('용어 불일치', `용어 ${rvBin(rv, '용어')}`);
     if (rv.flip) add('판정 번복', `같은 번역인데 이전 검수 ${rv.flip.from} → 이번 ${aiNow(rv)}`);
   }
-  [['hangul', '번역 오류'], ['opVerb', '기능(정답·규칙)'], ['opRead', '기능(정답·규칙)'], ['shareTerm', '기능(정답·규칙)'], ['opForm', '원문 확인(HOLD)'], ['srcNear', '원문 확인(HOLD)'], ['nearIncons', '용어 불일치'], ['banPair', '용어 불일치'], ['methSim', '방식 판정'], ['clsSim', '방식 판정'], ['uScreen', '문맥 오류'], ['uTerm', '용어 불일치'], ...PZ_KEYS.map(k => [k, '기능(정답·규칙)']), ['pzSolve', '기능(정답·규칙)'], ['redoMissing', '기능(정답·규칙)'], ['srcSuffix', '원문 확인(HOLD)'], ['readSus', '원문 확인(HOLD)'], ['script', 'UI·표기'], ['long', 'UI·표기'], ['longF', 'UI·표기'], ['typo', '통사구조(문법·오탈자)'], ['gram', '통사구조(문법·오탈자)'], ['unfin', '통사구조(문법·오탈자)'], ['sym', 'UI·표기'], ['enOut', '용어 불일치'], ['enWhy', '용어 불일치'], ['zhMix', '말투'], ['flip', null], ['ctx', null], ['ctxF', null], ['srcChg', '원문 확인(HOLD)'], ['srcDiff', '원문 확인(HOLD)']].forEach(([k, ty]) => ty && op(k).forEach(m => add(ty, m)));
+  [['hangul', '번역 오류'], ['opVerb', '기능(정답·규칙)'], ['opRead', '기능(정답·규칙)'], ['shareTerm', '기능(정답·규칙)'], ['opForm', '원문 확인(HOLD)'], ['srcNear', '원문 확인(HOLD)'], ['nearIncons', '용어 불일치'], ['banPair', '용어 불일치'], ['methSim', '방식 판정'], ['clsSim', '방식 판정'], ['uScreen', '문맥 오류'], ['uTerm', '용어 불일치'], ...PZ_KEYS.map(k => [k, '기능(정답·규칙)']), ['pzSolve', '기능(정답·규칙)'], ['redoMissing', '기능(정답·규칙)'], ['srcSuffix', '원문 확인(HOLD)'], ['readSus', '원문 확인(HOLD)'], ['script', 'UI·표기'], ['long', 'UI·표기'], ['longF', 'UI·표기'], ['typo', '오탈자'], ['gram', '통사구조(문법)'], ['unfin', '통사구조(문법)'], ['sym', 'UI·표기'], ['enOut', '용어 불일치'], ['enWhy', '용어 불일치'], ['zhMix', '말투'], ['flip', null], ['ctx', null], ['ctxF', null], ['srcChg', '원문 확인(HOLD)'], ['srcDiff', '원문 확인(HOLD)']].forEach(([k, ty]) => ty && op(k).forEach(m => add(ty, m)));
   const known = new Set(['opVerb', 'opRead', 'opForm', 'shareTerm', 'nearIncons', 'srcNear', 'banPair', 'clsSim', 'methSim', 'uScreen', 'uTerm', ...PZ_KEYS, 'pzSolve', 'redoMissing', 'srcSuffix', 'readSus', 'hangul', 'script', 'long', 'longF', 'typo', 'gram', 'unfin', 'sym', 'enOut', 'enWhy', 'zhMix', 'flip', 'ctx', 'ctxF', 'srcChg', 'srcDiff', 'xcmp', 'btShift', 'btFar', 'term', 'avoid', 'tm', 'honor', 'lines', 'empty', 'negAdd', 'neg', 'num', 'var', 'relSwap', 'enPz', 'methX', 'methChg', 'methInc']);
   (r.open || []).filter(o => !known.has(o[0])).forEach(o => add('기타 점검', o[1]));
   [['xcmp', '의미 불일치'], ['btShift', '의미 불일치'], ['btFar', '의미 불일치'], ['term', '용어 불일치'], ['avoid', '용어 불일치'], ['tm', '용어 불일치'], ['honor', '말투'], ['lines', '누락·추가'], ['empty', '누락·추가'], ['negAdd', '누락·추가'], ['neg', '기능(정답·규칙)'], ['num', '기능(정답·규칙)'], ['var', '기능(정답·규칙)'], ['relSwap', '기능(정답·규칙)'], ['enPz', '기능(정답·규칙)'], ['methX', '방식 판정'], ['methChg', '방식 판정'], ['methInc', '방식 판정']].forEach(([k, ty]) => op(k).forEach(m => add(ty, m)));
   op('ctx').concat(op('ctxF')).forEach(m => add(/용어/.test(m) ? '용어 불일치' : /말투/.test(m) ? '말투' : '문맥 오류', m));
   return out;
 }
-/* ===== 오류 유형: 정확성 · 가독성 · 통사구조 (게임 기능 판정과는 따로) ===== */
-const ERR3 = [['정확성', ['부정확한 의미', '누락']], ['가독성', ['맥락 오류', '배열 오류']], ['통사구조', ['미완성 문장', '문법 오류', '오탈자']]];
+/* ===== 오류 유형 4가지: 정확성(Accuracy) · 가독성(Fluency) · 통사구조(Syntax) · 오탈자(Typo) (게임 기능 판정과는 따로)
+   v35: 오탈자를 통사구조에서 떼어 냄. 세부 유형 이름은 그대로라 예전 기록도 그대로 읽힘 ===== */
+const ERR3 = [['정확성', ['부정확한 의미', '누락']], ['가독성', ['맥락 오류', '배열 오류']], ['통사구조', ['미완성 문장', '문법 오류']], ['오탈자', ['오탈자']]];
+const ERR_EN = { 정확성: 'Accuracy', 가독성: 'Fluency', 통사구조: 'Syntax', 오탈자: 'Typo' };
+const errCat = c => `${c}(${ERR_EN[c] || ''})`;
 const ERR3_SUB = Object.fromEntries(ERR3.flatMap(([c, L]) => L.map(x => [x, c])));
-const ERR3_DESC = { '부정확한 의미': '어휘·고유명사·관용어를 잘못 옮겨 뜻이 달라짐', '누락': '원문의 정보·단어·부사가 빠짐', '맥락 오류': '문장만 보면 맞지만 화면·상황·말투에 안 맞음', '배열 오류': '단어·절의 순서나 수식 관계가 꼬여 읽기 어려움', '미완성 문장': '문장이 끊기거나 필요한 성분이 없음', '문법 오류': '관사·단복수·시제·활용·어순 등이 틀림', '오탈자': '철자·띄어쓰기·문장부호·글자 오류' };
+const ERR3_DESC = { '부정확한 의미': '어휘·고유명사·관용어를 잘못 옮겨 뜻이 달라짐', '누락': '원문의 정보·단어·부사가 빠짐', '맥락 오류': '문장만 보면 맞지만 화면·상황·말투에 안 맞음', '배열 오류': '단어·절의 순서나 수식 관계가 꼬여 읽기 어려움', '미완성 문장': '문장이 끊기거나 필요한 성분이 없음', '문법 오류': '관사·단복수·시제·활용·어순 등이 틀림 (철자 실수는 오탈자)', '오탈자': '철자·띄어쓰기·문장부호·대소문자·글자 오류' };
 function parseErr3(v) { const x = String(v || '').replace(/\s/g, ''); if (!x || /^(없음|-|none)$/i.test(x)) return []; return Object.keys(ERR3_SUB).filter(k => x.includes(k.replace(/\s/g, ''))); }
 const PROG_ERR3 = { empty: '누락', lines: '누락', hangul: '누락', num: '누락', var: '누락', neg: '부정확한 의미', negAdd: '부정확한 의미', relSwap: '부정확한 의미', relDiff: '부정확한 의미', xcmp: '부정확한 의미', btFar: '부정확한 의미', term: '부정확한 의미', avoid: '부정확한 의미', tm: '부정확한 의미', enOut: '부정확한 의미', ctx: '맥락 오류', ctxF: '맥락 오류', honor: '맥락 오류', zhMix: '맥락 오류', typo: '오탈자', sym: '오탈자', script: '오탈자', gram: '문법 오류', unfin: '미완성 문장' };
 function err3Of(r) {
@@ -1955,18 +1959,27 @@ function err3Of(r) {
   (r.open || []).forEach(o => add(PROG_ERR3[o[0]], o[1], '프로그램'));
   return out;
 }
-const err3Txt = r => { const L = err3Of(r); return ERR3.map(([c]) => { const u = [...new Set(L.filter(x => x.cat === c).map(x => x.sub))]; return u.length ? `${c}: ${u.join('·')}` : ''; }).filter(Boolean).join(' / '); };
-/* 길이 한도: 원문표에 칸 한도(최대 글자 수)가 있으면 그것(넘으면 FAIL), 없으면 언어별 비율(넘으면 REVIEW) */
+const err3Txt = r => { const L = err3Of(r); return ERR3.map(([c]) => { const u = [...new Set(L.filter(x => x.cat === c).map(x => x.sub))]; return u.length ? (u.length === 1 && u[0] === c ? c : `${c}: ${u.join('·')}`) : ''; }).filter(Boolean).join(' / '); };
+/* 길이 한도 (우선순위): ① 원문표 줄별 칸 한도(글자 수, FAIL) ② 요소별 칸 폭(게임 설정, FAIL) ③ 언어별 비율(REVIEW)
+ * 요소별 칸 폭 (v37): 고정폭 글꼴 기준 — 영문 1, 한글·한자·가나 2. 줄 또는 ‘ · ’ 조각마다 잼 (Rules.cellW) */
+const elemsOf = r => { const b = r.b || {}; return [...new Set([r.elem, b.elem, ...((b.places || []).map(p => p.elem))].filter(Boolean))]; };
+function elemLimOf(t, r) {
+  const M = (t && t.elemLim) || {}; let best = null;
+  elemsOf(r).forEach(e => { const v = M[Rules.elemKey(e)]; if (v && v.n > 0 && (!best || v.n < best.n)) best = { n: v.n, elem: v.name || e }; });
+  return best;
+}
 const LEN_RATIO = { en: [2.6, 8], ja: [1.6, 4], zh: [1.3, 3] };
 const lenCount = v => [...String(v || '').replace(/\s/g, '')].length;
-function limOf(lk, r) {
+function limOf(lk, r, t) {
   const m = String((r.b && r.b.lim) || '').match(/\d+/);
   if (m && Number(m[0]) > 0) return { n: Number(m[0]), hard: true, how: `칸 한도 ${m[0]}자` };
+  const E = elemLimOf(t, r); if (E) return { n: E.n, hard: true, w: true, elem: E.elem, how: `‘${E.elem}’ 칸 폭 ${E.n}` };
   const k0 = lenCount(r.ko); if (!k0) return null; const [k, a] = LEN_RATIO[lk] || [1.5, 4];
   return { n: Math.ceil(k0 * k + a), hard: false, how: `원문 ${k0}자 × ${k} + ${a}` };
 }
-function lenOf(lk, r) {
-  const L = limOf(lk, r); if (!L || !r.tr) return null;
+function lenOf(lk, r, t) {
+  const L = limOf(lk, r, t); if (!L || !r.tr) return null;
+  if (L.w) { const n = Rules.cellW(r.tr); return Object.assign({}, L, { len: n, over: n > L.n, msg: `칸 폭을 넘음 (가장 넓은 칸 ‘${Rules.widestCell(r.tr)}’ = ${n} / ${L.how}) — 영문 1·한글·한자·가나 2로 셈. 줄이거나 예외 사유` }); }
   const n = L.hard ? [...String(r.tr).replace(/\n/g, '')].length : lenCount(r.tr);
   return Object.assign({}, L, { len: n, over: n > L.n, msg: `길이 한도를 넘음 (${n}자 / ${L.how} = ${L.n}자) — 칸 넘침 확인. 줄이거나 예외 사유` });
 }
@@ -1998,13 +2011,13 @@ function synCheck(lk, ko, tr) {
   return out;
 }
 /* 검증 단계: 모든 줄이 같은 순서로 지나감. 먼저 걸린 단계부터 봄 */
-const VSTEPS = ['① 형식', '② 통사구조', '③ 정확성', '④ 가독성', '⑤ 게임 기능', '⑥ 길이', '⑦ 사람'];
+const VSTEPS = ['① 형식', '② 통사구조·오탈자', '③ 정확성', '④ 가독성', '⑤ 게임 기능', '⑥ 길이', '⑦ 사람'];
 function verifySteps(t, lk, r) {
   const rv = r.x.rv, op = ks => (r.open || []).filter(o => ks.includes(o[0])), sev = L => L.length ? W4(L.map(o => progSev(o[0], r))) : 'PASS';
   const E = err3Of(r).filter(e => e.by !== '프로그램'), eS = c => E.filter(e => e.cat === c), S = [];
   const st = (name, v, msg) => S.push({ name, v, msg: v === 'PASS' || v === '미검수' || v === '대기' ? '' : msg });
   const f = op(['empty', 'var', 'num', 'sym', 'lines', 'hangul', 'script']); st(VSTEPS[0], sev(f), f.map(o => o[1]).join(' / '));
-  const sy = op(['typo', 'gram', 'unfin']), sA = eS('통사구조'); st(VSTEPS[1], W4([sev(sy), sA.length ? 'REVIEW' : 'PASS']), [...sy.map(o => o[1]), ...sA.map(e => `검수 AI: ${e.sub}`)].join(' / '));
+  const sy = op(['typo', 'gram', 'unfin']), sA = [...eS('통사구조'), ...eS('오탈자')]; st(VSTEPS[1], W4([sev(sy), sA.length ? 'REVIEW' : 'PASS']), [...sy.map(o => o[1]), ...sA.map(e => `검수 AI: ${e.sub}`)].join(' / '));
   if (!rv) { [2, 3, 4].forEach(i => st(VSTEPS[i], '미검수')); }
   else {
     const bc = btConfirm(r), aA = eS('정확성'), fl = r.vd && r.vd.P === 'FAIL';
@@ -2096,7 +2109,7 @@ ${understandBlock(t)}
 - 판정: ‘1만 맞음’ / ‘2만 맞음’ / ‘둘 다 맞음’(둘 다 원문 뜻과 기능을 지키고 차이는 표현 취향) / ‘둘 다 틀림’ 중 하나.
 - 차이가 곧 오류는 아니다. 더 자연스럽다는 이유만으로 한쪽을 틀렸다고 하지 않는다. 틀렸다고 할 때는 원문의 무엇을 놓쳤는지 쓴다.
 - 틀린 쪽의 오류 유형 (해당하는 것 쉼표, 둘 다 맞으면 ‘없음’):
-${ERR3.map(([c, X]) => `  - ${c}: ${X.map(x => `${x}(${ERR3_DESC[x]})`).join(' / ')}`).join('\n')}
+${ERR3.map(([c, X]) => `  - ${errCat(c)}: ${X.map(x => `${x}(${ERR3_DESC[x]})`).join(' / ')}`).join('\n')}
 - 차이가 생긴 이유 (하나만): ${HD_WHY.join(' / ')}
 ${grammarFocus(lk, 'review')}
 - 관사·부사·단복수: 두 번역의 차이를 ‘번역 1: … / 번역 2: …’로 쓰고 어느 쪽이 원문에 맞는지 쓴다. 차이가 없으면 ‘-’.
@@ -2236,6 +2249,71 @@ function hcmpSheet(t, lk) {
   const body = L.map(o => [o.r.id, o.r.ko, o.pr.ai, o.pr.hu, o.pr.src, o.same ? '같음' : '', o.D ? o.D.art.join(', ') : '', o.D ? o.D.adv.join(', ') : '', o.D ? o.D.num.join(', ') : '', o.D ? o.D.len : 0, o.hd ? o.hd.v : o.same ? '' : '판정 전', o.hd ? (o.hd.types || []).join(', ') : '', o.hd ? o.hd.why : '', o.hd ? [o.hd.sum, o.hd.note].filter(v => v && v !== '-').join(' — ') : '', o.hd ? o.hd.gram : '', o.hd ? o.hd.mean || '' : '', o.hd && o.hd.items ? Object.entries(o.hd.items).map(([k, v]) => `${k}=${v}`).join('; ') : '', o.hd ? o.hd.basis || '' : '', o.hd && o.hd.meth ? `${o.hd.meth.ai || '-'} / ${o.hd.meth.hu || '-'}` : '', o.hd ? (o.hd.stype || []).join(', ') : '', o.hd ? o.hd.prin || '' : '']);
   return { name: '04 사람 번역 비교', rows: [head, ...sum, ...body], widths: [8, 30, 30, 30, 10, 6, 16, 16, 16, 8, 10, 18, 16, 40, 30, 30, 30, 40, 14, 18, 36], filter: true, freezeCols: 2,
     style: (ri, ci, r) => r[0] === '요약' ? 5 : ci === 10 ? (r[10] === 'AI 오류' || r[10] === '둘 다 오류' ? 2 : r[10] === '사람 오류' ? 3 : r[10] === '둘 다 가능' ? 4 : 0) : 0 };
+}
+/* ===== v36 오류 심어 보기: 검수 장치가 실제로 오류를 잡는지 재기 =====
+   번역 복사본(실제 데이터 아님)의 일부 줄에 유형별 오류를 넣고, 실제 교차 검수와 같은 프롬프트로 검수를 받아 몇 개를 잡는지 센다.
+   저장: work[언어].seed (지금 시험) · seedRuns (지난 결과 요약 최대 10개). 번역·검수·승인 기록은 바뀌지 않음. */
+const seedOf = (t, lk) => ((t.work || {})[lk] || {}).seed || null;
+function seedRows(t, lk) {
+  const R = sheetRows(t, lk), RM = new Map(R.map(r => [r.id, r])), HU = hUnits(t), other = {};
+  HU.U.forEach(u => { const ch = u.ids.slice(1).filter(i => RM.get(i)); if (ch.length === 2) { other[ch[0]] = RM.get(ch[1]).tr; other[ch[1]] = RM.get(ch[0]).tr; } });
+  return R.map(r => ({ id: r.id, tr: r.tr, other: other[r.id] }));
+}
+/* 오류를 넣은 복사본 (검수 기록 없음) */
+function seedCopy(t, lk, test) {
+  const t2 = JSON.parse(JSON.stringify(t)), items = {}; (test.cases || []).forEach(c => { items[c.id] = { tr: c.to }; });
+  t2.work = Object.assign({}, t2.work, { [lk]: Object.assign({}, t2.work[lk], { items }) }); return t2;
+}
+/* 프로그램 점검이 새로 잡은 것: 복사본에서만 생긴 점검 키 */
+function seedProg(t, lk, test) {
+  const k = rows => new Map(rows.map(r => [r.id, new Set((r.open || []).map(o => o[0]))])), clean = JSON.parse(JSON.stringify(t));
+  clean.work = Object.assign({}, clean.work, { [lk]: Object.assign({}, clean.work[lk], { items: {} }) });
+  const A = k(flowState(clean, lk).rows), B = k(flowState(seedCopy(t, lk, test), lk).rows), out = {};
+  /* 번역이 바뀌어서 생기는 기록 점검(근거·방식·판정 이력)은 오류를 잡은 것이 아니라서 뺌 */
+  const META = new Set(['ratStale', 'ratMeth', 'ratWhy', 'ratMis', 'methX', 'methChg', 'methSim', 'clsSim', 'flip', 'srcChg', 'srcDiff', 'enWhy']);
+  test.cases.forEach(c => { const a = A.get(c.id) || new Set(), b = B.get(c.id) || new Set(); out[c.id] = [...b].filter(x => !a.has(x) && !META.has(x)); });
+  return out;
+}
+async function seedMake(per) {
+  const t = cur().data, lk = promptLang, seed = Date.now() % 1000003, B = Seed.build(lk, seedRows(t, lk), { per, seed });
+  if (!B.cases.length) { toast('오류를 넣을 줄이 없음.', 4000); return; }
+  const test = { at: nowISO(), by: meName(), seed, per, ai: revAiOf(t, lk, 'cross'), cases: B.cases, short: B.short, ans: null, prog: null };
+  test.prog = seedProg(t, lk, test);
+  const old = seedOf(t, lk), runs = ((t.work || {})[lk] || {}).seedRuns || [];
+  const keep = old && old.ans ? [...runs, seedSum(old)].slice(-10) : runs;
+  await saveGameField(`work.${lk}.seed`, test); if (keep !== runs) await saveGameField(`work.${lk}.seedRuns`, keep);
+  render(true); toast(`오류 ${B.cases.length}개를 넣은 시험을 만듦${Object.keys(B.short).length ? ` (${Object.entries(B.short).map(([c, n]) => `${c} ${n}개 부족`).join(', ')})` : ''}. 검수 프롬프트를 복사해 새 대화에.`, 6000);
+}
+function seedSum(test) { const S = Seed.score(test, test.ans, test.prog, ERR3_SUB); return { at: test.at, ai: test.ai, n: test.cases.length, by: S.by, ctl: S.ctl }; }
+async function applySeedAns(tables) {
+  const t = cur().data, lk = promptLang, test = seedOf(t, lk); if (!test) { toast('시험을 먼저 만들기.', 4000); return; }
+  const tb = tables.find(r => r.sheet === '줄 검수') || tables.find(r => (r[0] || []).some(h => normHead(h).startsWith('판정'))) || tables[0];
+  if (!tb || tb.length < 2) { toast('‘줄 검수’ 표를 찾지 못함.', 4000); return; }
+  const hi = Math.max(0, tb.findIndex(r => r.some(h => normHead(h).startsWith('판정')))), h = tb[hi].map(normHead), ix = f => h.findIndex(f);
+  const iNo = Math.max(0, ix(x => x === '번호' || x === 'id')), iV = ix(x => x.startsWith('판정')), iE = ix(x => x.startsWith('오류유형')), iW = ix(x => x === '이유'), iC = ix(x => x.startsWith('치명'));
+  const NM = new Map(sheetRows(t, lk).map(r => [normId(r.id), r.id])), ans = {};
+  const vOf = v => { const x = String(v || '').toUpperCase(); return /HOLD|보류/.test(x) ? 'HOLD' : /FAIL|오류|수정\s*필요/.test(x) && !/불필요/.test(x) ? 'FAIL' : /REVIEW|확인/.test(x) ? 'REVIEW' : /PASS|통과/.test(x) ? 'PASS' : ''; };
+  tb.slice(hi + 1).forEach(r => { const id = NM.get(normId(r[iNo])); if (!id) return; const v = vOf(r[iV]); if (!v) return; ans[id] = { v, err: iE >= 0 ? parseErr3(r[iE]) : [], why: iW >= 0 ? String(r[iW] || '').slice(0, 300) : '', crit: iC >= 0 && !/^(없음|-)?$/.test(String(r[iC] || '').trim()) }; });
+  const n = test.cases.filter(c => ans[c.id]).length;
+  if (!Object.keys(ans).length) { toast('판정을 읽은 줄이 없음.', 4000); return; }
+  await saveGameField(`work.${lk}.seed.ans`, ans); await saveGameField(`work.${lk}.seed.ansAt`, nowISO()); render(true);
+  toast(`검수 답 ${Object.keys(ans).length}줄 읽음 (오류 넣은 줄 ${n}/${test.cases.length}).`, 5000);
+}
+function seedHTML(t, lk) {
+  const test = seedOf(t, lk), runs = ((t.work || {})[lk] || {}).seedRuns || [], pct = (a, b) => b ? `${Math.round(a / b * 100)}%` : '-';
+  const S = test && test.ans ? Seed.score(test, test.ans, test.prog, ERR3_SUB) : null, rv = revAiOf(t, lk, 'cross');
+  const tot = S ? Seed.CATS.reduce((m, c) => ({ n: m.n + S.by[c].n, any: m.any + S.by[c].any }), { n: 0, any: 0 }) : null;
+  return `<details class="more seedbox"><summary><b>검수 성능 시험 (오류 심어 보기)</b> <small class="sb">${S ? `지난 시험: ${tot.any}/${tot.n} 잡음 (${pct(tot.any, tot.n)}) · ${esc(test.ai)}` : test ? '시험 만듦 · 검수 답 기다림' : '검수가 오류를 얼마나 잡는지 재기'}</small></summary>
+    <p class="sb">번역 복사본의 일부 줄에 정답이 분명한 오류를 유형별로 넣고(정확성·가독성·통사구조·오탈자), 실제 교차 검수와 같은 프롬프트로 검수를 받아 몇 개를 잡는지 셈. 실제 번역·검수 기록은 바뀌지 않음. 어느 줄에 넣었는지는 검수 AI에게 알리지 않음. 일본어·중국어는 통사구조 오류를 만들지 않음.</p>
+    ${readOnly ? '' : `<div class="lrow"><span>유형마다</span>${[2, 4, 6].map(n => `<button type="button" class="btn sm${test && test.per === n ? ' primary' : ''}" data-seedmake="${n}">${n}개씩 ${test ? '새로 ' : ''}만들기</button>`).join('')}</div>`}
+    ${test ? `<ol class="do"><li><i>1</i><div><button type="button" class="btn primary" data-copy="p-seed">검수 프롬프트 복사 <small>오류 ${test.cases.length}개 숨김</small></button> <small class="sb"><b>${esc(rv)}</b> 새 대화에, 실제 검수처럼 PNG도 첨부</small></div></li>
+      <li><i>2</i><div>${readOnly ? '' : `<label class="btn upl">받은 엑셀 올리기<input type="file" hidden data-one="one:seed" accept="${FILE_ACCEPT}"></label>`}${pasteBtn('one:seed', '답 붙여 넣기')}</div></li></ol>
+      ${lazyPre('seed', () => crossPrompt(cur().id, seedCopy(t, lk, test), lk), 'id="pt-p-seed" hidden')}` : ''}
+    ${S ? `<div class="tprev"><table><thead><tr><th>오류 유형</th><th>넣은 수</th><th>프로그램</th><th>검수 AI</th><th>둘 중 하나라도</th><th>유형까지 맞힘</th></tr></thead><tbody>${Seed.CATS.map(c => { const b = S.by[c]; return b.n ? `<tr><td>${esc(errCat(c))}</td><td>${b.n}</td><td>${b.prog} (${pct(b.prog, b.n)})</td><td>${b.ai} (${pct(b.ai, b.n)})</td><td><b class="${b.any < b.n ? 'badtxt' : ''}">${b.any} (${pct(b.any, b.n)})</b></td><td>${b.type} (${pct(b.type, b.ai)})</td></tr>` : ''; }).join('')}</tbody></table></div>
+      <p class="sb">오류를 넣지 않은 줄 ${S.ctl.n}개 중 검수 AI가 REVIEW·FAIL로 본 줄 ${S.ctl.flagged}개 (${pct(S.ctl.flagged, S.ctl.n)}) — 원래 번역에 진짜 문제가 있을 수도 있어 전부 오탐은 아님.${S.answered < test.cases.length ? ` <b class="badtxt">오류 넣은 줄 중 ${test.cases.length - S.answered}개는 답에 없음.</b>` : ''}</p>
+      <details class="more"><summary>줄별 결과 (놓친 것 ${S.rows.filter(x => !x.prog && !x.ai).length}개)</summary><div class="tprev"><table><thead><tr><th>번호</th><th>유형</th><th>넣은 오류</th><th>오류 넣은 번역</th><th>프로그램</th><th>검수 AI</th></tr></thead><tbody>${S.rows.sort((a, b) => (a.prog || a.ai) - (b.prog || b.ai)).map(x => `<tr><td>${esc(x.id)}</td><td>${esc(x.cat)}</td><td><small>${esc(x.how)}</small></td><td style="white-space:pre-wrap">${esc(x.to)}</td><td>${x.prog ? `<span class="vtag pass">잡음</span><br><small>${esc((test.prog[x.id] || []).join(', '))}</small>` : '<span class="vtag fail">놓침</span>'}</td><td>${x.ans ? `<span class="vtag ${x.ai ? 'pass' : 'fail'}">${esc(x.ans.v)}</span>${(x.ans.err || []).length ? `<br><small>${esc(x.ans.err.join(', '))}</small>` : ''}${x.ans.why ? `<br><small class="sb">${esc(x.ans.why)}</small>` : ''}` : '<span class="sb">답 없음</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+    ${runs.length ? `<details class="more"><summary>지난 시험 ${runs.length}회</summary><ul class="sb">${runs.slice().reverse().map(x => `<li>${esc(fmtDT(x.at))} · ${esc(x.ai)} · ${Seed.CATS.filter(c => x.by[c] && x.by[c].n).map(c => `${c} ${x.by[c].any}/${x.by[c].n}`).join(' · ')}</li>`).join('')}</ul></details>` : ''}
+  </details>`;
 }
 /* ===== v33 사람 번역 학습: 사례 → 규칙 후보 → 사람 승인 → 언어 프로필 → 번역 프롬프트 → A/B 검증 =====
    데이터: 사례 = 사람 번역 비교의 차이 판정(x.hdiff). 규칙 = settings.stylerules[언어] (서버 /api/stylerules로만 바뀜).
@@ -2533,6 +2611,7 @@ function abHTML(t, lk) {
   </details>`;
 }
 /* 엑셀: 학습 규칙 · A/B */
+document.addEventListener('click', e => { const b = e.target.closest('[data-seedmake]'); if (!b || readOnly) return; seedMake(Number(b.dataset.seedmake) || 4); });
 /* 규칙 승인·수정·보류·거절·합치기 버튼 */
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-rstate],[data-redit],[data-rmerge]'); if (!b || readOnly) return;
@@ -2683,7 +2762,7 @@ function autoChecks(t, lk, r, byKo) {
   if (byKo && byKo.MS && byKo.MS.get(r.id)) out.push(['methSim', `비슷한 문구인데 번역 방식이 다름 (이 줄 ${methFinal(r).m} / ${byKo.MS.get(r.id).slice(0, 3).join(', ')}) — 판단 순서(재구성 → 직역 조건 → 의역)로 다시 확인`]);
   if (byKo && byKo.SU && splitFiles(r.file).filter(isFileName).length && !splitFiles(r.file).filter(isFileName).some(f => byKo.SU.has(normId(fileIdOf(f))))) out.push(['uScreen', `번역 AI의 ‘화면 이해’에 이 화면(${splitFiles(r.file)[0]})이 없음 — 게임 이해를 보고 번역했는지 확인`]);
   ((byKo && byKo.UT ? byKo.UT.get(r.id) : null) || []).forEach(m => out.push(['uTerm', m]));
-  { const g = byKo.RG && byKo.RG.get(r.id); if (g && g.problem) out.push(['redoGroup', `재설계 묶음 불일치 (${g.ids.join('·')}): ${g.problem}`]); }
+  { const g = byKo && byKo.RG && byKo.RG.get(r.id); if (g && g.problem) out.push(['redoGroup', `재설계 묶음 불일치 (${g.ids.join('·')}): ${g.problem}`]); }
   if (tr.trim() && !r.x.redo && needsRedo(t, r)) out.push(['redoMissing', 'C(재설계) 줄인데 재설계안이 없음 — 지금 번역은 직역이라 퍼즐이 작동하지 않을 수 있음. ‘재설계’ 시트로 다시 받기']);
   const sfx = splitFiles(r.file).map(f => (String(fileIdOf(f)).match(/_(en|jp|ja|cn|zh)$/i) || [])[1]).filter(Boolean);
   if (sfx.length) { const LS = { en: 'en', jp: 'ja', ja: 'ja', cn: 'zh', zh: 'zh' }; out.push(['srcSuffix', `화면 ID가 ‘_${sfx[0]}’로 끝남 — 원본이 아니라 ${LS[sfx[0].toLowerCase()] !== lk ? '다른 언어 ' : ''}번역본 파일 이름일 수 있음. 한국어 원본 이미지로 번역했는지 확인`]); }
@@ -2721,7 +2800,7 @@ function autoChecks(t, lk, r, byKo) {
   if (tok(ko) !== tok(tr)) out.push(['var', `변수·태그가 다름 (원문: ${tok(ko) || '없음'} / 번역: ${tok(tr) || '없음'})`]);
   const SYM = /[※★☆◆◇■□●○▲△▼▽▶◀→←↑↓♪♥♡✔✖×÷＋+#@&~]/g, sy = s => (String(s).match(SYM) || []).sort().join('');
   if (sy(ko) !== sy(tr)) out.push(['sym', `특수 기호가 다름 (원문: ${sy(ko) || '없음'} / 번역: ${sy(tr) || '없음'})`]);
-  const lm = lenOf(lk, r); if (lm && lm.over) out.push([lm.hard ? 'longF' : 'long', lm.msg]);
+  const lm = lenOf(lk, r, t); if (lm && lm.over) out.push([lm.hard ? 'longF' : 'long', lm.msg]);
   synCheck(lk, ko, tr).forEach(c => out.push(c));
   if (/판독\s*불확실/.test(r.note)) out.push(['read', '판독 불확실 — 원문이 이미지와 같은지 확인']);
   if (srcHas(t) && r.srcType) {
@@ -3310,6 +3389,7 @@ function srcPanelHTML(id, t) {
       ${dupOpen.length ? `<div class="ratbox"><b>합칠 후보 ${dupOpen.length}건 · 같은 문구가 여러 줄</b>${readOnly || conf ? '' : ` <button type="button" class="btn primary" data-srcmerge="@all">모두 한 줄씩으로 합치기 (${dupOpen.length}건)</button>`} <small class="sb">같은 문구는 원문표에 한 줄만 두고 파일 칸에 파일을 모두 적음. 화면마다 번역이 달라야 하면 나눈 채로 두기 (사유를 원문 분석 엑셀의 비고에 ‘분리 사유: …’로 쓰거나 여기서 확인)</small>
         ${dupOpen.map(g => `<div class="irow"><code>${g.rows.map(b => esc(b.id)).join('<br>')}</code><div class="ibody"><b style="white-space:pre-wrap">${esc(g.rows[0].ko)}</b><small>${g.rows.map(b => `${esc(b.id)}: ${esc([b.file, b.screen, b.elem].filter(Boolean).join(' · '))}${b.note ? ` (${esc(b.note)})` : ''}`).join('<br>')}</small>${readOnly || conf ? '' : `<div class="iacts"><button type="button" class="btn" data-srcmerge="${esc(g.key)}">한 줄로 합치기 (${esc(g.rows[0].id)}로)</button><button type="button" class="btn" data-srcsplitok="${esc(g.key)}">나눈 채로 두기</button></div>`}</div></div>`).join('')}</div>` : ''}
       ${conf && dupOpen.length ? `<p class="sb badtxt">같은 문구 ${dupOpen.length}건이 여러 줄로 확정돼 있음 — 합치려면 ‘확정 취소’ 뒤 ‘모두 한 줄씩으로 합치기’. 이미 번역된 언어도 그 줄로 정리됨</p>` : ''}
+      ${elemLimHTML(t)}
       <p class="sb">게임 역할: ${esc(roleCnt)}${roleNone ? ` · <b>역할 미지정 ${roleNone}줄</b> (지금처럼 진행, 역할별 검사는 건너뜀)` : ''}</p>
       ${NS.all.length ? `<div class="ratbox"><b>판독 의심 ${NS.open.length ? `${NS.open.length}쌍` : '없음'}</b> <small class="sb">원문이 한두 글자만 다른 줄 — 이미지를 잘못 읽었을 수 있음. 정할 때까지 원문 확정 막음</small>
         ${NS.all.map(p => { const A = brows.find(b => b.id === p.a), B = brows.find(b => b.id === p.b), d = NS.ok[p.key]; return `<div class="irow${d ? ' resolved' : ''}"><code>${esc(p.a)}<br>${esc(p.b)}</code><div class="ibody"><b>${esc(A.ko)}</b><b>${esc(B.ko)}</b><small class="sb">${p.d}글자 다름${p.jamo ? ` · ${esc(p.jamo)}: 이미지에서 헷갈리기 쉬운 글자` : ''}${p.spot ? ' · 틀린 그림 퍼즐의 쌍 — 보통 의도한 차이' : ''}</small>
@@ -3324,6 +3404,21 @@ function srcPanelHTML(id, t) {
       ${conf ? `<div class="signrow ok"><span class="sg-ok">✓ 원문 확정</span><small>${esc(sg.confirm.by)} · ${fmtDate(sg.confirm.at)}</small>${readOnly ? '' : '<button type="button" class="linkbtn" data-srcsign="confirm" data-off="1">확정 취소</button>'}</div>`
         : readOnly ? '' : `<div class="signrow"><button type="button" class="btn${allOk ? ' primary' : ''}" data-srcsign="confirm" ${allOk ? '' : 'disabled'}>원문 확정</button><small>${allOk ? '확정하면 언어별 번역 프롬프트에 이 원문표가 들어감' : `모든 줄 분류 승인${S.ans.length ? ' + 정답 기준 확인' : ''}${dupIds.length ? ' + 중복 ID 해결' : ''}${dupOpen.length ? ' + 합칠 후보 확인' : ''}을 하면 누를 수 있음 (남은 줄 ${S.todo})`}</small></div>`}` : ''}
     ${!has && !readOnly && !anySheet(t) ? '<p class="sb"><button type="button" class="linkbtn" data-srcskip>원문 준비 없이 예전 방식(언어별로 원문을 뽑음)으로 진행</button></p>' : ''}`;
+}
+function elemLimHTML(t) {
+  /* 요소별 칸 폭 (v37): 요소마다 한도를 한 번 정하면 그 요소의 모든 줄·모든 언어에 적용 (넘으면 FAIL) */
+  const brows = baseRows(t), M = t.elemLim || {}, E = new Map();
+  brows.forEach(b => elemsOf({ b }).forEach(e => { const k = Rules.elemKey(e); if (!E.has(k)) E.set(k, { name: e, ids: new Set(), ko: 0 }); const o = E.get(k); o.ids.add(b.id); o.ko = Math.max(o.ko, Rules.cellW(b.ko)); }));
+  if (!E.size) return '';
+  const L = [...E.entries()].map(([k, o]) => {
+    const lim = M[k] && M[k].n > 0 ? M[k].n : 0;
+    const per = LANGS.map(l => { const R = sheetRows(t, l.key).filter(r => r.tr && o.ids.has(r.id)); if (!R.length) return null; const top = R.reduce((a, r) => Rules.cellW(r.tr) > Rules.cellW(a.tr) ? r : a, R[0]); return { l, n: Rules.cellW(top.tr), ex: Rules.widestCell(top.tr), over: lim ? R.filter(r => Rules.cellW(r.tr) > lim).length : 0 }; }).filter(Boolean);
+    return { k, o, lim, per, by: M[k] };
+  }).sort((a, b) => b.o.ids.size - a.o.ids.size);
+  const set = L.filter(x => x.lim).length, over = L.reduce((n, x) => n + x.per.reduce((m, p) => m + p.over, 0), 0);
+  return `<details class="more"${set ? '' : ''}><summary>요소별 칸 폭 · ${L.length}개 요소 중 ${set}개 설정${over ? ` · <b class="badtxt">넘는 줄 ${over}</b>` : ''}</summary>
+    <p class="sb">요소마다 칸에 들어가는 최대 폭을 한 번 정하면 그 요소의 모든 줄·모든 언어에 적용됨. 넘으면 프로그램 FAIL, 번역 프롬프트에도 들어감. 폭은 고정폭 글꼴 기준으로 <b>영문·숫자·기호·공백 1, 한글·한자·가나 2</b>. 줄마다, ‘ · ’로 나뉜 칸(3×3 버튼 등)이면 칸마다 잼. 정하는 법: 게임 스크린샷에서 그 칸에 영문이 몇 글자까지 들어가는지 셈. 비워 두면 예전처럼 언어별 비율로 REVIEW만 함. 원문표에 줄별 칸 한도가 있으면 그게 먼저.</p>
+    <div class="tprev"><table><thead><tr><th>요소</th><th>줄</th><th>한국어 최대 폭</th><th>번역 최대 폭 (가장 넓은 칸)</th><th>한도 (폭)</th></tr></thead><tbody>${L.map(x => `<tr class="${x.per.some(p => p.over) ? 'hi' : ''}"><td>${esc(x.o.name)}</td><td>${x.o.ids.size}</td><td>${x.o.ko}</td><td>${x.per.length ? x.per.map(p => `${esc(p.l.label)} ${p.n}${p.over ? ` <b class="badtxt">넘음 ${p.over}줄</b>` : ''} <small class="sb">‘${esc(p.ex.slice(0, 40))}’</small>`).join('<br>') : '<small class="sb">번역 없음</small>'}</td><td>${readOnly ? (x.lim || '-') : `<input type="number" min="1" step="1" inputmode="numeric" style="width:6em" data-elemlim="${x.k}" data-elemname="${esc(x.o.name)}" value="${x.lim || ''}" placeholder="-">`}${x.by && x.by.by ? `<br><small class="sb">${esc(x.by.by)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 function srcUploadHTML(t) {
   return `<ol class="do">
@@ -3344,6 +3439,7 @@ document.addEventListener('change', async e => {
   if (el.matches && el.matches('[data-sgroups]') && !readOnly) { const u = JSON.parse(JSON.stringify(uOf(cur().data) || {})); u.groups = el.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[1]).map(([name, ids, why]) => ({ name: name || ids, ids: ids.split(/[,，、\s/]+/).filter(Boolean), why: why || '' })); u.confirmed = null; await saveGameField('understand', u); render(true); toast(`화면 묶음 ${u.groups.length}개 저장. 이해를 다시 확정해야 번역 프롬프트에 들어감.`, 4000); return; }
   if (el.matches && el.matches('[data-umemo]') && !readOnly) { const u = JSON.parse(JSON.stringify(uOf(cur().data) || {})); u.memo = el.value.trim(); await saveGameField('understand', u); return; }
   if (el.matches && el.matches('[data-altreq]')) { if (el.checked) altReq.add(el.dataset.altreq); else altReq.delete(el.dataset.altreq); render(true); return; }
+  if (el.matches && el.matches('[data-elemlim]') && !readOnly) { const n = Math.floor(Number(el.value)); await saveGameField(`elemLim.${el.dataset.elemlim}`, n > 0 ? { name: el.dataset.elemname, n, by: meName(), at: nowISO() } : null); render(true); toast(n > 0 ? `‘${el.dataset.elemname}’ 칸 폭 한도 ${n}로 정함.` : `‘${el.dataset.elemname}’ 한도를 지움 (언어별 비율로 확인).`); return; }
   if (el.matches && el.matches('[data-srcup]') && el.files && el.files[0]) { const f = el.files[0]; el.value = ''; await uploadSource(f); return; }
   if (el.matches && el.matches('[data-srccls]') && !readOnly) { const id = el.dataset.srccls, v = el.value; if (srcConfirmed(cur().data)) { toast('원문 확정 상태임. 바꾸려면 먼저 ‘확정 취소’.'); render(true); return; } await saveGameField(`source.items.${id}`, { cls: v, clsBy: meName(), ok: null }); render(true); toast(`${id}: ${CLS[v]}(으)로 바꿈. ${v === 'R' ? 'A·B·C 중 하나로 정해야 승인 가능.' : '다시 승인 필요.'}`); }
 });
@@ -3384,7 +3480,7 @@ function srcTableBlock(t, lk) {
 - 분류가 틀렸다고 보면 고치지 말고 비고에 ‘분류 이견: (이유)’를 쓴다.
 - 판단할 수 없는 줄은 추측하지 말고 비고를 ‘REVIEW: (판단이 필요한 부분)’으로 시작한다.
 - ‘핵심 의미·단어 해석’은 사람이 승인한 원문 해석이다. ‘관계’(주체 → 대상 : 행동)의 주체와 대상을 바꾸지 않는다. 다의어는 이 해석대로 번역하고, 이견이 있으면 검수 주의사항에 ‘해석 이견: (이유)’를 쓴다.
-${tsv(['ID', '파일', '화면', '요소', '원문', '유형', '핵심 의미·단어 해석', '분류', '번역 시 주의점', '분석 제안', '길이 한도', '게임 역할', '조작', '공유 대상'], rows.map(b => { const c = langCls(b, lk), lm = limOf(lk, { ko: b.ko, b }), oo = opOf(t, { ko: b.ko, b }); return [b.id, b.file, b.screen, b.elem, b.ko.replace(/\n/g, ' / '), b.type, [b.core, b.rel ? `관계: ${b.rel}` : '', b.sense ? `단어: ${b.sense}` : ''].filter(Boolean).join(' / '), c.cls ? CLS[c.cls] : '', [b.rep ? `${b.rep}번 반복되는 문구 (파일: ${b.file}) · 모든 화면 같은 번역` : '', b.care, langSegs(c.why, lk).length ? `근거: ${langSegs(c.why, lk).join(' / ')}` : '', b.cult ? `문화적 배경: ${b.cult}` : ''].filter(x => x && x !== '-').join(' / '), srcAdvice(b, lk) || '-', lm ? `${lm.n}자${lm.hard ? ' (칸)' : ''}` : '', b.role || '-', oo && oo.op ? `${oo.op.id} → ${((oo.op.fix || {})[lk] || []).join('/') || '-'}` : '-', b.share || '-']; }))}
+${tsv(['ID', '파일', '화면', '요소', '원문', '유형', '핵심 의미·단어 해석', '분류', '번역 시 주의점', '분석 제안', '길이 한도', '게임 역할', '조작', '공유 대상'], rows.map(b => { const c = langCls(b, lk), lm = limOf(lk, { ko: b.ko, b }, t), oo = opOf(t, { ko: b.ko, b }); return [b.id, b.file, b.screen, b.elem, b.ko.replace(/\n/g, ' / '), b.type, [b.core, b.rel ? `관계: ${b.rel}` : '', b.sense ? `단어: ${b.sense}` : ''].filter(Boolean).join(' / '), c.cls ? CLS[c.cls] : '', [b.rep ? `${b.rep}번 반복되는 문구 (파일: ${b.file}) · 모든 화면 같은 번역` : '', b.care, langSegs(c.why, lk).length ? `근거: ${langSegs(c.why, lk).join(' / ')}` : '', b.cult ? `문화적 배경: ${b.cult}` : ''].filter(x => x && x !== '-').join(' / '), srcAdvice(b, lk) || '-', lm ? (lm.w ? `${lm.n}폭 (칸)` : `${lm.n}자${lm.hard ? ' (칸)' : ''}`) : '', b.role || '-', oo && oo.op ? `${oo.op.id} → ${((oo.op.fix || {})[lk] || []).join('/') || '-'}` : '-', b.share || '-']; }))}
 ${answersBlock(t, 'translate')}`;
 }
 function answersBlock(t, mode) {
@@ -3442,7 +3538,7 @@ function specialTag(t, row) {
 }
 
 /* ================= 번역 프롬프트 = 공통 지시 + AI별 지시 + 게임별 정보 + 언어별 블록 + 이번 작업 ================= */
-const PROMPT_VER = '2026.12-v34';
+const PROMPT_VER = '2026.12-v37';
 const COMMON_TRANSLATE = `[공통 지시] 오프라인 게임 현지화 번역
 
 1. 역할
@@ -3829,7 +3925,7 @@ ${METH_TREE.split('\n').map(x => '  ' + x).join('\n')}
 - 대체 표현: 핵심어 중 다른 말로도 옮길 수 있는 것만, 단어마다 최대 3개를 ‘원문 단어: 대체어1(한국어 뜻) / 대체어2(뜻) / 대체어3(뜻)’으로. 여러 단어는 ‘ ; ’로 구분. 지금 고른 번역어는 넣지 않는다. 바꿀 말이 없으면(숫자·고유명사·뜻이 하나뿐) ‘-’. 예: ${lk === 'ja' ? '찾다: 探す(찾아다니다) / 見つけ出す(찾아내다) / 捜す(행방을 찾다)' : lk === 'zh' ? '찾다: 寻找(찾아다니다) / 找到(찾아내다) / 发现(발견하다)' : '찾다: look for(찾아다니다) / spot(발견하다) / locate(위치를 알아내다)'}
 - 공유 대상 번역: 원문표의 ‘공유 대상’이 있는 줄만 ‘사과나무=apple tree, 버섯=mushroom’처럼. 같은 퍼즐 안에서는 1P·2P 모든 줄에서 같은 대상을 같은 단어로 옮기고 번역문에도 그 단어를 쓴다 (사이트가 검사함). 없으면 ‘-’.
 - 조작: 원문표의 ‘조작’에 적힌 고정 동사를 쓴다. 다른 동사로 바꾸지 않는다 (사이트가 검사함).
-- 길이: 원문표의 ‘길이 한도’ 글자 수(공백 제외, ‘(칸)’이면 공백 포함)를 넘지 않는다. 한도를 지키려고 의미·행동·조건을 빼지 않는다. 줄일 수 없으면 검수 주의사항에 ‘길이: (이유)’를 쓴다. 같은 뜻이면 짧은 표현을 고른다.
+- 길이: 원문표의 ‘길이 한도’를 넘지 않는다. ‘N자’는 글자 수(공백 제외, ‘(칸)’이면 공백 포함). ‘N폭 (칸)’은 고정폭 글꼴 기준 폭으로, 영문·숫자·기호·공백 1, 한글·한자·가나 2로 세며 줄마다(‘ · ’로 나뉜 칸이면 칸마다) 따로 잰다. 한도를 지키려고 의미·행동·조건을 빼지 않는다. 줄일 수 없으면 검수 주의사항에 ‘길이: (이유)’를 쓴다. 같은 뜻이면 짧은 표현을 고른다.
 ${grammarFocus(lk, 'translate')}
 - 의미를 바꾸거나 뺀 것이 있으면 번역 이유에 반드시 그 이유를 쓴다. 원문에 없는 의미를 더하지 않는다.
 - 마지막으로 줄마다 원문의 의미와 ‘번역 결과의 한국어 의미’가 일치하는지 대조한다.
@@ -4179,7 +4275,7 @@ ${BIN_CHECKS.map(k => `  - ${k}: ${AI_CHECK_Q[k]}?`).join('\n')}
 - 치명 오류: 아래에 해당하면 점수와 관계없이 쓴다. 여러 개면 쉼표로. 없으면 ‘없음’.
 ${CRIT_TYPES.map(([k, d]) => `  - ${k}: ${d}`).join('\n')}
 - 오류 유형: PASS가 아닌 줄은 무엇이 틀렸는지 아래 7가지 중 해당하는 것을 쉼표로 쓴다 (점수와 별개로 오류의 종류를 나누는 칸). 문제가 없으면 ‘없음’.
-${ERR3.map(([c, L]) => `  - ${c}: ${L.map(x => `${x}(${ERR3_DESC[x]})`).join(' / ')}`).join('\n')}
+${ERR3.map(([c, L]) => `  - ${errCat(c)}: ${L.map(x => `${x}(${ERR3_DESC[x]})`).join(' / ')}`).join('\n')}
 ${grammarFocus(lk, 'review')}
 - 역번역 확정 조건: 핵심 의미 일치 · 행동 및 지시 일치 · 조건 및 제한 사항 일치 · 숫자 및 고유명사 일치 · 정보 누락 및 임의 추가 없음 · ${anyBt0 ? '독립 역번역과 모순 없음' : '역번역과 모순 없음'}. 모두 충족하면 PASS, 하나라도 불확실하면 REVIEW, 명백하게 잘못되면 FAIL.
 - HOLD: 원문 자체를 판단할 수 없을 때만 (원문이 모호하거나 판독 불가, 원문끼리 앞뒤가 안 맞음). 판정 칸에 HOLD, 이유에 원문의 무엇을 확인해야 하는지 쓴다. 번역이 어려운 것은 HOLD가 아니다.
@@ -5742,6 +5838,7 @@ function reviewHTML(id, t, lk, F, reviewer) {
         ${readOnly || !need.some(r => r.x.rv.fix && !r.btShift && !r.btFar) ? '' : '<button type="button" class="btn" data-xfixall>고친 번역 모두 쓰기</button>'}` : ''}
       ${!F.rvTodo && !need.length ? '<p class="okmsg">교차 검수를 모두 통과함.</p>' : ''}
       ${crossExtraHTML(t, lk)}
+      ${seedHTML(t, lk)}
       ${F.rows.some(r => r.x.bt) ? `<details class="more"><summary>전체 원문 ↔ 역번역 보기</summary><div class="tprev"><table><thead><tr><th>번호</th><th>파일</th><th>원문</th><th>역번역</th><th>판정</th></tr></thead><tbody>${F.rows.map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.file)}</td><td style="white-space:pre-wrap">${esc(r.ko)}</td><td>${esc((r.x.bt || [])[0] || '')}</td><td>${r.x.rv ? esc(VLABEL[r.x.rv.v] || r.x.rv.v) : ''}</td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
   }
   const WHY = { auto: 'FAIL은 고치거나 예외 사유, REVIEW는 확인하면 누를 수 있음', files: '모든 파일을 체크하면 누를 수 있음', cross: '독립 검수 결과를 넣고 FAIL·REVIEW 처리 + 퍼즐마다 담당자 확인을 하면 누를 수 있음', ctx: '모든 묶음의 맥락 검수 결과를 넣으면 누를 수 있음 (문제는 ① 자동 점검에서 처리)', human: '모든 줄을 사람이 승인하면 누를 수 있음 (수정 요청·보류가 남으면 불가)' };
@@ -6579,7 +6676,7 @@ document.addEventListener('change', e => {
 
 /* 붙여 넣기 */
 let pasteTarget = null;
-const PASTE_TITLES = { 'one:rules': '규칙 후보 답 붙여 넣기', 'one:abA': 'A(기존) 번역 답 붙여 넣기', 'one:abB': 'B(개선) 번역 답 붙여 넣기', 'one:abJ': '비교 평가 답 붙여 넣기', 'one:cardtr': '카드 번역 답 붙여 넣기', 'one:cardsolve': '풀어 보기 답 붙여 넣기', 'one:autofix': '자동 점검 수정 답 붙여 넣기', 'one:solve': '풀어 보기 답 붙여 넣기', 'one:human': '사람 번역본 붙여 넣기 (번호 | 사람 번역)', 'one:hdiff': '차이 판정 답 붙여 넣기', 'one:natq': '현지인 질문 답 붙여 넣기', 'one:und': '게임 이해 답 붙여 넣기', 'one:nat': '현지인 검수 결과 붙여 넣기', 'one:ctx': '맥락 검수 답 붙여 넣기', 'one:work': '검수 작업표 붙여 넣기', 'one:blind': '독립 역번역 답 붙여 넣기', 'one:alt': '추가 대안 답 붙여 넣기', 'one:rat': '바뀐 번역의 근거 답 붙여 넣기', 'ap:ocr': '이미지 글자 판독 답 붙여 넣기', 'ap:test': '처음 보는 사람 테스트 답 붙여 넣기', 'one:res': '번역 결과 표 붙여 넣기 (표 3개 모두 붙여 넣어도 됨)', 'one:cross': '교차 검수 답 붙여 넣기', 'one:x': 'AI 원문 추출 답 붙여 넣기', 'one:tr': 'AI 번역 답 붙여 넣기', 'one:rv': 'AI 검수 답 붙여 넣기', tr: '번역 결과', b: 'DeepL 결과', bt: '역번역 결과', rv: '검수 결과', ts: '테스트 결과', fx: '수정 결과', inputTable: '번역 입력표', enFinal: '영어 확정본' };
+const PASTE_TITLES = { 'one:seed': '검수 성능 시험 답 붙여 넣기', 'one:rules': '규칙 후보 답 붙여 넣기', 'one:abA': 'A(기존) 번역 답 붙여 넣기', 'one:abB': 'B(개선) 번역 답 붙여 넣기', 'one:abJ': '비교 평가 답 붙여 넣기', 'one:cardtr': '카드 번역 답 붙여 넣기', 'one:cardsolve': '풀어 보기 답 붙여 넣기', 'one:autofix': '자동 점검 수정 답 붙여 넣기', 'one:solve': '풀어 보기 답 붙여 넣기', 'one:human': '사람 번역본 붙여 넣기 (번호 | 사람 번역)', 'one:hdiff': '차이 판정 답 붙여 넣기', 'one:natq': '현지인 질문 답 붙여 넣기', 'one:und': '게임 이해 답 붙여 넣기', 'one:nat': '현지인 검수 결과 붙여 넣기', 'one:ctx': '맥락 검수 답 붙여 넣기', 'one:work': '검수 작업표 붙여 넣기', 'one:blind': '독립 역번역 답 붙여 넣기', 'one:alt': '추가 대안 답 붙여 넣기', 'one:rat': '바뀐 번역의 근거 답 붙여 넣기', 'ap:ocr': '이미지 글자 판독 답 붙여 넣기', 'ap:test': '처음 보는 사람 테스트 답 붙여 넣기', 'one:res': '번역 결과 표 붙여 넣기 (표 3개 모두 붙여 넣어도 됨)', 'one:cross': '교차 검수 답 붙여 넣기', 'one:x': 'AI 원문 추출 답 붙여 넣기', 'one:tr': 'AI 번역 답 붙여 넣기', 'one:rv': 'AI 검수 답 붙여 넣기', tr: '번역 결과', b: 'DeepL 결과', bt: '역번역 결과', rv: '검수 결과', ts: '테스트 결과', fx: '수정 결과', inputTable: '번역 입력표', enFinal: '영어 확정본' };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-paste]'); if (!b) return;
   pasteTarget = b.dataset.paste;
@@ -6594,7 +6691,7 @@ $('#paste-form').addEventListener('submit', async e => {
     if (!tables.length) { $('#paste-err').textContent = '표를 찾지 못함. AI 답 전체를 복사해서 붙여 넣기.'; return; }
     $('#pastedlg').close();
     if (pasteTarget.startsWith('ap:')) return applyUpload(pasteTarget.slice(3), tables);
-    return pasteTarget === 'one:rules' ? applyRuleCands(tables) : pasteTarget === 'one:abA' ? applyAbTr(tables, 'A') : pasteTarget === 'one:abB' ? applyAbTr(tables, 'B') : pasteTarget === 'one:abJ' ? applyAbJudge(tables) : pasteTarget === 'one:solve' ? applySolve(tables) : pasteTarget === 'one:human' ? applyHuman(tables) : pasteTarget === 'one:hdiff' ? applyHdiff(tables) : pasteTarget === 'one:natq' ? applyNatQ(tables) : pasteTarget === 'one:und' ? applyUnderstand(tables) : pasteTarget === 'one:nat' ? applyNative(tables) : pasteTarget === 'one:ctx' ? applyCtx(tables) : pasteTarget === 'one:work' ? applyWork(tables) : pasteTarget === 'one:blind' ? applyBlind(tables) : pasteTarget === 'one:alt' ? applyAltReq(tables) : pasteTarget === 'one:autofix' ? applyAutoFix(tables) : pasteTarget === 'one:cardtr' ? applyCardTr(tables) : pasteTarget === 'one:uqs' ? applyUqs(tables) : pasteTarget === 'one:cardsolve' ? applyCardSolve(tables) : pasteTarget === 'one:rat' ? applyRat(tables) : pasteTarget === 'one:cross' ? applyCross(tables) : pasteTarget === 'one:tr' ? applyTranslation(tables) : pasteTarget === 'one:x' ? applyExtraction(tables) : applyReview(tables);
+    return pasteTarget === 'one:seed' ? applySeedAns(tables) : pasteTarget === 'one:rules' ? applyRuleCands(tables) : pasteTarget === 'one:abA' ? applyAbTr(tables, 'A') : pasteTarget === 'one:abB' ? applyAbTr(tables, 'B') : pasteTarget === 'one:abJ' ? applyAbJudge(tables) : pasteTarget === 'one:solve' ? applySolve(tables) : pasteTarget === 'one:human' ? applyHuman(tables) : pasteTarget === 'one:hdiff' ? applyHdiff(tables) : pasteTarget === 'one:natq' ? applyNatQ(tables) : pasteTarget === 'one:und' ? applyUnderstand(tables) : pasteTarget === 'one:nat' ? applyNative(tables) : pasteTarget === 'one:ctx' ? applyCtx(tables) : pasteTarget === 'one:work' ? applyWork(tables) : pasteTarget === 'one:blind' ? applyBlind(tables) : pasteTarget === 'one:alt' ? applyAltReq(tables) : pasteTarget === 'one:autofix' ? applyAutoFix(tables) : pasteTarget === 'one:cardtr' ? applyCardTr(tables) : pasteTarget === 'one:uqs' ? applyUqs(tables) : pasteTarget === 'one:cardsolve' ? applyCardSolve(tables) : pasteTarget === 'one:rat' ? applyRat(tables) : pasteTarget === 'one:cross' ? applyCross(tables) : pasteTarget === 'one:tr' ? applyTranslation(tables) : pasteTarget === 'one:x' ? applyExtraction(tables) : applyReview(tables);
   }
   const rows = parseTable($('#paste-text').value);
   if (rows.length < 2) { $('#paste-err').textContent = '표를 찾지 못함. 첫 행에 열 이름(ID 등)이 있어야 함.'; return; }
@@ -6729,7 +6826,7 @@ document.addEventListener('change', async e => {
     try {
       const tables = await readWorkbook(f);
       if (!tables.length || tables[0].length < 2) { toast('표를 찾지 못함.'); return; }
-      await (target === 'one:rules' ? applyRuleCands(tables) : target === 'one:abA' ? applyAbTr(tables, 'A') : target === 'one:abB' ? applyAbTr(tables, 'B') : target === 'one:abJ' ? applyAbJudge(tables) : target === 'one:solve' ? applySolve(tables) : target === 'one:human' ? applyHuman(tables) : target === 'one:hdiff' ? applyHdiff(tables) : target === 'one:natq' ? applyNatQ(tables) : target === 'one:und' ? applyUnderstand(tables) : target === 'one:nat' ? applyNative(tables) : target === 'one:ctx' ? applyCtx(tables) : target === 'one:work' ? applyWork(tables) : target === 'one:blind' ? applyBlind(tables) : target === 'one:alt' ? applyAltReq(tables) : target === 'one:autofix' ? applyAutoFix(tables) : target === 'one:cardtr' ? applyCardTr(tables) : target === 'one:uqs' ? applyUqs(tables) : target === 'one:cardsolve' ? applyCardSolve(tables) : target === 'one:cross' ? applyCross(tables) : target === 'one:rat' ? applyRat(tables) : target === 'one:tr' ? applyTranslation(tables) : applyReview(tables));
+      await (target === 'one:seed' ? applySeedAns(tables) : target === 'one:rules' ? applyRuleCands(tables) : target === 'one:abA' ? applyAbTr(tables, 'A') : target === 'one:abB' ? applyAbTr(tables, 'B') : target === 'one:abJ' ? applyAbJudge(tables) : target === 'one:solve' ? applySolve(tables) : target === 'one:human' ? applyHuman(tables) : target === 'one:hdiff' ? applyHdiff(tables) : target === 'one:natq' ? applyNatQ(tables) : target === 'one:und' ? applyUnderstand(tables) : target === 'one:nat' ? applyNative(tables) : target === 'one:ctx' ? applyCtx(tables) : target === 'one:work' ? applyWork(tables) : target === 'one:blind' ? applyBlind(tables) : target === 'one:alt' ? applyAltReq(tables) : target === 'one:autofix' ? applyAutoFix(tables) : target === 'one:cardtr' ? applyCardTr(tables) : target === 'one:uqs' ? applyUqs(tables) : target === 'one:cardsolve' ? applyCardSolve(tables) : target === 'one:cross' ? applyCross(tables) : target === 'one:rat' ? applyRat(tables) : target === 'one:tr' ? applyTranslation(tables) : applyReview(tables));
     } catch (err) { done(); toast(err.message || '파일을 읽지 못함.', 5000); }
     return;
   }
